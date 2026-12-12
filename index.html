@@ -1,0 +1,1224 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
+<meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 현장 도구
+   IDEA 제어반 표시창과 강판 패널
+   PICTURE 다중 에러 체크: 계통별 막대 + 코드별 체크 행
+   COLOUR 강판 회색, 흰 패널, 검정 표시창, 경보 빨강, 완료 초록
+   TYPE Inter Tight + Noto Sans KR
+   LAYOUT 노트북: 탭 아래 좌 목록 / 우 상세. 폰: 한 열 */
+:root{color-scheme:light dark;--bg:light-dark(#dde2e6,#14171a);--panel:light-dark(#fff,#1e2226);--ink:light-dark(#111416,#eef1f3);--mute:light-dark(#4f5960,#a3adb4);--line:light-dark(#c3cad0,#353b41);--red:light-dark(#d81f14,#ff4a3d);--ok:light-dark(#11804a,#3fcf86);--disp:#0b0d0e;--soft:light-dark(#f0f3f5,#262b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px;font-weight:800}
+.lead{margin:0;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;min-height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{display:grid;gap:6px;margin-top:10px}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center}
+.cl{font-size:13px;color:var(--mute);font-weight:600}
+.crow .chip{min-height:34px;padding:5px 11px}
+.chip i{font-style:normal;font-size:12px;opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip.zero{border-style:dashed;color:var(--mute)}
+.crow:has(#kind:empty){display:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:0;margin-top:18px;border-bottom:2px solid var(--ink);overflow-x:auto}
+.tab{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:12px 16px;color:var(--mute);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.gbtn{margin-left:auto;font:inherit;font-weight:700;font-size:14px;border:2px solid var(--red);color:var(--red);background:var(--panel);border-radius:8px;padding:6px 12px;margin-block:4px;cursor:pointer;white-space:nowrap}
+.gbtn i{font-style:normal;background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;margin-left:5px;font-size:12px}
+.gwrap[hidden]{display:none}
+.abar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto auto;gap:6px;background:var(--disp);padding:8px;border-radius:12px}
+.abar select{background:#1b1f23;color:#fff;border-color:#333;min-height:44px}
+.abar input{font:inherit;font-size:16px;border:1px solid #333;border-radius:8px;background:#111416;color:#fff;padding:9px 11px;min-height:44px}
+.abar .go,.abar .ghost{min-height:44px}
+@media(max-width:700px){.abar{grid-template-columns:1fr 1fr}.abar select,.abar input{grid-column:1/-1}}
+.arec{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.pill.ghostp{background:transparent;border-style:dashed}
+.pill.okp{border-color:var(--ok);color:var(--ok)}
+.asec{margin-top:14px}
+.asec h3{font-size:16px;margin:0 0 6px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.aitem{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:6px}
+.aitem>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 11px;cursor:pointer}
+.aitem>summary::-webkit-details-marker{display:none}
+.aitem .at b{font-size:15px}
+.aitem .at small{display:block;color:var(--mute);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.aitem .body{padding:0 11px 11px}
+.aitem.picked{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.ptag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.ptag.dw{background:#1d4ed8;color:#fff}.ptag.mn{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.pp{font-weight:700;color:var(--red);white-space:nowrap}
+.ptext{font-size:13.5px;line-height:1.6;max-height:320px;overflow:auto;background:var(--soft);border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.aibox{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--panel);margin-top:12px}
+.aibox p{margin:6px 0}
+.apicks{display:grid;gap:4px;margin-top:6px}
+.pickb{font:inherit;font-size:13.5px;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:7px 9px;cursor:pointer}
+.alt{margin-top:6px;font-size:13.5px;background:var(--soft);border-radius:8px;padding:7px 10px}
+.alt ul{margin:4px 0 0;padding-left:18px}
+.alt li{margin:2px 0}
+.gwrap{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:50;display:flex;justify-content:flex-end}
+.gpanel{background:var(--bg);width:min(640px,100%);height:100%;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 16px;box-shadow:-8px 0 24px rgb(0 0 0/.25)}
+.ghead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-16px;background:var(--bg);padding-block:8px;z-index:1}
+.ghead h2{margin:0;font-size:20px;flex:1}
+@media(max-width:600px){.ghead h2{flex-basis:100%}}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.gcard>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;cursor:pointer}
+.gcard>summary::-webkit-details-marker{display:none}
+.gcard .pr{font-size:13px;color:var(--mute);white-space:nowrap}
+.gcard .pr.full{color:var(--ok);font-weight:700}
+.gcard .gb{padding:0 12px 12px}
+.gcard small{grid-column:2/4;color:var(--mute);font-size:13px}
+.view{margin-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.disp{background:var(--disp);border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.disp input,.disp textarea{flex:1;width:100%;background:transparent;border:0;color:#ff5a4d;font:700 19px/1.35 "Inter Tight","Noto Sans KR",sans-serif;resize:vertical}
+.disp input::placeholder,.disp textarea::placeholder{color:#8a5a55;font-weight:500;font-size:15px}
+.disp button{background:#2a2e31;color:#ddd;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;align-self:flex-start}
+select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:40px;max-width:100%}
+.count{font-size:14px;color:var(--mute);margin:10px 0 6px}
+.list{display:grid;gap:7px;max-height:600px;overflow:auto}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.item[aria-current=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.code{font:800 14px/1.15 "Inter Tight",sans-serif;background:var(--disp);color:#ff5a4d;border-radius:6px;padding:7px 8px;white-space:normal;overflow-wrap:normal;word-break:keep-all;min-width:2.6em;max-width:42%;align-self:start;text-align:center}
+.item b{font-weight:700;line-height:1.35}
+.item small{grid-column:2;color:var(--mute);font-size:13px}
+.det-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.det-h h2{font-size:24px;line-height:1.25;margin:0}
+.det-h .code{font-size:17px;padding:8px 10px}
+.meta{color:var(--mute);font-size:14px;margin:6px 0 0}
+.safe{margin:12px 0;border:2px solid var(--red);border-radius:10px;padding:9px 13px;font-weight:700}
+.safe span{color:var(--red)}
+.cause{background:var(--soft);border-radius:10px;padding:10px 13px;margin:10px 0}
+h3{font-size:16px;margin:14px 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.steps input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+.steps .done{background:var(--soft);color:var(--mute)}
+.steps .done span{text-decoration:line-through}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:2px 0 8px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .2s}
+a.src{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 13px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+.url{display:block;font-size:12px;color:var(--mute);overflow-wrap:anywhere;margin-top:4px}
+textarea.memo{width:100%;min-height:70px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.main{background:var(--ok);color:#fff;border:0;font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.empty{padding:22px;text-align:center;color:var(--mute)}
+.multi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.sys{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar.hot .t i{background:var(--red)}
+.bar b{font-family:"Inter Tight",sans-serif;text-align:right}
+.verdict{font-size:18px;font-weight:800;line-height:1.35;margin:4px 0 10px}
+.mrow{display:grid;grid-template-columns:28px auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.mrow input{width:22px;height:22px;accent-color:var(--ok);margin-top:4px}
+.mrow .t{font-weight:700;line-height:1.35}
+.mrow .s{grid-column:3;font-size:13px;color:var(--mute)}
+.mrow .s button{font:inherit;font-size:13px;color:var(--ink);background:none;border:0;text-decoration:underline;padding:0;cursor:pointer}
+.mrow.done .t{text-decoration:line-through;color:var(--mute)}
+.miss{color:var(--red);font-weight:700}
+.docs{display:grid;gap:6px;max-height:640px;overflow:auto;margin-top:10px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.doc b{font-weight:700;overflow-wrap:anywhere}
+.doc small{color:var(--mute);font-size:13px;grid-column:1}
+.doc a{grid-row:1/3;grid-column:2;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}
+mark{background:light-dark(#ffe1dc,#5a1f1a);color:inherit;border-radius:3px}
+.band{padding-block:14px}
+h1{font-size:clamp(24px,3vw,32px)}
+.tabs{margin-top:10px}
+.tab{padding:9px 14px;font-size:14px}
+.view{margin-top:10px}
+.pane{padding:12px}
+.list{max-height:62vh}
+.det-h h2{font-size:20px}
+.tipline{margin:8px 0;padding:7px 10px;border-left:4px solid var(--red);background:var(--soft);border-radius:0 8px 8px 0;font-size:14px}
+.tipline b{color:var(--red)}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+.cf h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:700}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;padding:4px 0;cursor:pointer}
+.ck input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.ck.done span{text-decoration:line-through;color:var(--mute)}
+.fx{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+.fx li{padding:3px 0}
+.small{font-size:13px;color:var(--mute)}
+details.memo-d summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:10px}
+.mbar{display:flex;gap:6px;align-items:center;background:var(--disp);border-radius:10px;padding:6px 6px 6px 12px}
+.mbar input{flex:1;min-width:0;background:transparent;border:0;color:#ff5a4d;font:700 17px/1.3 "Inter Tight","Noto Sans KR",sans-serif;padding:6px 0}
+.mbar input::placeholder{color:#8a5a55;font-weight:500;font-size:14px}
+.mbar button{font:inherit;font-size:14px;border:0;border-radius:7px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.mbar .go{background:#ff5a4d;color:#111;font-weight:800}
+.mbar .ghost{background:#2a2e31;color:#ddd}
+.sumline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:14px}
+.sumline .v{font-weight:800}
+.rdlist{display:grid;gap:10px}
+.rd{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;min-width:0}
+.rd header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:6px}
+.rd header b{font-size:15px}
+.rd header .pg{color:var(--red);font-weight:700}
+.rd header .sc{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.rd header .sc.ok{color:var(--ok);border-color:var(--ok)}
+.rd header a{margin-left:auto;font-size:13px}
+.rdtx{font-size:15px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.rdtx mark{background:#fde68a;color:inherit;padding:0 1px}
+.rd footer{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.rdai{border:2px solid #111;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}
+.rdai .rdtx{font-size:15px}
+.rdbtn{border:1px solid #111;background:#111;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;margin:2px 0 10px}
+.howto{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;align-items:center}.howto .htl{font-size:13px;font-weight:700;color:var(--mute);margin-right:2px;width:100%}.howto button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;font-size:14px;cursor:pointer;color:inherit;white-space:normal;text-align:left}.howto button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;background:var(--panel)}
+.pill.hot{border-color:var(--red);color:var(--red);font-weight:700}
+.mlist{margin-top:6px}
+.mitem{border-top:1px solid var(--line)}
+.mitem{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;align-items:start}
+.mitem .mk{width:18px;height:18px;accent-color:var(--ok);margin:12px 0 0 2px}
+.mitem summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px;cursor:pointer}
+.mitem summary::-webkit-details-marker{display:none}
+.mitem summary .t{font-weight:700;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mitem summary .ar{color:var(--mute);font-size:13px;transition:transform .15s}
+.mitem details[open] summary .ar{transform:rotate(90deg)}
+.mitem.done summary .t{text-decoration:line-through;color:var(--mute)}
+.mitem .body{padding:0 4px 12px 2px}
+.mitem .code{font-size:13px;padding:5px 7px}
+@media(max-width:900px){.grid,.multi{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
+@media(max-width:600px){.cf{grid-template-columns:minmax(0,1fr)}.mitem summary .t{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.dvwrap[hidden]{display:none!important}
+.dvwrap{position:fixed;inset:0;z-index:80;background:var(--bg,#fff);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.dvbar{padding:8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,#ccd);display:grid;gap:6px}
+.dvt{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dvctl .btn{min-width:40px;min-height:38px}
+.dvform{display:flex;gap:6px}.dvform input{flex:1;min-width:0;font-size:16px;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:8px;background:var(--card,#fff);color:inherit}
+.dvleg,#dvleg{display:flex;flex-wrap:wrap;gap:6px}
+.dvsc{flex:1;overflow:auto;background:#f4f1ea;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.dvin{position:relative;min-width:100%}
+.dvin img{display:block;width:100%;height:auto;background:#fff}
+.hl{position:absolute;border:2px solid #ff2d8a;background:transparent;border-radius:3px;cursor:pointer;box-sizing:border-box;animation:hlb 1s steps(1) infinite}
+@keyframes hlb{50%{border-color:transparent}}
+.hl span{display:none}
+.hl.cur{border-color:#ff2d8a;border-width:3px;background:transparent;animation:hlb .6s steps(1) infinite}
+@keyframes hlp{50%{box-shadow:0 0 0 9px rgba(224,0,122,.08)}}
+@media (prefers-reduced-motion:reduce){.hl,.hl.cur{animation:none}}
+.dvsec{border:2px solid #ff6a00;border-radius:12px;padding:10px}
+.inlgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-top:8px;align-items:start}
+@media(max-width:900px){.inlgrid{grid-template-columns:minmax(0,1fr)}}
+.inlbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.inlbar .sp{flex:1}
+.inlfig{position:relative;overflow:hidden;border:1px solid var(--line,#ccd);border-radius:8px;background:#fff}
+.inlin{position:relative}.inlin img{display:block;width:100%;height:auto}
+.inlcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply}
+#inlhl .hl{border-width:2px}
+.dec{background:var(--panel,#fff);border:1px solid var(--line,#ccd);border-radius:10px;padding:10px;font-size:14px}
+.dec h4{margin:0 0 6px;font-size:16px}.decl{margin:0;padding-left:18px;display:grid;gap:5px}
+.decf{cursor:pointer;border:0;font:inherit}
+.tipbox{margin-top:8px;border-left:4px solid #ff7a00;background:rgba(255,122,0,.08);padding:8px 10px;border-radius:6px;display:grid;gap:4px}
+.follow{margin-top:12px;border-top:2px dashed #ff7a00;padding-top:8px}.follow h4{margin:0 0 4px;font-size:16px}
+.chain{margin-top:10px}
+.swlist{margin-top:8px}.swlist h4{margin:4px 0;font-size:15px}.swt{display:grid;gap:2px;border-left:3px solid #e8251a;padding:4px 8px;margin:4px 0;background:rgba(232,37,26,.05);border-radius:4px}.swt small{color:var(--mute,#667)}.swt .tipl,.tipl{color:#b45309}
+.lnsel{display:flex;gap:8px;align-items:center;margin:8px 0}.lnsel select{font:inherit;font-size:15px;padding:6px;max-width:100%;min-width:0;flex:1}
+.lnwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;border:1px solid var(--line,#ccd);border-radius:12px;overflow:hidden;background:var(--panel,#fff)}
+@media(max-width:700px){.lnwrap{grid-template-columns:minmax(0,1fr)}}
+.lnsrc{background:#111;color:#fff;padding:14px;display:flex;flex-direction:column;gap:6px;justify-content:center}.lnsrc b{font-size:20px}.lnsrc small{opacity:.8}
+.lnrails{display:grid;min-width:0}
+.rail{display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line,#ccd)}
+@media(max-width:700px){.rail{grid-template-columns:minmax(0,1fr)}}
+.rl{border-left:8px solid var(--c);padding:8px 10px;display:grid;align-content:center}.rl b{color:var(--c);font-size:15px}.rl small{color:var(--mute,#667);font-size:12px}
+.rline{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:10px 8px;background:linear-gradient(var(--c),var(--c)) 0 50%/100% 3px no-repeat}
+.rline.sub{background-size:100% 1px;padding-top:2px;grid-column:2}
+@media(max-width:700px){.rline.sub{grid-column:1}}
+.rline .ar{color:var(--c);font-style:normal;font-weight:800;flex:none}
+.nd{flex:none;display:grid;gap:1px;text-align:left;font:inherit;background:var(--panel,#fff);color:inherit;border:2px solid var(--c);border-radius:8px;padding:5px 8px;cursor:pointer;min-width:84px;max-width:170px}
+.nd b{font-size:13px;color:var(--c)}.nd span{font-size:13px;font-weight:700;overflow-wrap:anywhere}.nd small{font-size:11px;color:var(--mute,#667)}.nd em{font-style:normal;font-size:11px;color:var(--mute,#667);overflow-wrap:anywhere}
+.nd.end{cursor:default;border-style:dashed}
+.lnsec{margin:10px 0;border:1px solid var(--line,#ccd);border-left:6px solid var(--c);border-radius:10px;background:#fff;color:#111}
+.lnsec h4{margin:0;padding:8px 10px;font-size:16px;color:var(--c)}.lnsec h4 small{color:#555;font-weight:500;font-size:12px}
+.lnscroll{overflow-x:auto;padding-bottom:4px}.lnsvg{display:block}
+.lnsvg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.lnsvg .cp,.lnsvg .cp2{stroke:none}
+.lnsvg .zt{font-size:12px;fill:#555;font-weight:700}.lnsvg .cp{font-size:16px;fill:#fff;font-weight:800}.lnsvg .cp2{font-size:12px;fill:#ddd}
+.lnsvg .nc{font-size:12px;font-weight:800}.lnsvg .nt{font-size:13px;font-weight:700;fill:#111}.lnsvg .nm{font-size:10.5px;fill:#555}
+.lnsvg .lnn{cursor:pointer}.lnsvg .ckt{font-size:10px;font-weight:800;fill:#92400e;stroke:none}.lnsvg .lnn.chk .nt{fill:#92400e}.lnsvg .lnn:hover .nt,.lnsvg .lnn:focus .nt{fill:#e8251a;text-decoration:underline}
+.lnlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;margin:6px 0}.lnlegend span{display:inline-flex;align-items:center;gap:4px}.lnlegend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #ccc}
+.cov{border:2px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:8px 10px;margin:8px 0;color:#111}.cov.ok{border-color:#16a34a;background:#f0fdf4}.cov summary{cursor:pointer}.cov p{margin:6px 0}
+.lnauto{margin-top:10px}.lnauto summary{cursor:pointer;font-weight:700}
+.ckw{background:#fef3c7;border-left:4px solid #f59e0b;padding:6px 8px;border-radius:4px;color:#78350f}
+.lndet{margin-top:10px;border:2px solid #e8251a;border-radius:12px;padding:12px;background:var(--panel,#fff)}.lndet h4{margin:0 0 6px;font-size:17px}.lndet p{margin:4px 0}.chain ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.stp{display:grid;gap:2px;text-align:left;width:100%;font:inherit;font-size:13px;background:none;border:1px solid var(--line,#ccd);border-radius:8px;padding:6px 8px;cursor:pointer;color:inherit}
+.stp b{font-size:14px}.stp small{color:var(--mute,#667)}.stp .tipl{color:#b45309}
+.stp.on{border-color:#e8251a;box-shadow:inset 4px 0 0 #e8251a}
+details.raw{margin-top:6px}
+.dvitem{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ccd);border-radius:10px;padding:10px;margin-top:6px;color:inherit;font:inherit;cursor:pointer}
+.dvitem .at{flex:1;min-width:0}.dvitem small{display:block;color:var(--mute,#667)}
+.dvbtn{margin-top:6px}
+.dvnet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dvnet line{stroke-width:2.5px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-opacity:.55}
+.dvtog{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:5px 9px;min-height:38px;cursor:pointer}
+.dvtog input{width:18px;height:18px}
+.tab{font-size:16px;padding:13px 18px;flex:none}
+.gbtn{flex:none}
+.tabs{scrollbar-width:thin}
+@media(max-width:820px){
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;border-bottom:0;padding-bottom:4px}
+.tab{white-space:normal;text-align:center;font-size:14px;line-height:1.25;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:48px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gbtn{margin:0;white-space:normal;min-height:48px;border-radius:10px}}
+button,.btn,.chip,.pill,label.dvtog{overflow-wrap:anywhere}
+.inlbar b{min-width:0;overflow-wrap:anywhere}
+.lmk{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:6px}
+.lmk button{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:12px 10px;cursor:pointer;text-align:left;min-height:56px}
+.lmk button small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.lmk button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lmk button[aria-pressed=true] small{color:inherit;opacity:.75}
+.lmd{margin:10px 0}
+.lgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;margin-top:10px;align-items:start}
+@media(max-width:820px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.ldocs{display:grid;gap:6px;max-height:75vh;overflow:auto;padding-right:2px}
+.ldoc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;text-align:left;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 11px;cursor:pointer}
+.ldoc b{font-size:15px;overflow-wrap:anywhere}.ldoc small{grid-column:2;color:var(--mute);font-size:13px}
+.ldoc[aria-current=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.ptag.er{background:var(--red);color:#fff}
+.lpg{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+@media(max-width:820px){.lpg{position:static;max-height:none}}
+.lpg h3{margin:0 0 4px;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.lhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.lrow{border-top:1px solid var(--line)}
+.lrow>summary{list-style:none;display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 2px;cursor:pointer}
+.lrow>summary::-webkit-details-marker{display:none}
+.lrow .pp{text-align:right}
+.lrow .sn{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvgo{font:inherit;font-size:13px;font-weight:700;background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+
+/* ===== v38 심플·친근 디자인 ===== */
+:root{--bg:light-dark(#f2f5f9,#111418);--panel:light-dark(#fff,#1b1f24);--line:light-dark(#dbe1e8,#30363d);--acc:light-dark(#2563eb,#60a5fa);--accs:light-dark(#e8f0fe,#1e2a3d)}
+body{background:var(--bg)}
+.band{padding-block:14px 28px}
+h1{font-size:22px;margin:0 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+h1 .hi{font-size:15px;font-weight:600;color:var(--acc)}
+.lead{font-size:13px}
+.top{display:block}
+.cat{margin-top:10px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.crow{display:block}
+.cl{display:none}
+.cat .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;gap:6px}
+.cat .chip{min-height:32px;padding:4px 12px;font-size:14px;white-space:nowrap;flex:none;border-color:var(--line);overflow-wrap:normal}
+.cat .chip i{display:none}
+.cat .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#mk .chip{font-weight:700}
+#fam:empty,#fam .small{font-size:13px}
+.tabs{display:flex!important;gap:6px;margin-top:12px;border-bottom:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tab{flex:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);min-height:0;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gbtn{flex:none;margin-left:auto;border-radius:999px;padding:7px 12px;min-height:0;white-space:nowrap;font-size:14px}
+.pane{border-radius:16px;border-color:var(--line)}
+.abar{grid-template-columns:minmax(0,1fr) auto!important;background:var(--panel);border:2px solid var(--acc);padding:6px;border-radius:14px}
+.abar select{display:none}
+.abar input{font-size:16px;border:0!important;background:transparent!important;color:var(--ink)!important}
+.abar .go{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.abar .ghost{grid-column:1/-1}
+.howto .htl{color:var(--mute)}
+.howto button{border-radius:999px;padding:6px 12px;font-size:13.5px}
+.howto button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.nform{margin-bottom:12px}
+.nh{font-size:18px;margin:0 0 4px}
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:10px}
+.ngrid label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute);min-width:0}
+.ngrid .full{grid-column:1/-1}
+.ngrid input,.ngrid textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box}
+.nprev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nprev img,.nimg img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.nbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nbtns .go{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.ghostb{font:inherit;border:1px solid var(--acc);color:var(--acc);background:var(--panel);border-radius:10px;padding:10px 14px;cursor:pointer}
+.nlh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nlh input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);color:var(--ink);min-width:0;flex:1;max-width:320px}
+.nlist{display:grid;gap:10px;margin-top:10px}
+.ncard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.ncard h4{margin:0 0 4px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ncard .tg{font-size:12px;background:var(--accs);color:var(--acc);border-radius:999px;padding:1px 8px;font-weight:700}
+.ncard dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:14.5px}
+.ncard dt{color:var(--mute);font-weight:600}
+.ncard dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.ncard .meta{font-size:12px;color:var(--mute);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.ncard .nimg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ncard .del{margin-left:auto;font:inherit;font-size:12px;border:0;background:none;color:var(--mute);cursor:pointer;text-decoration:underline}
+.nsec .ncard{border-color:var(--acc)}
+.ncard.adj dd{font-size:15px;line-height:1.65}
+@media(max-width:700px){.abar{grid-template-columns:minmax(0,1fr) auto!important}.abar input{grid-column:auto!important}
+.howto{display:grid;grid-auto-flow:column;grid-template-rows:auto auto auto;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.howto .htl{grid-row:1;grid-column:1/span 8;width:auto}}
+@media(max-width:600px){.ngrid{grid-template-columns:minmax(0,1fr)}h1{font-size:20px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>엘베콕 <span class="hi">어떤 고장인가요? 콕 찾아드릴게요</span></h1>
+      <p class="lead" id="lead">드라이브 자료에서 요점만 뽑은 고장 카드와 원문 매뉴얼을 한 곳에서 찾습니다.</p>
+    </div>
+    <nav class="cat" aria-label="분류">
+      <div class="crow"><span class="cl">제조사</span><div class="chips" id="mk"></div></div>
+      <div class="crow"><span class="cl">기종</span><div class="chips" id="fam"></div></div>
+      <div class="chips" id="kind" hidden></div>
+    </nav>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="ask" aria-selected="true">🔍 검색</button>
+    <button class="tab" role="tab" data-v="note" aria-selected="false">📝 현장 기록</button>
+    <button class="tab" role="tab" data-v="one" aria-selected="false">에러코드</button>
+    <button class="tab" role="tab" data-v="line" aria-selected="false">전압 지도</button>
+    <button class="tab" role="tab" data-v="lib" aria-selected="false">자료실</button>
+    <button class="tab" role="tab" data-v="multi" aria-selected="false">여러 에러</button>
+    <button class="gbtn" type="button" id="gbtn">체크<i id="gcnt">0</i></button>
+  </div>
+
+  <div class="view" id="v-ask">
+    <div class="pane">
+      <form class="abar" id="aform" role="search">
+        <select id="amdl" aria-label="기종 선택"></select>
+        <input id="aq" type="search" autocomplete="off" placeholder="예: WB 브레이크 안 열림, F2 퓨즈" aria-label="무엇을 찾나요">
+        <button class="go" type="submit">찾기</button>
+        <button class="ghost" type="button" id="aai-btn" hidden>Claude 정리</button>
+      </form>
+      <div class="howto" id="howto"></div>
+      <div class="arec" id="arec"></div>
+      <p class="small" id="aStat" aria-live="polite"></p>
+      <div id="ares"><div class="empty">기종을 고르고 증상이나 궁금한 것을 적으세요. 같은 단어가 아니어도 관련 에러코드·도면 쪽·매뉴얼 쪽을 한 번에 모아 보여줍니다.<br>문장에 기종을 넣으면(ST2, WB, IMS…) 기종도 자동으로 바뀝니다.</div></div>
+    </div>
+  </div>
+
+
+  <div class="view" id="v-note" hidden>
+    <div class="pane nform">
+      <h2 class="nh">현장 기록 남기기</h2>
+      <p class="small">고친 방법을 남겨 두면, 다음에 같은 고장을 검색할 때 맨 위에 보여주고 Claude 정리에도 씁니다. 위에서 고른 기종으로 저장됩니다.</p>
+      <div class="ngrid">
+        <label>기종<input id="n_mdl" readonly></label>
+        <label>에러코드·표시<input id="n_code" placeholder="예: F52, 1007, ER_DZ_OFF"></label>
+        <label class="full">증상<input id="n_sym" placeholder="예: 3층에서 착상 불량 후 정지"></label>
+        <label class="full">원인<textarea id="n_cause" rows="2" placeholder="예: 착상장치 ILD 센서 커넥터 접촉 불량"></textarea></label>
+        <label class="full">조치 방법<textarea id="n_fix" rows="4" placeholder="① … ② … (실제로 한 순서대로)"></textarea></label>
+        <label class="full">팁·주의<input id="n_tip" placeholder="예: 비 오는 날 재발, CN3 핀 같이 확인"></label>
+        <label class="full">사진 (제어반 표시창·보드·부품)<input id="n_ph" type="file" accept="image/*" multiple></label>
+      </div>
+      <div id="n_prev" class="nprev"></div>
+      <div class="nbtns"><button type="button" class="ghostb" id="n_ai" hidden>📷 사진을 AI가 읽고 칸 채우기</button><button type="button" class="go" id="n_save">기록 저장</button></div>
+      <p class="small" id="n_stat" aria-live="polite"></p>
+    </div>
+    <div class="pane">
+      <div class="nlh"><h2 class="nh">남겨진 기록 <span class="small" id="n_cnt"></span></h2><input id="n_q" type="search" placeholder="기록 안에서 찾기"></div>
+      <div id="n_list" class="nlist"><div class="empty">불러오는 중…</div></div>
+    </div>
+  </div>
+  <div class="view" id="v-one" hidden>
+    <div class="grid">
+      <div class="pane">
+        <form class="disp" id="f1" role="search"><input id="q" type="search" autocomplete="off" placeholder="코드·증상 (예: 627, 도어)" aria-label="에러코드 또는 증상"><button type="button" id="clr">지움</button></form>
+        <p class="count" id="count"></p>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="pane" id="det" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-multi" hidden>
+    <div class="pane">
+      <form class="mbar" id="mform"><input id="mq" autocomplete="off" placeholder="에러코드 여러 개 (예: 1007 1104 1503 627)" aria-label="에러코드 여러 개"><button class="go" type="submit">찾기</button><button class="ghost" type="button" id="mex">예시</button><button class="ghost" type="button" id="mclr">지움</button></form>
+      <div id="msum"></div>
+      <div id="mres" class="mlist"><p class="small" style="margin:8px 2px 0">쉼표나 띄어쓰기로 구분해 5~10개를 한 번에 넣으세요. 줄을 누르면 팁·점검·조치가 펼쳐집니다.</p></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-line" hidden>
+    <div class="pane">
+      <p class="small">도면 여러 장에 흩어진 전원 라인을 전압별로 한 장에 다시 그린 지도입니다. 왼쪽 CP 제어반에서 시작해 전압마다 한 줄씩 나옵니다. 칸을 누르면 설명·고장 TIP과 원본 도면 쪽이 나옵니다.</p>
+      <div class="chips" id="lnm" role="group" aria-label="기종"></div>
+      <div class="lnsel"><label for="lnd" class="small">도면 문서</label><select id="lnd"></select></div>
+      <div id="lnmap"></div>
+      <div id="lndet" class="lndet" hidden></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-lib" hidden>
+    <div class="pane">
+      <div class="lmk" id="lmk" role="group" aria-label="제조사"></div>
+      <div class="chips lmd" id="lmd" role="group" aria-label="기종"></div>
+      <form class="disp" id="flib" role="search"><input id="lq" type="search" autocomplete="off" placeholder="문서 이름으로 좁히기 (예: 회로도, 인버터, 도어)" aria-label="문서 이름"><button type="button" id="lclr">지움</button></form>
+      <div class="lgrid"><div><p class="count" id="lcount"></p><div id="ldocs" class="ldocs"></div></div><div id="lpg" class="lpg"><div class="empty">왼쪽에서 문서를 고르면 쪽마다 내용이 나옵니다. 파란 <b>도면 보기</b>가 있는 쪽은 앱 안에서 크게 보고 글자·라인을 표시할 수 있습니다.</div></div></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-docs" hidden>
+    <div class="pane">
+      <form class="disp" id="f3" role="search"><input id="dq" type="search" autocomplete="off" placeholder="기종·도면 이름 (예: tk-50cs 회로도, WBVF, SICON)" aria-label="매뉴얼·도면 검색"><button type="button" id="dclr">지움</button></form>
+      <p class="count" id="dcount"></p>
+      <div class="docs" id="docs"></div>
+    </div>
+  </div>
+  <div class="gwrap" id="gwrap" hidden><div class="gpanel" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+    <div class="ghead"><h2 id="gtitle">체크한 에러 모아보기</h2><button class="btn" type="button" id="gall">모두 펼치기</button><button class="btn" type="button" id="gclear">체크 모두 지우기</button><button class="btn" type="button" id="gclose">닫기</button></div>
+    <p class="small" id="gsum"></p><div id="glist"></div></div></div>
+  <p class="note" style="margin-top:12px" id="foot">카드는 매뉴얼 요약입니다. 수치·단자 번호는 반드시 원문으로 확인하세요. 체크·메모는 이 기기에만 저장됩니다.</p>
+</div></section>
+
+<div id="dvwrap" class="dvwrap" hidden role="dialog" aria-label="도면 위치 표시">
+  <div class="dvbar">
+    <b id="dvt" class="dvt"></b>
+    <div class="dvctl">
+      <button class="btn" type="button" id="dvprev" aria-label="이전 위치">◀</button><span id="dvn" class="small"></span><button class="btn" type="button" id="dvnext" aria-label="다음 위치">▶</button>
+      <button class="btn" type="button" id="dvzo" aria-label="축소">−</button><span id="dvz" class="small">100%</span><button class="btn" type="button" id="dvzi" aria-label="확대">+</button>
+      <label class="dvtog"><input type="checkbox" id="dvline" checked> 라인 그리기 <span class="small">(참고용)</span> <span id="dvlinen" class="small"></span></label><a class="btn" id="dvlink" target="_blank" rel="noopener">원문</a><button class="btn pri" type="button" id="dvclose">닫기</button>
+    </div>
+    <form id="dvform" class="dvform"><input id="dvq" type="search" placeholder="표시할 글자 예: P110 CN8-1 T1-12" autocomplete="off"><button class="btn" type="submit">표시</button></form>
+    <div id="dvleg"></div>
+  </div>
+  <div id="dvsc" class="dvsc"><div id="dvin" class="dvin"><img id="dvimg" alt="도면"><canvas id="dvtr" class="inlcv"></canvas><svg id="dvnet" class="dvnet" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div id="dvhl"></div></div></div>
+</div>
+<script>
+{
+const MF=[["all","전체"],["tk","티센크루프·동양"],["hd","현대"],["ot","오티스·시그마"],["etc","기타"]];
+const MK=["티센크루프(동양)","현대","오티스","중소기업","기타"],KINDS=[],MK2M={"티센크루프(동양)":"tk","현대":"hd","오티스":"ot","중소기업":"etc","기타":"etc"};
+const EXTRA={},FAMORDER=["IMS 에러","CPIK 에러","DY 에러","ST 에러","WB 에러","시그마","ACD3","삼일 SICON","AS380 (STEP)","대성 DS-VFC (KJ-D100)","성암 ARD","ER-ACE400 도어","금보 도어","쉰들러 300P","미쓰비시 (VFGL·GPS)","누리앤지 NETIS","MVP","동일인버터 (EXPERT-2D)","구일ENG (EXCEL-2000)","쉰들러 S3300","안전회로 순서","증상별 고장","도면 표기 사전"];
+const GROUPS=[["안전회로",["안전회로","안전라인","SAF","SH","#29","정지버튼"]],["도어",["도어","DOL","DCL","인터록","게이트","문턱","홀도어","카도어","KET","DS","DC","점퍼","락"]],["브레이크",["브레이크","BK","BRK","KB","플런저","UCM"]],["엔코더·위치",["엔코더","펄스","PG","슬립","착상","랜딩","LVU","LVD","DZ","층고","전고측정","리미트","PLUL","PLDL","KSE","리레벨","감속스위치","SDT","SDB"]],["인버터·전원",["인버터","과전압","저전압","과전류","IGBT","DC링크","제동저항","24V","SMPS","전원","MC","컨택터","마그네트","CPIK","CPI"]],["통신",["통신","CAN","종단저항","T-CABLE","CTB","홀노드","군관리","RMS","SLS","IOC"]],["과열",["과열","온도","팬","PTC","서멀"]]];
+const SAFE={"안전회로":"점검운전 전환, 피트·카상부 진입 전 정지스위치","브레이크":"카 고정·주전원 차단 후 브레이크 작업","인버터·전원":"주전원 차단·잠금 표시, 인버터 잔류전압 방전 확인 후 작업","도어":"도어 작업 중 승객 탑승 금지"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>String(s).toLowerCase().replace(/[\s_\-]+/g,"");
+const drive=id=>"https://drive.google.com/file/d/"+id+"/view";
+let CARDS=[],DOCS=[],mk=st.get("ef4_mk",""),fam="",kind="",cur=null;
+let checks=st.get("ef2_chk",{}),notes=st.get("ef2_note",{}),mdone=st.get("ef2_mdone",{});
+
+function codeParts(code){return String(code).split(/[·,\/]/).map(s=>s.trim()).filter(Boolean)}
+function inRange(part,q){
+  const m=part.split("~");if(m.length!==2)return false;
+  const a=m[0].trim(),b=m[1].trim(),Q=q.trim();
+  if(/^\d+$/.test(a)&&/^\d+$/.test(b)&&/^\d+$/.test(Q))return +Q>=+a&&+Q<=+b;
+  const pa=a.match(/^([A-Za-z]*)(\d+)$/),pb=b.match(/^([A-Za-z]*)(\d+)$/),pq=Q.match(/^([A-Za-z]*)(\d+)$/);
+  if(pa&&pb&&pq&&pa[1].toLowerCase()===pq[1].toLowerCase()&&pa[1].toLowerCase()===pb[1].toLowerCase()&&pa[1])return +pq[2]>=+pa[2]&&+pq[2]<=+pb[2];
+  if(/^[0-9A-F]{2}$/i.test(a)&&/^[0-9A-F]{2}$/i.test(b)&&/^[0-9A-F]{2}$/i.test(Q))return parseInt(Q,16)>=parseInt(a,16)&&parseInt(Q,16)<=parseInt(b,16);
+  return false}
+function codeHit(c,q){const n=norm(q);if(!n)return 0;let best=0;
+  for(const p of codeParts(c.code)){if(norm(p)===n)return 100;if(p.includes("~")&&inRange(p,q))best=Math.max(best,90);else if(n.length>=2&&norm(p).includes(n))best=Math.max(best,40)}
+  return best}
+function score(c,q){if(!q)return 1;let s=0;const hay=norm(c.t+" "+c.cause+" "+c.kw.join(" ")+" "+c.model);
+  for(const t of q.split(/\s+/).filter(Boolean)){s+=codeHit(c,t);const n=norm(t);if(c.kw.some(k=>norm(k)===n))s+=30;else if(n.length>=2&&hay.includes(n))s+=12}
+  return s}
+const MKM={"티센크루프(동양)":["TK-IMS","TK-CPIK","TK-DY","TK-DOOR"],"현대":["ST1","ST2","ST3","ST5","ST7","LXVF","WB","GT","HD-INV","HD-DOOR"],"오티스":["SIGMA","ACD","DI","MVP"],"중소기업":["SICON","AS380","DAESUNG","NETIS","SMALL"],"기타":["SCHINDLER","MITSU"]};
+const SHORT={"TK-IMS":"IMS","TK-CPIK":"CPIK","TK-DY":"DY","TK-DOOR":"티센 도어","HD-INV":"현대 인버터","HD-DOOR":"현대 도어","SIGMA":"시그마","SICON":"SICON","DAESUNG":"대성","SMALL":"도어·ARD 등","NETIS":"NETIS","SCHINDLER":"쉰들러","MITSU":"미쓰비시"};
+const sname=k=>SHORT[k]||k;
+const TYPES=[["에러코드",c=>!["안전회로 순서","전압 라인 순서","증상별 고장","도면 표기 사전","스위치 고장팁","조정 방법","라인 검수대기"].includes(c.fam)],["안전회로 순서",c=>c.fam==="안전회로 순서"],["전압 라인",c=>c.fam==="전압 라인 순서"],["증상",c=>c.fam==="증상별 고장"],["도면 표기",c=>c.fam==="도면 표기 사전"],["스위치 고장 TIP",c=>c.fam==="스위치 고장팁"]];
+let STRICT=false;
+function inModel(c){if(fam)return cardModels(c).includes(fam);if(mk)return c.mk===mk||c.fam==="스위치 고장팁";return true}
+function scope(){const T=kind&&TYPES.find(t=>t[0]===kind);return CARDS.filter(c=>inModel(c)&&(!T||T[1](c)))}
+const uniq=a=>[...new Set(a)];
+const chip=(attr,val,label,on,n,zero)=>`<button class="chip${zero?" zero":""}" ${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)}${n===undefined?"":`<i>${n}</i>`}</button>`;
+function groupsOf(c){const h=(c.t+" "+c.kw.join(" ")).toUpperCase();return GROUPS.filter(g=>g[1].some(w=>h.includes(w.toUpperCase()))).map(g=>g[0])}
+
+function renderMfr(){
+  if(mk&&!MK.includes(mk))mk="";
+  $("#mk").innerHTML=chip("data-mk","","전체",!mk)+MK.map(k=>chip("data-mk",k,k,k===mk,CARDS.filter(c=>c.mk===k).length)).join("");
+  const ms=mk?MKM[mk]||[]:[];if(fam&&!ms.includes(fam))fam="";
+  $("#fam").innerHTML=mk?chip("data-fam","","전체",!fam)+ms.map(k=>{const n=CARDS.filter(c=>c.fam!=="스위치 고장팁"&&cardModels(c).includes(k)).length;return n?chip("data-fam",k,sname(k),k===fam,n):""}).join(""):'<span class="small">제조사를 먼저 누르세요</span>';
+  kind="";$("#kind").innerHTML="";fillAmdl()}
+function fillAmdl(){const sel=$("#amdl");if(!sel||!MODELS)return;const lab=k=>{const v=(MODELS.find(m=>m[0]===k)||[k,sname(k)])[1];return v.replace(/^(현대|티센|오티스|중소)\s+(?=\S)/,"")};
+  const has=k=>CARDS.some(c=>c.fam!=="스위치 고장팁"&&cardModels(c).includes(k));
+  const grp=m=>(MKM[m]||[]).filter(has).map(k=>`<option value="${k}">${esc(lab(k))}</option>`).join("");
+  sel.innerHTML=mk?`<option value="">${esc(mk)} 전체</option>`+grp(mk):`<option value="">제조사·기종 전체</option>`+MK.map(m=>`<optgroup label="${esc(m)}">${grp(m)}</optgroup>`).join("");
+  sel.value=fam||""}
+function syncModel(){STRICT=!!fam;setTimeout(()=>document.querySelectorAll(".cat .chip[aria-pressed=true]").forEach(c=>c.scrollIntoView({block:"nearest",inline:"center"})),0);if(typeof renderNotes==="function"&&$("#v-note")&&!$("#v-note").hidden)setTimeout(renderNotes,0);const sel=$("#amdl");if(sel&&[...sel.options].some(o=>o.value===fam))sel.value=fam;
+  if(mk){lmk=MK2M[mk]||lmk;st.set("ef_lmk",lmk)}lmd=fam||"";if(fam)lnM=fam;
+  const v=document.querySelector(".tab[aria-selected=true]");const cv=v&&v.dataset.v;
+  if(cv==="ask"&&$("#aq").value.trim())runAsk();if(cv==="lib")renderLib();if(cv==="line")renderLine()}
+function refresh(){renderMfr();renderList();renderDocs();if($("#mres .mitem"))runMulti()}
+function renderList(){const q=$("#q").value.trim();
+  const r=scope().map(c=>[c,score(c,q)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  $("#count").textContent=q?`${r.length}건 · 가까운 순`:`카드 ${r.length}장${r.length>120?" · 앞 120장만 표시, 코드로 검색하면 모두 찾습니다":""}`;
+  $("#list").innerHTML=r.length?r.slice(0,120).map(c=>`<button class="item" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><span class="code">${esc(c.code)}</span><b>${esc(c.t)}</b><small>${esc(c.model)} · ${esc(c.checks[0]||"")}</small></button>`).join(""):(EXTRA[mk]||[]).some(e=>e[0]===fam)?`<div class="empty">${esc(fam)} 에러 카드는 아직 준비 중입니다. <button class="btn" type="button" id="gofam">${esc(fam)} 원문 매뉴얼 보기</button></div>`:`<div class="empty">맞는 카드가 없습니다. 대분류를 '전체'로 바꾸거나 '도면·매뉴얼 찾기'에서 원문을 찾아보세요.</div>`;
+  if(r.length&&(!cur||!r.includes(cur)))openCard(r[0],false);else if(!r.length){cur=null;renderDet()}}
+function openCard(c,scroll){cur=c;renderDet();document.querySelectorAll("#list .item").forEach(b=>b.setAttribute("aria-current",b.dataset.id===c.id));if(scroll&&innerWidth<900)$("#det").scrollIntoView({behavior:"smooth",block:"start"})}
+function renderDet(){const d=$("#det");if(!cur){d.innerHTML=`<div class="empty">왼쪽에서 검색하세요.</div>`;return}
+  const c=cur,ck=checks[c.id]||[],done=ck.filter(Boolean).length,g=groupsOf(c),sf=g.map(x=>SAFE[x]).filter(Boolean);
+  d.innerHTML=`<div class="det-h"><span class="code">${esc(c.code)}</span><h2>${esc(c.t)}</h2></div>
+  <p class="meta">${esc(c.model)}${g.length?" · "+g.map(esc).join(", "):""}${sf.length?` · <b style="color:var(--red)">안전</b> ${esc(sf[0])}`:""}</p>
+  ${body(c)}
+  <details class="memo-d"><summary>현장 메모${notes[c.id]?" (있음)":""}</summary><textarea class="memo" id="memo" placeholder="실제 원인과 조치를 적어 두세요.">${esc(notes[c.id]||"")}</textarea><div class="row"><button class="btn" type="button" id="rst">체크 초기화</button></div></details>`}
+function body(c){const ck=checks[c.id]||[],done=ck.filter(Boolean).length;
+  return `${c.lst?`<div class="small" style="color:var(--mute)">${c.lst===2?"원문 에러 목록 + 진단 매뉴얼의 원인 목록 · 조치는 계통별 기본 안내입니다":"원문 에러 목록에서 가져온 카드 · 점검·조치는 계통별 기본 안내입니다"}</div>`:""}${c.tip?`<div class="tipline"><b>팁</b> · ${esc(c.tip)}</div>`:""}
+  <div class="small"><b>원인</b> · ${esc(c.cause)}</div>
+  <div class="row"><button class="btn rel" type="button" data-rel="${esc(c.id)}">이 에러 관련 도면·매뉴얼 한 번에 보기</button></div>
+  ${(c.alt||[]).length?`<div class="alt"><b>다른 자료 예상원인</b><ul>${c.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  <div class="cf"><div><h4>점검 ${done}/${c.checks.length}</h4>${c.checks.map((s,i)=>`<label class="ck ${ck[i]?"done":""}"><input type="checkbox" data-cid="${c.id}" data-i="${i}" ${ck[i]?"checked":""}><span>${esc(s)}</span></label>`).join("")}</div>
+  <div><h4>조치·수리</h4><ol class="fx">${(c.fix||[]).map(f=>`<li>${esc(f)}</li>`).join("")||"<li>원문 참조</li>"}</ol></div></div>
+  <div class="small" style="margin-top:6px">원문 · <a href="${drive(c.fid)}" target="_blank" rel="noopener">${esc(c.file)}</a><span class="url">${drive(c.fid)}</span></div>`}
+
+function gathered(){const ids=new Map();
+  for(const [id,a] of Object.entries(checks))if((a||[]).some(Boolean))ids.set(id,ids.get(id)||[]);
+  for(const [k,v] of Object.entries(mdone))if(v){const i=k.lastIndexOf("|"),q=k.slice(0,i),id=k.slice(i+1);const l=ids.get(id)||[];if(!l.includes(q))l.push(q);ids.set(id,l)}
+  return [...ids].map(([id,qs])=>({c:CARDS.find(c=>c.id===id),qs})).filter(x=>x.c)}
+function updG(){$("#gcnt").textContent=gathered().length}
+function renderG(){const g=gathered();
+  $("#gsum").textContent=g.length?`${g.length}개 에러 · 점검 항목을 체크했거나 '에러 여러 개 체크'에서 완료 표시한 카드입니다.`:"";
+  $("#glist").innerHTML=g.length?g.map(({c,qs})=>{const a=checks[c.id]||[],d=a.filter(Boolean).length,n=c.checks.length;
+    return `<details class="gcard"><summary><span class="code">${esc(c.code)}</span><b>${esc(c.t)}</b><span class="pr ${d===n?"full":""}">점검 ${d}/${n}</span><small>${esc(c.model)}${qs.length?" · 입력 코드 "+qs.map(esc).join(", "):""}${notes[c.id]?" · 메모: "+esc(notes[c.id].slice(0,40)):""}</small></summary><div class="gb">${body(c)}</div></details>`}).join(""):`<div class="empty">아직 체크한 에러가 없습니다. 카드의 점검 항목이나 '에러 여러 개 체크'의 줄 앞 체크박스를 눌러 두면 여기에 모입니다.</div>`}
+function openG(){renderG();$("#gwrap").hidden=false;$("#gclose").focus()}
+function closeG(){$("#gwrap").hidden=true;$("#gbtn").focus();renderDet();if($("#mres .mitem"))runMulti()}
+function parseCodes(t){return [...new Set(t.split(/[\s,，、;]+/).map(s=>s.trim()).filter(Boolean))].slice(0,15)}
+function runMulti(){const codes=parseCodes($("#mq").value);if(!codes.length){$("#mres").innerHTML=`<div class="empty">에러코드를 넣어 주세요.</div>`;$("#msum").innerHTML="";return}
+  const pool=scope(),rows=[],miss=[],cnt={};
+  for(const q of codes){const hits=pool.map(c=>[c,codeHit(c,q)]).filter(x=>x[1]>=90).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    if(!hits.length){miss.push(q);continue}
+    const models=[...new Set(hits.map(h=>h.model))];
+    rows.push({q,c:hits[0],more:hits.length-1,models});
+    const gs=new Set();hits.slice(0,1).forEach(h=>groupsOf(h).forEach(x=>gs.add(x)));gs.forEach(x=>cnt[x]=(cnt[x]||0)+1)}
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const hasSafe=cnt["안전회로"];
+  const verdict=!rows.length?"찾은 카드 없음":hasSafe?"안전회로부터":top.length?`${top[0][0]} 의심`:"공통 계통 없음";
+  $("#msum").innerHTML=`<div class="sumline"><span class="v">${esc(verdict)}</span><span class="small">· ${codes.length}개 중 ${rows.length}개 찾음</span>${top.map(([k,v],i)=>`<span class="pill ${i===0||k==="안전회로"?"hot":""}">${esc(k)} ${v}</span>`).join("")}${miss.length?`<span class="pill" title="자료 없음">없음: ${miss.map(esc).join(", ")}</span>`:""}</div>`;
+  const order=rows.sort((a,b)=>(groupsOf(b.c).includes("안전회로")?1:0)-(groupsOf(a.c).includes("안전회로")?1:0));
+  $("#mres").innerHTML=order.map((r,i)=>{const k=r.q+"|"+r.c.id;return `<div class="mitem ${mdone[k]?"done":""}"><input class="mk" type="checkbox" data-k="${esc(k)}" ${mdone[k]?"checked":""} aria-label="${esc(r.q)} 확인 완료"><details><summary><span class="code">${esc(r.q)}</span><span class="t">${esc(r.c.t)}</span><span class="ar">▸</span></summary><div class="body"><div class="small">${esc(r.c.model)}${r.models.length>1?` (외 ${r.models.length-1}개 기종에도 같은 코드)`:""}</div>${body(r.c)}</div></details></div>`}).join("")}
+
+function renderDocs(){const q=$("#dq").value.trim().toLowerCase(),toks=q.split(/\s+/).filter(Boolean);
+  const r=DOCS.filter(d=>(!mk||d.m===MK2M[mk])&&toks.every(t=>norm(d.n+" "+d.f).includes(norm(t))));
+  const hl=s=>{let h=esc(s);toks.forEach(t=>{if(t.length>1)h=h.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig"),m=>`<mark>${m}</mark>`)});return h};
+  $("#dcount").textContent=`${r.length}개 문서${q?" 찾음":""} (중복 제외)`;
+  $("#docs").innerHTML=r.slice(0,150).map(d=>`<div class="doc"><b>${hl(d.n)}</b><small>${esc(MF.find(m=>m[0]===d.m)[1])}${d.f?" / "+esc(d.f):""} · ${d.mb}MB</small><a href="${drive(d.id)}" target="_blank" rel="noopener">열기</a></div>`).join("")||`<div class="empty">없습니다.</div>`}
+
+/* ===== 통합 검색 ===== */
+const MODELS=[["","기종 전체"],["TK-IMS","티센 IMS (TAK·TAC50K·MHC-2·TK-50 계열)"],["TK-CPIK","티센 CPIK·CPI-W 인버터"],["TK-DY","동양 DY"],["TK-DOOR","티센 도어 (BG·K400·DCU)"],
+["ST1","현대 ST1 (STVF1)"],["ST2","현대 ST2 (STVF2)"],["ST3","현대 ST3"],["ST5","현대 ST5 (STVF5·SSVF5)"],["ST7","현대 ST7"],["LXVF","현대 LXVF"],["WB","현대 WB (WBVF·WBSS·WBHS)"],["GT","현대 GT (GTLX·GTSS)"],["HD-INV","현대 인버터 (700G·60VF)"],["HD-DOOR","현대 도어 (MS400·HHT-2000)"],
+["SIGMA","오티스 시그마"],["ACD","오티스 ACD (ACD3·4·5)"],["DI","오티스 DI"],["MVP","MVP"],["SICON","중소 삼일 SICON"],["AS380","중소 AS380 (STEP·NV)"],["DAESUNG","중소 대성 DS-VFC·KJ-D100"],["SMALL","중소기업 기타 (도어·ARD·비상통화)"],["NETIS","누리앤지 NETIS"],["SCHINDLER","쉰들러"],["MITSU","미쓰비시"]];
+const MALIAS=[[/\b(st-?1|stvf-?1)\b/,"ST1"],[/\b(st-?2|stvf-?2)\b/,"ST2"],[/\b(st-?3|stvf-?3)\b/,"ST3"],[/\b(st-?5|stvf-?5|ssvf-?5)\b/,"ST5"],[/\b(st-?7|stvf-?7)\b/,"ST7"],[/lxvf/,"LXVF"],[/\b(wb|wbvf|wbss|wbhs)/,"WB"],[/\b(gt|gtss|gtlx)\b/,"GT"],
+[/(tac|tak|tk-?50|tk-?51|ims|mhc-?2?)/,"TK-IMS"],[/(cpik|cpi-?w)/,"TK-CPIK"],[/\bdy\d*/,"TK-DY"],[/(700g|60vf)/,"HD-INV"],[/(시그마|sigma)/,"SIGMA"],[/\bacd/,"ACD"],[/쉰들러|schindler|300p|s3300/,"SCHINDLER"],[/sicon|삼일/,"SICON"],[/as380|\bnv\b|step/,"AS380"],[/ds-?vfc|kj-?d100|대성/,"DAESUNG"],[/미쓰비시|mitsubishi|vfgl|gps-?4/,"MITSU"],[/성암|\bard\b|금보|er-?ace|kld|bhc|lex-?1|emcall|비상통화/,"SMALL"],[/netis|네티스/,"NETIS"],[/\bmvp/,"MVP"]];
+const REL={"AS380":["SMALL"],"DAESUNG":["SMALL"],"SICON":["SMALL"],"SMALL":["SICON","AS380","DAESUNG"],"TK-IMS":["TK-CPIK"],"TK-CPIK":["TK-IMS"],"ST1":["ST2","HD-INV"],"ST2":["ST1","HD-INV"],"ST3":["HD-INV"],"ST5":["HD-INV"],"ST7":[],"WB":[],"GT":[]};
+const CONCEPTS={
+"통신":["통신","통신선","can","캔","t-cable","tcable","티케이블","트래블링","rs485","485","rs232","시리얼","serial","sio","ctb","opb","ccb","광케이블","rms","군관리","duplex","듀플렉스","종단저항","comm","communication","lon","cn11","dpram","dual port","노드","node","모뎀","f18","f28","f33","f63","f73","f68"],
+"안전회로":["안전","안전회로","안전라인","#29","x29","saf","safety","비상정지","정지스위치","거버너","governor","ets","f11"],
+"도어":["도어","door","dol","dcl","인터록","interlock","게이트","gate","lock","#40","x40","x41","도어스위치","도어존","door zone","문턱","sill","행거","도어인버터","dinv","f14","f24","f34","f44","f54","f64"],
+"브레이크":["브레이크","brake","bkop","bka","bko","플런저","plunger","라이닝","f16","f26","f36","f74"],
+"위치·엔코더":["엔코더","encoder","펄스","pulse","착상","레벨","level","ilu","ild","ula","dla","lvu","lvd","차폐판","베인","vane","전고","층고","감속","강제감속","f22","f42","f52","f62","f37","f47","f57"],
+"인버터·주회로":["인버터","inverter","drive","드라이브","igbt","과전압","저전압","과전류","mc1","mc2","마그네트","컨택터","contactor","dc link","회생","제동저항","dbr","모터","motor","x30b","f15","f25","f35","f45","f55"],
+"전원":["전원","dc24v","24v","dc110v","110v","smps","퓨즈","fuse","nfb","차단기","배터리","ard","정전","p24"],
+"과열":["과열","thermal","온도","팬","fan","ptc","서멀","f12"],
+"리미트":["리미트","limit","uls","dls","plul","pldl","pluh","pldh","종단","최상층","최하층","런바이","run by","f17","f27","f38"],
+"출발쇼크·롤백":["출발쇼크","롤백","rollback","쇼크","충격","덜컹","출발","기동","부하보상","load","토크","torque"],
+"홀·카 버튼":["홀콜","카콜","버튼","인디케이터","indicator","hpi","cpi","hall call","car call"],
+"도면":["도면","회로도","결선도","결선","배선","diagram","wiring","핀","pin","커넥터","connector","단자","terminal"],
+"설정·조정":["설정","조정","파라미터","parameter","setting","번지","address","hht","keypad","키패드","dip","초기화","메뉴"]};
+const SYMPT={"안닫힘":"도어","안열림":"도어","문":"도어","닫힘":"도어","열림":"도어","멈춤":"안전회로","급정지":"안전회로","정지":"안전회로","끼임":"도어","층맞춤":"위치·엔코더","단차":"위치·엔코더","과속":"인버터·주회로","미끄러":"브레이크","소음":"인버터·주회로","진동":"인버터·주회로","라인":"","선":""};
+const STOP=new Set(["이상","불량","에러","고장","안됨","문제","확인","관련","자료","찾아","찾기","좀","어디","원인","발생","현상","있음","방법","해줘","알려줘","the","error"]);
+let PAGES=null,pagesLoading=null,DOCBY={},askMdl="",lastQ=null,lastRes=null;
+function cardModels(c){const m=c.model||"",f=c.fam||"";if(f==="스위치 고장팁")return MODELS.map(x=>x[0]);
+  if(f==="IMS 에러")return["TK-IMS"];if(f==="CPIK 에러")return["TK-CPIK"];if(f==="DY 에러")return["TK-DY"];if(f==="WB 에러")return["WB"];
+  if(f==="ST 에러"){if(/공통/.test(m))return["ST1","ST2","ST5"];if(/ST1·2/.test(m))return["ST1","ST2"];if(/ST5/.test(m))return["ST5"];return["ST1","ST2","ST3","ST5","ST7"]}
+  if(f==="누리앤지 NETIS")return["NETIS"];if(f==="MVP")return["MVP"];if(f==="안전회로 순서"||f==="증상별 고장"||f==="전압 라인 순서"||f==="라인 검수대기"||f==="조정 방법"){const o=[];if(/WB/.test(m))o.push("WB");if(/STVF1|\bST1\b/.test(m))o.push("ST1");if(/STVF2|\bST2\b/.test(m))o.push("ST2");if(/ST5|SSVF/.test(m))o.push("ST5");if(/GT/.test(m))o.push("GT");if(/LXVF/.test(m))o.push("LXVF");if(o.length)return o;if(/현대/.test(m))return["WB"];if(/시그마/.test(m))return["SIGMA"];if(/ACD/.test(m))return["ACD"];if(/SICON/.test(m))return["SICON"];if(/대성|EXCEL|DS-VFC/.test(m))return["DAESUNG"];if(/AS380/.test(m))return["AS380"];if(/미쓰비시/.test(m))return["MITSU"];if(/쉰들러/.test(m))return["SCHINDLER"];if(/MVP/.test(m))return["MVP"];if(/DY\d/.test(m.split("·").pop()))return["TK-DY"];if(/티센|TK/.test(m))return["TK-IMS"];return[]}if(f==="도면 표기 사전"){if(/WB/.test(m))return["WB","ST1","ST2","GT"];if(/시그마/.test(m))return["SIGMA"];if(/ACD/.test(m))return["ACD"];if(/SICON/.test(m))return["SICON"];if(/대성/.test(m))return["DAESUNG"];return[]}if(f==="ACD3")return["ACD"];if(c.mk==="오티스")return["SIGMA"];if(f==="삼일 SICON")return["SICON"];if(/AS380/.test(f))return["AS380"];if(/대성/.test(f))return["DAESUNG"];if(c.mk==="중소기업")return["SMALL"];if(/미쓰비시/.test(f))return["MITSU"];if(c.mk==="기타")return["SCHINDLER"];return[]}
+function parseQ(raw){const q=raw.toLowerCase();let mdl="";for(const [rx,m] of MALIAS){if(rx.test(q)){mdl=m;break}}
+  let rest=q;for(const [rx] of MALIAS)rest=rest.replace(rx," ");
+  const toks=rest.split(/[\s,./]+/).map(s=>s.trim()).filter(s=>s&&!STOP.has(s));
+  const concepts=new Set(),raw2=[];
+  for(const t of toks){let hit=false;
+    for(const [k,ts] of Object.entries(CONCEPTS)){if(ts.some(w=>w===t||(t.length>=2&&(t.includes(w)&&w.length>=2)||(w.length>=3&&w.includes(t)&&t.length>=2)))){concepts.add(k);hit=true}}
+    const core=t.replace(/(라인|선|쪽|부분|계통|회로)$/,"");if(core&&!STOP.has(core))raw2.push(core);}
+  if(!concepts.size)for(const t of toks)for(const [s,k] of Object.entries(SYMPT)){if(k&&t.includes(s))concepts.add(k)}
+  if(/도면|회로|결선|배선/.test(q))concepts.add("도면");
+  for(const k of ["cpik","ard","ucmp","pug","mncu"])if(q.includes(k)&&!raw2.includes(k))raw2.push(k);
+  return{mdl,concepts:[...concepts],raw:[...new Set(raw2)]}}
+function termsOf(P,extra){const w=new Map();P.raw.forEach(t=>t.length>=1&&w.set(t,3));P.concepts.forEach(k=>CONCEPTS[k].forEach(t=>{if(!w.has(t))w.set(t,1)}));(extra||[]).forEach(t=>{t=String(t).toLowerCase();if(t)w.set(t,Math.max(w.get(t)||0,2))});return w}
+function cnt(h,t){if(t.length<2&&!/^[a-z#]/.test(t))return 0;let n=0,i=h.indexOf(t);while(i>=0&&n<4){n++;i=h.indexOf(t,i+t.length)}return n}
+function mdlScore(tags,mdl){if(!mdl)return 1;if(!tags||!tags.length)return 0;if(tags.includes(mdl))return 1;if(STRICT&&mdl===fam)return 0;if((REL[mdl]||[]).some(r=>tags.includes(r)))return .45;return 0}
+function searchAll(P,mdl,extra){const W=termsOf(P,extra);const wantDraw=P.concepts.includes("도면");
+  const pr=[];if(PAGES)for(const pg of PAGES){const d=DOCBY[pg.d];if(!d)continue;const ms=mdlScore(d.g,mdl);if(!ms)continue;const h=pg.l||(pg.l=pg.t.toLowerCase());
+    let s=0,hits=0;for(const [t,w] of W){const c=cnt(h,t);if(c){s+=w*(1+Math.log(c));hits++}}
+    if(!s)continue;s*=ms*(1+.25*(hits-1));if(d.k==="도면"&&wantDraw)s*=1.6;if(pg.o===1)s*=.8;if(pg.o===2)s*=1.3;if(pg.o===3)s*=1.5;pr.push([pg,s])}
+  pr.sort((a,b)=>b[1]-a[1]);
+  const cap=(arr,n)=>{const c={},o=[];for(const x of arr){c[x[0].d]=(c[x[0].d]||0)+1;if(c[x[0].d]<=3)o.push(x);if(o.length>=n)break}return o};
+  const draw=cap(pr.filter(x=>DOCBY[x[0].d].k==="도면"),10),man=cap(pr.filter(x=>DOCBY[x[0].d].k!=="도면"),10);
+  const cr=[];for(const c of CARDS){const cm=cardModels(c);const ms=mdl?(cm.includes(mdl)?1:(!(STRICT&&mdl===fam)&&(REL[mdl]||[]).some(r=>cm.includes(r)))?.4:0):1;if(!ms)continue;
+    const h=(c.code+" "+c.t+" "+c.cause+" "+c.kw.join(" ")+" "+(c.checks||[]).join(" ")).toLowerCase();let s=0,hits=0;
+    for(const [t,w] of W){const k=cnt(h,t);if(k){s+=w*(1+Math.log(k));hits++}}
+    const g=groupsOf(c);P.concepts.forEach(k=>{if(g.some(x=>k.startsWith(x.slice(0,2))))s+=2});
+    if(s)cr.push([c,s*ms*(1+.2*(hits-1))])}
+  cr.sort((a,b)=>b[1]-a[1]);
+  const dr=[];for(const d of DOCS){const ms=mdlScore(d.g,mdl);if(!ms)continue;const h=(d.n).toLowerCase();let s=0;for(const [t,w] of W)if(t.length>=2&&h.includes(t))s+=w;if(wantDraw&&d.k==="도면")s+=2;if(mdl&&ms===1)s+=1;if(s)dr.push([d,s*ms])}
+  dr.sort((a,b)=>b[1]-a[1]);
+  return{W,cards:cr.slice(0,6).map(x=>x[0]),draw:draw.map(x=>x[0]),man:man.map(x=>x[0]),docs:dr.slice(0,12).map(x=>x[0])}}
+function snip(t,W,n){const l=t.toLowerCase();let best=-1,bw=0;for(const [w,v] of W){if(w.length<2)continue;const i=l.indexOf(w);if(i>=0&&(v>bw||best<0)){best=i;bw=v}}
+  const s=Math.max(0,best-n/3|0),seg=t.slice(s,s+n);return (s>0?"…":"")+hlW(seg,W)+(s+n<t.length?"…":"")}
+function hlW(s,W){let h=esc(s);const ws=[...W.keys()].filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).slice(0,40);
+  if(ws.length){const rx=new RegExp("("+ws.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","ig");h=h.replace(rx,"<mark>$1</mark>")}return h}
+function loadPages(){if(PAGES)return Promise.resolve();if(pagesLoading)return pagesLoading;$("#aStat").textContent="도면·매뉴얼 페이지 색인을 불러오는 중…";
+  const whole=()=>fetch("data/pages.json").then(async r=>{if(!r.ok)throw 0;const tot=+r.headers.get("content-length")||0,rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#aStat").textContent=`페이지 색인 불러오는 중… ${(got/1048576).toFixed(1)}MB${tot?" / "+(tot/1048576).toFixed(1)+"MB":""}`}
+    return JSON.parse(await new Blob(ch).text())});
+  const shards=()=>fetch("data/pg/manifest.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(async m=>{let done=0;const parts=await Promise.all(m.files.map(f=>fetch("data/pg/"+f).then(r=>r.json()).then(j=>{done++;$("#aStat").textContent=`페이지 색인 불러오는 중… ${done}/${m.files.length}`;return j})));return parts.flat()});
+  pagesLoading=shards().catch(whole).then(P=>{PAGES=P;$("#aStat").textContent=""}).catch(()=>{$("#aStat").textContent="페이지 색인을 불러오지 못했습니다. 에러카드와 파일 이름만으로 찾습니다.";PAGES=[]});return pagesLoading}
+function mlabel(m){const x=MODELS.find(z=>z[0]===m);return x?x[1]:"기종 전체"}
+async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares").innerHTML=`<div class="empty">무엇을 찾는지 적어 주세요. 예: ST2 통신라인 이상, WB 브레이크 안 열림, IMS 1007 안전회로 도면</div>`;return}
+  await Promise.all([loadPages(),loadDV()]);lastSig=sigParse(raw);const P=parseQ(raw);let mdl=$("#amdl").value;if(P.mdl&&P.mdl!==mdl){mdl=P.mdl;$("#amdl").value=mdl}
+  if(extra&&extra.concepts)extra.concepts.forEach(k=>CONCEPTS[k]&&!P.concepts.includes(k)&&P.concepts.push(k));
+  const R=searchAll(P,mdl,extra&&extra.terms);lastQ={raw,P,mdl};lastRes=R;
+  $("#arec").innerHTML=`<span class="small">인식:</span><span class="pill hot">${esc(mlabel(mdl))}</span>${P.concepts.map(k=>`<span class="pill">${esc(k)}</span>`).join("")}${P.raw.filter(t=>!P.concepts.length||true).slice(0,5).map(t=>`<span class="pill ghostp">"${esc(t)}"</span>`).join("")}${extra?`<span class="pill okp">Claude 추가어 ${extra.terms.length}개</span>`:""}`;
+  renderAsk(R);const ht=detectHowto(raw);howtoOn="";renderHowto();if(ht.length)$("#ares").insertAdjacentHTML("afterbegin",howtoSec(ht,mdl));$("#ares").insertAdjacentHTML("afterbegin",notesSec([...R.W.keys(),...raw.split(/\s+/)],mdl))}
+
+
+
+/* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
+let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="";
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;
+  [NDB,NAS,NUS]=await Promise.all([c.use("db"),c.use("assets"),c.use("user")]);
+  if(NUS){try{nMe=await NUS.id()||""}catch(e){}}
+  if(NDB){nUnsub=NDB.collection("notes").orderBy("at","desc").limit(800).onSnapshot(q=>{NOTES=q.docs.map(d=>Object.assign({id:d.id},d.data()));nLoadNames();if(!$("#v-note").hidden)renderNotes()},e=>{$("#n_list").innerHTML=`<div class="empty">기록을 불러오지 못했습니다 (${esc(e&&e.code||"")}).</div>`})}
+  else $("#n_list").innerHTML='<div class="empty">이 화면에서는 기록 저장소를 쓸 수 없습니다. claude.ai에 로그인한 상태로 열어 주세요.</div>';
+  if(!NAS){$("#n_ph").disabled=true;$("#n_ph").closest("label").insertAdjacentHTML("beforeend",'<span class="small">사진 올리기는 편집 권한이 있는 사람만 됩니다</span>')}
+  try{if(sampleFn&&(await sampleFn.limits()).images)$("#n_ai").hidden=false}catch(e){}
+}catch(e){}})();
+async function nLoadNames(){if(!NUS||!NUS.profiles)return;const ids=[...new Set(NOTES.map(n=>n.by).filter(x=>x&&!(x in nNames)))];if(!ids.length)return;try{const ps=await NUS.profiles(ids);ids.forEach(i=>nNames[i]=(ps[i]&&ps[i].name)||"")}catch(e){}}
+const nTxt=n=>[n.code,n.sym,n.cause,n.fix,n.tip,n.ai].join(" ").toLowerCase();
+function nMdlLabel(k){return k?mlabel(k):"기종 미지정"}
+function noteCard(n){const when=new Date(n.at||0);const d=`${when.getFullYear()}.${when.getMonth()+1}.${when.getDate()}`;
+  return `<article class="ncard"><h4><span class="tg">${esc(nMdlLabel(n.mdl))}</span>${n.code?`<span class="tg">${esc(n.code)}</span>`:""}${esc(n.sym||"")}${n.by&&n.by===nMe?`<button class="del" data-ndel="${esc(n.id)}" type="button">삭제</button>`:""}</h4>
+  <dl>${n.cause?`<dt>원인</dt><dd>${esc(n.cause)}</dd>`:""}${n.fix?`<dt>조치</dt><dd>${esc(n.fix)}</dd>`:""}${n.tip?`<dt>팁</dt><dd>${esc(n.tip)}</dd>`:""}${n.ai?`<dt>사진 내용</dt><dd>${esc(n.ai)}</dd>`:""}</dl>
+  ${(n.photos||[]).length?`<div class="nimg">${n.photos.map(id=>`<a href="/_blob/${encodeURIComponent(id)}" target="_blank" rel="noopener"><img src="/_blob/${encodeURIComponent(id)}" alt="현장 사진" loading="lazy"></a>`).join("")}</div>`:""}
+  <div class="meta"><span>${esc(nNames[n.by]||"기사")}</span><span>${d}</span></div></article>`}
+function renderNotes(){$("#n_mdl").value=nMdlLabel($("#amdl").value);if(!NDB)return;const q=($("#n_q").value||"").trim().toLowerCase();const m=$("#amdl").value;
+  const L=NOTES.filter(n=>(!m||n.mdl===m||!n.mdl)&&(!q||nTxt(n).includes(q)));$("#n_cnt").textContent=`${L.length}건${m?" · "+mlabel(m):""}`;
+  $("#n_list").innerHTML=L.length?L.slice(0,200).map(noteCard).join(""):'<div class="empty">아직 기록이 없습니다. 위에서 첫 기록을 남겨 주세요.</div>'}
+function notesFor(terms,mdl){if(!NOTES.length)return[];const T=[...terms].map(t=>String(t).toLowerCase()).filter(t=>t.length>=2);const out=[];
+  for(const n of NOTES){if(mdl&&n.mdl&&n.mdl!==mdl)continue;const h=nTxt(n).replace(/\s+/g,"");let s=0;for(const t of T){if(h.includes(t.replace(/\s+/g,"")))s+=t.length>=4?3:2}if(s)out.push([n,s])}
+  return out.sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0])}
+function notesSec(terms,mdl){const L=notesFor(terms,mdl);return L.length?`<section class="asec nsec"><h3>📝 현장 기록 — 기사님들이 실제로 고친 방법 <span class="small">${L.length}건</span></h3><div class="nlist">${L.map(noteCard).join("")}</div></section>`:""}
+let nFiles=[];
+$("#n_ph").addEventListener("change",e=>{nFiles=[...e.target.files].slice(0,6);$("#n_prev").innerHTML=nFiles.map(f=>`<img alt="" src="${URL.createObjectURL(f)}">`).join("")});
+$("#n_q").addEventListener("input",renderNotes);
+$("#n_ai").addEventListener("click",async()=>{if(!sampleFn||!nFiles.length){$("#n_stat").textContent="먼저 사진을 고르세요.";return}const b=$("#n_ai");b.disabled=true;$("#n_stat").textContent="AI가 사진을 읽는 중…";
+  try{const r=await sampleFn.json(`너는 14년차 승강기 정비 전문가다. 현장 사진(제어반 표시창·보드·부품·도면)을 보고 읽을 수 있는 것만 적어라. 추측 금지. 기종: ${mlabel($("#amdl").value)}
+JSON 하나로만: {"code":"표시된 에러코드·표시(없으면 빈 문자열)","sym":"사진으로 보이는 상태 한 줄","seen":"사진에서 읽은 글자·LED·부품명·커넥터 번호를 그대로, 쉼표로"}`,{images:nFiles,modelTier:"default"});
+    if(r){if(r.code&&!$("#n_code").value)$("#n_code").value=String(r.code);if(r.sym&&!$("#n_sym").value)$("#n_sym").value=String(r.sym);window._nAi=String(r.seen||"")}
+    $("#n_stat").textContent="사진에서 읽은 내용: "+(window._nAi||"없음")+" — 맞게 고쳐서 저장하세요."}
+  catch(e){$("#n_stat").textContent="사진을 읽지 못했습니다 ("+(e&&e.code||"오류")+")."}b.disabled=false});
+$("#n_save").addEventListener("click",async()=>{if(!NDB){$("#n_stat").textContent="저장소를 쓸 수 없는 화면입니다.";return}
+  const v=id=>$(id).value.trim();const doc={mk:mk||"",mdl:$("#amdl").value||"",code:v("#n_code"),sym:v("#n_sym"),cause:v("#n_cause"),fix:v("#n_fix"),tip:v("#n_tip"),ai:window._nAi||"",photos:[],by:nMe,at:Date.now()};
+  if(!doc.sym&&!doc.fix&&!doc.code){$("#n_stat").textContent="증상이나 조치 방법을 적어 주세요.";return}
+  const b=$("#n_save");b.disabled=true;try{
+    for(let i=0;i<nFiles.length;i++){if(!NAS)break;$("#n_stat").textContent=`사진 올리는 중 ${i+1}/${nFiles.length}…`;const a=await NAS.upload(nFiles[i]);doc.photos.push(a.id)}
+    $("#n_stat").textContent="저장 중…";await NDB.collection("notes").doc().set(doc);
+    ["#n_code","#n_sym","#n_cause","#n_fix","#n_tip"].forEach(id=>$(id).value="");$("#n_ph").value="";nFiles=[];window._nAi="";$("#n_prev").innerHTML="";$("#n_stat").textContent="저장했습니다. 다음 검색부터 같이 보여줍니다."}
+  catch(e){$("#n_stat").textContent="저장하지 못했습니다: "+(e&&e.message||e&&e.code||"오류")}b.disabled=false});
+$("#n_list").addEventListener("click",async e=>{const b=e.target.closest("[data-ndel]");if(!b||!NDB)return;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="정말 삭제? 한 번 더 누르세요";return}
+  try{await NDB.doc("notes/"+b.dataset.ndel).delete()}catch(err){b.textContent="삭제 실패"}});
+/* ===== 읽기 카드: 본문을 바로 텍스트로 ===== */
+const JUNK=[/※\s*무단\s*복사를?\s*금합?니?다?\.?/g,/보수요원\s*기\S{0,2}\s*향상\s*교육/g,/\d{4}\.\s?\d{2}\.\s?\(REV\.\s?\d+\)/gi,/STVF\s*SYSTEM\s*TROUBLE\s*SHOOTING\s*MANUAL\s*CM-[\w-]+\s*\(\s*\d+\s*\/\s*\d+\s*\)/gi,/Doc\.\s*No\.?.{0,60}?Page\s*\d+\s*\/\s*\d+/gi,/REV\d\s*\d{4}\.\d{2}\.\d{2}\s*TITLE\s*\S+\s*(Operation\s*&\s*Maintenance)?/gi,/(TITLE\s*)?WBVF\s*시스템\s*/g,/\S{0,4}엘리베이터\s*\(주\)\s*\S{0,6}\s*(보수요원\s*)?\S{0,6}교육\s*(\(\d+\)\s*)?(\S{0,4}\s*고객지원부)?/g,/File\s*Name\s*:\s*\S+/gi,/[\u{F0000}-\u{10FFFF}-]+/gu,/[-–_=]{4,}|[.·]{5,}/g];
+function cleanT(t){let x=String(t||"");for(const r of JUNK)x=x.replace(r," ");x=x.replace(/\s*\|\s*도면 표기:.*$/,"");return x.replace(/[ \t\r]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{2,}/g,"\n").trim()}
+function structT(x){return x.replace(/\s(?=(■|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|\(\d{1,2}\)\s|\d{1,2}\)\s|[가-하]\)\s|-\s|•|▣|☞|※|<[^>]{2,14}>|\d{1,2}\.\s(?=\D)|STEP\s?\d))/g,"\n").replace(/\n{2,}/g,"\n")}
+function winT(t,terms){const x=cleanT(t),map=[];let n="";for(let i=0;i<x.length;i++){if(!/\s/.test(x[i])){n+=x[i].toLowerCase();map.push(i)}}
+  let k=-1;for(const w of terms){if(w.length<2)continue;const j=n.indexOf(w);if(j>=0&&(k<0||j<k))k=j}
+  let a=0;if(k>=0){a=Math.max(0,map[k]-220);const b=x.lastIndexOf(" ",a);a=b>0?b+1:a;const s2=x.slice(Math.max(0,a-80),a).search(/[.。)]\s[^.]*$/);if(s2>=0)a=Math.max(0,a-80)+s2+2}
+  let e=Math.min(x.length,a+950);const dot=x.slice(e-150,e).lastIndexOf(". ");if(dot>=0&&e<x.length)e=e-150+dot+1;
+  return (a>0?"… ":"")+x.slice(a,e)+(e<x.length?" …":"")}
+function shing(t){const n=t.toLowerCase().replace(/[^0-9a-z가-힣]/g,"");const S=new Set();for(let i=0;i+6<=n.length;i+=2)S.add(n.slice(i,i+6));return S}
+function simJ(A,B){if(!A.size||!B.size)return 0;let c=0;for(const x of A)if(B.has(x))c++;return c/Math.min(A.size,B.size)}
+function markT(h,terms){const ws=terms.filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).slice(0,40);if(!ws.length)return h;
+  const rx=new RegExp("("+ws.map(w=>w.split("").map(ch=>esc(ch).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s?")).join("|")+")","gi");return h.replace(rx,"<mark>$1</mark>")}
+function readCards(list,terms,max){const out=[];for(const pg of list){const d=DOCBY[pg.d];if(!d)continue;const w=winT(pg.t,terms);if(cleanT(w).length<20)continue;const S=shing(w);
+    const dup=out.find(o=>simJ(o.S,S)>.55);if(dup){dup.same.push(pg);continue}out.push({pg,w,S,same:[]});if(out.length>=(max||8))break}
+  return out}
+function readHtml(cards,terms){return `<div class="rdlist">${cards.map(o=>{const d=DOCBY[o.pg.d];return `<article class="rd"><header><b>${esc(d.n)}</b><span class="pg">${o.pg.p}쪽</span>${o.pg.o===1?'<span class="sc">스캔본 글자 인식 · 오탈자 있을 수 있음</span>':o.pg.o===3?'<span class="sc ok">✔ AI 정리본</span>':""}<a href="${drive(d.id)}#page=${o.pg.p}" target="_blank" rel="noopener">원문 ${o.pg.p}쪽</a></header><div class="rdtx">${markT(esc(structT(o.w)),terms)}</div>${o.same.length?`<footer>같은 내용이 있는 다른 자료 ${o.same.length}곳: ${o.same.slice(0,4).map(p=>esc(DOCBY[p.d].n)+" "+p.p+"쪽").join(" · ")}</footer>`:""}</article>`}).join("")}</div>`}
+let rdCache={};
+async function rdSummarize(key,title,cards){const box=$("#rdai");if(!box||!sampleFn)return;if(rdCache[key]){box.innerHTML=rdCache[key];return}
+  box.innerHTML='<div class="rdai"><b>Claude 정리</b><p class="small">찾은 본문을 순서대로 정리하는 중…</p></div>';
+  const nts=notesFor(HOWTO.filter(t=>title.includes(t[0])).flatMap(t=>t[1]),$("#amdl").value);const src=[...nts.map((n,i)=>`[현장기록${i+1}] ${n.code||""} ${n.sym||""}\n원인: ${n.cause||""}\n조치: ${n.fix||""}\n팁: ${n.tip||""}`),...cards.slice(0,6).map((o,i)=>`[자료${i+1}] ${DOCBY[o.pg.d].n} ${o.pg.p}쪽\n${cleanT(o.w).slice(0,1100)}`)].join("\n\n");
+  try{const r=await sampleFn(`너는 14년차 승강기 정비 전문가다. 아래는 매뉴얼에서 찾은 본문(일부는 스캔 글자 인식이라 오탈자가 있음)이다. 질문: "${title}" (기종: ${mlabel($("#amdl").value)})
+본문에 실제로 있는 내용만으로, 현장 기사가 바로 따라 할 수 있게 한국어로 정리하라. 추측·일반론 금지. 본문에 없으면 "본문에 없음"이라고 써라.
+형식(제목은 그대로):
+■ 준비 조건
+- …
+■ 순서
+① …
+② …
+■ 확인·주의
+- …
+■ 출처
+- 자료명 쪽
+파라미터 번호·주소·설정값·스위치 이름은 본문 표기 그대로 쓰고, 오탈자로 보이는 글자는 (?)로 표시하라.
+
+${src}`,{modelTier:"default"});
+    const h=`<div class="rdai"><b>Claude 정리 — ${esc(title)}</b><div class="rdtx">${esc(r.text||"")}</div><p class="small">본문을 요약한 것입니다. 수치·주소는 아래 원문 카드로 꼭 확인하세요.</p></div>`;rdCache[key]=h;box.innerHTML=h}
+  catch(e){box.innerHTML=`<div class="rdai"><p class="small">정리하지 못했습니다(${esc(e&&e.code||"오류")}). 아래 본문 카드를 보세요.</p></div>`}}
+/* ===== 조정·설정 바로찾기 ===== */
+const HOWTO=[
+ ["도어 속도 조정",["도어속도","개문속도","폐문속도","개폐속도","doorspeed","openspeed","closespeed","개문고속","폐문고속","도어스피드","개문저속","폐문저속","openingspeed","closingspeed","closespd","openspd","open운전","close운전","운행최고속도","nudgspd","개방속도","닫힘속도","열림속도","도어운전속도","doorspd"],["도어","door"]],
+ ["도어 폭(전폭) 학습·측정",["도어폭","전폭","개폐폭","doorwidth","폭학습","폭측정","도어학습","doorlearn","도어튜닝","오토러닝","autolearn","learning","학습운전","티칭","teach"],["도어","door","폭","width"]],
+ ["층고 측정(승강로 학습)",["층고측정","전고측정","층고","전고","floorheight","hoistwaylearn","승강로학습","learningrun","층데이터","pdset","층고학습","위치학습","층높이","floordata","shaftlearn","샤프트학습","층고입력","전층측정"],null],
+ ["리레벨링·착상 조정",["리레벨","재착상","relevel","re-level","착상조정","착상정도","착상오차","착상보정","레벨링","leveling","착상위치","착상거리","착상정밀","착상량"],null],
+ ["하중(무부하·만재) 조정",["무부하","만재","과부하","하중","로드셀","loadcell","weigh","하중검출","하중조정","하중보상","부하보상","noload","fullload","overload","하중설정","하중센서","저울"],null],
+ ["인버터 파라미터 변경",["파라미터","parameter","데이터변경","설정변경","데이터수정","설정값","기능코드","functioncode","로더","loader","키패드","keypad","hht","데이터쓰기","데이터설정"],["변경","수정","설정","쓰기","write","방법","순서","입력","저장","save","edit"]],
+ ["모터 오토튜닝·자극 위치",["오토튜닝","autotuning","auto-tuning","자극","자극위치","poleposition","엔코더옵셋","encoderoffset","자극검출","초기각","자극추정","magnetpole"],null],
+ ["브레이크 갭·조정",["브레이크갭","브레이크조정","라이닝","brakegap","브레이크간극","간극","브레이크토크","제동력","플런저","gap"],["브레이크","brake","bk"]],
+ ["승차감(가감속·저크) 조정",["저크","jerk","가속도","감속도","s커브","s-curve","승차감","가속시간","감속시간","속도패턴","speedpattern","진동"],null],
+ ["점검·수동 운전",["점검운전","수동운전","inspection","ins운전","인칭","inching","점검스위치","수동운행","정밀점검운전"],null],
+ ["에러 이력 보기",["에러이력","고장이력","errorlog","errorhistory","고장기록","에러기록","이력조회","faulthistory","faultlog","이력"],null],
+ ["리셋·초기화",["리셋","reset","초기화","에러해제","고장해제","클리어","clear","initialize"],null],
+ ["비상 구출·브레이크 해방",["구출","브레이크해방","수동해방","비상구출","수동핸들","구출운전","정전구출","rescue","release","ard"],null],
+ ["도어 힘·반전 조정",["도어토크","폐문력","폐문토크","반전","도어힘","doortorque","closingforce","재개방","끼임"],["도어","door"]],
+ ["정격속도·운행속도 설정",["정격속도","운행속도","속도설정","ratedspeed","speedsetting","m/min","mpm","정격"],["속도","speed"]]];
+const PROC=["방법","순서","절차","수순","조정","설정","하는법","step","procedure","①","1)","(1)","확인한다","한다."];
+let howtoOn="";
+function renderHowto(){const el=$("#howto");if(!el)return;el.innerHTML=`<span class="htl">조정·설정 방법 바로찾기 — 기종을 고르고 누르세요</span>`+HOWTO.map(t=>`<button type="button" data-ht="${esc(t[0])}" aria-pressed="${howtoOn===t[0]}">${esc(t[0])}</button>`).join("")}
+function detectHowto(raw){const q=raw.toLowerCase().replace(/\s+/g,"");return HOWTO.filter(t=>t[1].some(w=>w.length>=2&&q.includes(w))||(t[0].replace(/\s|\(|\)|·/g,"").includes(q)&&q.length>=3)).map(t=>t[0])}
+function howtoSearch(names,mdl){const T=HOWTO.filter(t=>names.includes(t[0]));const out=[];if(!PAGES)return out;
+  for(const pg of PAGES){const d=DOCBY[pg.d];if(!d)continue;const ms=mdlScore(d.g,mdl);if(!ms)continue;const h=pg.n||(pg.n=pg.t.toLowerCase().replace(/\s+/g,""));let best=0;
+    for(const [,core,need] of T){let s=0,k=0;for(const w of core){const c=cnt(h,w);if(c){s+=(w.length>=4?3:2)*(1+Math.log(c));k++}}if(!s)continue;if(need&&!need.some(w=>h.includes(w)))continue;s*=1+.3*(k-1);best=Math.max(best,s)}
+    if(!best)continue;let s=best*ms;if(PROC.some(w=>h.includes(w)))s*=1.35;if(d.k==="도면")s*=.25;else if(d.k==="에러집")s*=.6;if(pg.o===1)s*=.85;if(pg.o===3)s*=1.5;out.push([pg,s])}
+  out.sort((a,b)=>b[1]-a[1]);const terms=T.flatMap(t=>t[1]).sort((a,b)=>b.length-a.length);const c={},o=[];for(const x of out){c[x[0].d]=(c[x[0].d]||0)+1;if(c[x[0].d]<=4)o.push(x[0]);if(o.length>=30)break}return o}
+function focusPg(pg,terms){const t=pg.t,map=[];let n="";for(let i=0;i<t.length;i++){if(!/\s/.test(t[i])){n+=t[i].toLowerCase();map.push(i)}}let k=-1;for(const w of terms){const j=n.indexOf(w);if(j>=0&&(k<0||j<k))k=j}
+  if(k<0)return pg;const st=Math.max(0,map[k]-60);if(st<40)return pg;return Object.assign({},pg,{t:"… "+t.slice(st)})}
+function howtoW(names){const W=new Map();HOWTO.filter(t=>names.includes(t[0])).forEach(t=>t[1].forEach(w=>W.set(w,3)));return W}
+
+const HKEY=["도어속도","도어폭","층고","리레벨","하중","파라미터","오토튜닝","브레이크","승차감","점검","이력","리셋","구출","도어힘","정격속도"];
+function adjFor(names,mdl){const ks=HOWTO.map((t,i)=>names.includes(t[0])?HKEY[i]:null).filter(Boolean);
+  return CARDS.filter(c=>c.fam==="조정 방법"&&(!mdl||cardModels(c).includes(mdl))&&ks.some(k=>c.t.replace(/\s+/g,"").includes(k)))}
+function adjHtml(L){return L.map(c=>`<article class="ncard adj"><h4><span class="tg">${esc(c.model.split("·").pop().trim())}</span>${esc(c.t)}</h4><dl>${c.cause?`<dt>준비</dt><dd>${esc(c.cause)}</dd>`:""}${(c.checks||[]).length?`<dt>순서</dt><dd>${esc(c.checks.join("\n"))}</dd>`:""}${(c.fix||[]).length?`<dt>위치</dt><dd>${esc(c.fix.join(", "))}</dd>`:""}${c.tip?`<dt>주의</dt><dd>${esc(c.tip.split(/;\s*/).join("\n"))}</dd>`:""}</dl><div class="meta"><span>출처: ${esc(c.file||"")}</span>${c.fid?`<a href="${drive(c.fid)}" target="_blank" rel="noopener">원문 열기</a>`:""}</div></article>`).join("")}
+function howtoSec(names,mdl){const L=howtoSearch(names,mdl);const terms=HOWTO.filter(t=>names.includes(t[0])).flatMap(t=>t[1]);const C=readCards(L,terms,8);const key=names.join("|")+"@"+mdl;
+  window._rd={key,title:names.join(", "),C};
+  const AJ=adjFor(names,mdl);return (AJ.length?`<section class="asec nsec"><h3>✅ 조정 순서 카드 — ${esc(names.join(", "))} <span class="small">${AJ.length}건 · 매뉴얼에서 정리한 순서</span></h3><div class="nlist">${adjHtml(AJ)}</div></section>`:"")+`<section class="asec"><h3>매뉴얼 본문 — ${esc(names.join(", "))} <span class="small">본문 ${C.length}건${C.reduce((n,o)=>n+o.same.length,0)?" · 같은 내용 "+C.reduce((n,o)=>n+o.same.length,0)+"건 합침":""} · ${esc(mlabel(mdl))}</span></h3>${sampleFn&&C.length?`<button type="button" class="rdbtn" id="rdgo">Claude로 순서 정리 ▸</button>`:""}<div id="rdai"></div>${C.length?readHtml(C,terms):`<div class="empty">이 기종 자료에서 찾지 못했습니다. 기종을 '전체'로 바꾸거나 다른 말로 찾아보세요.</div>`}</section>`}
+document.addEventListener("click",e=>{if(e.target.id==="rdgo"&&window._rd)rdSummarize(window._rd.key,window._rd.title,window._rd.C)});
+async function runHowto(name){howtoOn=name;renderHowto();await loadPages();const mdl=$("#amdl").value;$("#arec").innerHTML=`<span class="small">찾는 중:</span><span class="pill hot">${esc(mlabel(mdl))}</span><span class="pill">${esc(name)}</span>`;
+  $("#ares").innerHTML=notesSec(HOWTO.find(t=>t[0]===name)[1],mdl)+howtoSec([name],mdl);$("#ares").scrollIntoView({block:"start",behavior:"smooth"})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ht]");if(!b)return;runHowto(b.dataset.ht)});
+/* ===== 도면 위치 표시 ===== */
+let DVIDX=null,dvLoading=null,DVDOC={},dvCur=null;
+function loadDV(){if(DVIDX)return Promise.resolve();if(dvLoading)return dvLoading;dvLoading=fetch("data/dvidx.json").then(r=>r.json()).then(j=>{DVIDX=j}).catch(()=>{DVIDX={}});return dvLoading}
+const DCV=["5","12","15","24","48","100","110","125","180","200","220"],ACV=["100","110","200","220","380","440"];
+function esc2(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function tokRx(t){return new RegExp("(^|[^A-Z0-9])"+esc2(t)+"(?=$|[^0-9])")}
+function sigParse(raw){const q=" "+raw.toUpperCase().replace(/[~—–_]/g,"-")+" ",out=[];
+  const add=(key,label,note,toks)=>{if(!out.some(o=>o.key===key))out.push({key,label,note,toks:toks.map(tokRx),raw:toks})};
+  for(const m of q.matchAll(/[^A-Z0-9](?:DC\s?|[PN])(\d{1,3})V?(?=[^0-9A-Z])/g)){const v=m[1];if(!DCV.includes(v))continue;add("DC"+v,`DC${v}V 라인`,`P${v} = DC${v}V (+), N${v} = DC${v}V (−)`,["P"+v,"N"+v,"DC"+v,"DC"+v+"V"])}
+  for(const m of q.matchAll(/[^A-Z0-9](?:AC\s?|[AB])(\d{2,3})V?(?=[^0-9A-Z])/g)){const v=m[1];if(!ACV.includes(v))continue;add("AC"+v,`AC${v}V 라인`,`A${v}·B${v} = AC${v}V 두 선`,["A"+v,"B"+v,"AC"+v,"AC"+v+"V"])}
+  for(const m of q.matchAll(/[^A-Z0-9](380)V?(?=[^0-9A-Z])/g))add("AC380","AC380V 3상","380 = AC380V 동력(R·S·T)",["380","AC380","AC380V"]);
+  for(const m of q.matchAll(/[^A-Z0-9]((?:CN|CT|TB|TC|TR|TA|CM|CX|CO|CC|JP|J|T)\d{1,3})(?:-(\d{1,3}))?(?=[^0-9A-Z])/g)){const c=m[1],pin=m[2];
+    if(/^T\d+$/.test(c)&&!pin&&+c.slice(1)>40)continue;
+    add(c+(pin?"-"+pin:""),pin?`커넥터 ${c} ${pin}번`:`커넥터 ${c}`,pin?`${c}-${pin} = ${c} 커넥터(단자대)의 ${pin}번 핀(라인)`:`${c} = 커넥터·단자대 번호, 뒤 숫자는 핀(라인) 번호`,[pin?c+"-"+pin:c])}
+  const qf=q.replace(/퓨즈\s*(\d{1,2})\s*번?/g," F$1 ");
+  for(const m of qf.matchAll(/[^A-Z0-9]F(\d{1,2})(?=[^0-9A-Z])/g)){const n=m[1];add("F"+n,`퓨즈 F${n}`,`F${n} = ${n}번 퓨즈. 도면에서 퓨즈 F${n}가 걸린 선을 따라 그립니다`,["F"+n])}
+  if(/안전\s*(라인|회로|체인)|세이프티|SAFETY|SAFE\s*LINE/.test(q))add("SAFE","안전회로(안전라인)","안전회로 = 비상정지·완충기·조속기·리미트·도어 스위치가 직렬로 이어진 선. 하나라도 열리면 운전 정지",SAFE_TOKS);
+  return out}
+const SAFE_TOKS=["P110F","ESCP","ESPT","ESTS2","BUF","GOV","UFL","DFL","ESCH","ESCR","EXIT","SAFT","TWS","ESIN","GS","GST","DS","SA","SAF","SAFETY","ESTOP","E-STOP","PES","BFS","GRS","DW","DFC","ES","CDS","HDR","SCS","MHS"];
+function normW(t){return t.toUpperCase().replace(/[~—–_]/g,"-").replace(/[()\[\]{}|,;:'"`]/g,"")}
+function dvHits(text,sig){let n=0;const parts={};for(const s of sig){let k=0;for(const rx of s.toks){const g=new RegExp(rx.source,"g");k+=(text.match(g)||[]).length}if(k){parts[s.key]=k;n+=k}}return{n,parts}}
+function dvRank(sig,mdl,W){if(!DVIDX||!sig.length)return[];const res=[];
+  for(const [key,v] of Object.entries(DVIDX)){const [d,p]=key.split("|");const doc=DOCBY[d];if(!doc)continue;const ms=mdlScore(doc.g,mdl);if(!ms)continue;
+    const h=dvHits(v.t,sig);if(!h.n)continue;let s=h.n*3*ms+Object.keys(h.parts).length*6;
+    const qw=(lastQ&&lastQ.raw||$("#aq").value).toLowerCase().split(/[\s,]+/).filter(t=>t.length>=3&&/[a-z]/.test(t));const dn=doc.n.toLowerCase().replace(/\s/g,"");if(qw.some(t=>dn.includes(t)))s=s*1.6+40;
+    const pg=PAGES&&PAGES.find(x=>x.d===d&&x.p===+p);if(pg&&W){const l=pg.l||(pg.l=pg.t.toLowerCase());for(const [t,w] of W){if(t.length>=2&&!/^\w?\d/.test(t)&&l.includes(t))s+=w*2}}
+    res.push({key,d,p:+p,s,parts:h.parts,sh:v.s})}
+  return res.sort((a,b)=>b.s-a.s).slice(0,8)}
+function sigLegend(sig){return sig.length?`<div class="dvleg">${sig.map(s=>`<span class="pill okp" title="${esc(s.note)}"><b>${esc(s.raw[0])}</b> ${esc(s.note)}</span>`).join("")}</div>`:""}
+function dvSection(sig,list,mdl){if(!sig.length)return"";
+  return `<section class="asec dvsec"><h3>도면에서 위치 표시 <span class="small">${list.length}장</span></h3>${sigLegend(sig)}${list.length?`<div class="inlgrid"><div><div id="dvinl" class="dvinl"></div><div id="dvinl2"></div></div><div id="dvdec">${decodePanel(sig,list,mdl)}</div></div><h4 class="small" style="margin:10px 0 0">다른 도면 쪽</h4>`:""}${list.length?list.map(x=>{const doc=DOCBY[x.d];return `<button class="dvitem" type="button" data-dv="${esc(x.key)}"><span class="ptag dw">도면</span><span class="at"><b>${esc(doc.n)}</b> <span class="pp">${x.p}쪽</span><small>${Object.entries(x.parts).map(([k,n])=>`${esc(k)} ${n}곳`).join(" · ")}</small></span><span class="ar">표시 ▸</span></button>`}).join(""):'<div class="empty">글자 위치를 읽은 도면 중에 맞는 곳이 없습니다. 위치 표시가 되는 도면은 자료실에서 파란 [도면 보기] 버튼이 있는 쪽입니다. 다른 도면은 계속 추가하는 중입니다.</div>'}</section>`}
+let dvSig=[],dvHitsList=[],dvIdx=0,dvZ=1;
+const DVCH={};let dvURL=null;
+async function dvImg(v){if(!v.c)return `data/dv/${v.s}.png`;let p=DVCH[v.c];if(!p)p=DVCH[v.c]=fetch("data/dvp/"+v.c).then(r=>{if(!r.ok)throw new Error("img");return r.blob()});const b=await p;if(dvURL)URL.revokeObjectURL(dvURL);dvURL=URL.createObjectURL(b.slice(v.o,v.o+v.l,"image/png"));return dvURL}
+async function openDV(key,sig,clear){await loadDV();const v=DVIDX[key];if(!v)return;const [d,p]=key.split("|"),doc=DOCBY[d];
+  dvCur={key,d,p:+p,s:v.s};dvSig=clear?[]:(sig&&sig.length?sig:dvSig);$("#dvt").textContent=`${doc?doc.n:""} · ${p}쪽`;$("#dvq").value=dvSig.map(s=>s.raw[0]).join(" ");
+  $("#dvlink").href=drive(d);$("#dvwrap").hidden=false;document.body.style.overflow="hidden";$("#dvimg").removeAttribute("src");$("#dvnet").innerHTML="";dvImg(v).then(u=>{$("#dvimg").src=u}).catch(()=>{$("#dvn").textContent="도면 그림을 불러오지 못했습니다. 원문을 여세요."});$("#dvhl").innerHTML="";$("#dvn").textContent="불러오는 중…";
+  const ds=v.s.split("_")[0];if(!DVDOC[ds]){try{DVDOC[ds]=await (await fetch(`data/dvb/${ds}.json`)).json()}catch(e){DVDOC[ds]={}}}
+  dvZ=innerWidth<700?2.2:1;dvApplyZ();dvMark()}
+function dvWords(){const all=DVDOC[dvCur.s.split("_")[0]]||{};return all[dvCur.s]||[]}
+function dvMark(){const ws=dvWords(),sig=dvSig;let extra=[];const q=$("#dvq").value.trim();
+  const sg=sigParse(q);const used=new Set(sg.flatMap(s=>s.raw));q.toUpperCase().split(/\s+/).filter(t=>t.length>=2&&!used.has(t)).forEach(t=>extra.push(tokRx(t)));
+  const all=sg.length?sg:sig;dvHitsList=[];
+  for(const w of ws){const t=normW(w[0].split("(")[0])||normW(w[0]);let k=null;for(const s of all)if(s.toks.some(rx=>rx.test(t))){k=s.key;break}if(!k&&extra.some(rx=>rx.test(t)))k="글자";if(k)dvHitsList.push({w,k})}
+  dvHitsList.sort((a,b)=>a.w[2]-b.w[2]||a.w[1]-b.w[1]);
+  $("#dvhl").innerHTML=dvHitsList.map((h,i)=>{const [t,x,y,w,hh]=h.w;return `<div class="hl${i===0?" cur":""}" data-i="${i}" style="left:${x/10-0.35}%;top:${y/10-0.45}%;width:${w/10+0.7}%;height:${hh/10+0.9}%" title="${esc(t)}"><span>${esc(t)}</span></div>`}).join("");
+  dvIdx=0;$("#dvn").textContent=dvHitsList.length?`${dvHitsList.length}곳 표시`:(all.length||extra.length?"표시할 글자를 찾지 못했습니다 (글자 인식이 놓친 곳일 수 있음)":"위 칸에 찾을 글자를 넣으세요 (예: P110, CN8-1, T1-12)");$("#dvleg").innerHTML=sigLegend(sg.length?sg:sig);if(dvHitsList.length)setTimeout(()=>dvGo(0),60);dvNets();dvTrace()}
+async function dvTrace(){const cv=$("#dvtr");if(!cv||!dvCur)return;const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);if(!$("#dvline").checked||!dvHitsList.length)return;
+  const img=$("#dvimg");if(!img.getAttribute("src"))await new Promise(r=>setTimeout(r,400));const M=await lineMask(img,dvCur.key);if(!M)return;
+  const nets=traceFrom(M,dvHitsList.slice(0,30).map(h=>Object.assign([...h.w],{col:hitCol(h.k)})));drawTrace(cv,M,nets);$("#dvlinen").textContent=`· 이어진 선 ${nets.length}가닥`}
+function netCol(k){return /^(P|DC)/.test(k)?"#e8251a":/^N/.test(k)?"#1d4ed8":/^(A|R)/.test(k)?"#9333ea":/^(B|S)/.test(k)?"#059669":"#ea580c"}
+function dvNets(){const svg=$("#dvnet");if(!svg||!dvCur)return;const on=$("#dvline").checked,all=((DVDOC[dvCur.s.split("_")[0]]||{})._n||{})[dvCur.s]||{};
+  const sg=sigParse($("#dvq").value.trim()),use=sg.length?sg:dvSig,keys=new Set(use.flatMap(s=>s.raw));let h="",cnt=0;
+  if(on)for(const [k,segs] of Object.entries(all)){if(!keys.has(k))continue;const c=netCol(k);cnt+=segs.length;h+=`<g stroke="${c}">`+segs.map(s=>`<line x1="${+s[0]}" y1="${+s[1]}" x2="${+s[2]}" y2="${+s[3]}"/>`).join("")+"</g>"}
+  svg.innerHTML=h;$("#dvlinen").textContent=on?(cnt?`· 선 ${cnt}토막`:(keys.size?"· 이 쪽은 따라갈 선을 못 찾음":"")):""}
+function dvApplyZ(){$("#dvin").style.width=(dvZ*100)+"%";$("#dvz").textContent=Math.round(dvZ*100)+"%"}
+function dvZoom(f){const sc=$("#dvsc"),cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;dvZ=Math.min(6,Math.max(1,dvZ*f));dvApplyZ();sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2}
+function dvGo(i){if(!dvHitsList.length)return;dvIdx=(i+dvHitsList.length)%dvHitsList.length;document.querySelectorAll("#dvhl .hl").forEach(e=>e.classList.toggle("cur",+e.dataset.i===dvIdx));
+  if(dvZ<1.8){dvZ=innerWidth<700?2.6:1.8;dvApplyZ()}const e=document.querySelector(`#dvhl .hl[data-i="${dvIdx}"]`);if(e)e.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});
+  $("#dvn").textContent=`${dvIdx+1} / ${dvHitsList.length}곳 · ${dvHitsList[dvIdx].w[0]}`}
+function closeDV(){$("#dvwrap").hidden=true;document.body.style.overflow=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dv]");if(b){e.preventDefault();openDV(b.dataset.dv,lastSig);return}
+  const h=e.target.closest("#dvhl .hl");if(h)dvGo(+h.dataset.i)});
+let lastSig=[];
+
+$("#dvclose").addEventListener("click",closeDV);$("#dvprev").addEventListener("click",()=>dvGo(dvIdx-1));$("#dvnext").addEventListener("click",()=>dvGo(dvIdx+1));
+$("#dvzi").addEventListener("click",()=>dvZoom(1.4));$("#dvzo").addEventListener("click",()=>dvZoom(1/1.4));
+$("#dvform").addEventListener("submit",e=>{e.preventDefault();dvMark()});
+document.addEventListener("keydown",e=>{if($("#dvwrap").hidden)return;if(e.key==="Escape")closeDV();if(e.key==="ArrowRight")dvGo(dvIdx+1);if(e.key==="ArrowLeft")dvGo(dvIdx-1)});
+$("#dvsc").addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();dvZoom(e.deltaY<0?1.15:1/1.15)}},{passive:false});
+
+/* ===== 선 따라 그리기 (브라우저 계산) ===== */
+const TRC={};
+async function lineMask(img,id){if(TRC[id])return TRC[id];if(!img.complete||!img.naturalWidth)await img.decode().catch(()=>{});
+  const W=img.naturalWidth,H=img.naturalHeight;if(!W)return null;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0);
+  const d=g.getImageData(0,0,W,H).data,N=W*H,B=new Uint8Array(N);for(let i=0,j=0;i<N;i++,j+=4)B[i]=d[j]<128?1:0;
+  const RL=Math.max(24,W/110|0),L=new Uint8Array(N);
+  for(let y=0;y<H;y++){const o=y*W;let st=-1;for(let x=0;x<=W;x++){const b=x<W&&B[o+x];if(b){if(st<0)st=x}else if(st>=0){if(x-st>=RL)L.fill(1,o+st,o+x);st=-1}}}
+  for(let x=0;x<W;x++){let st=-1;for(let y=0;y<=H;y++){const b=y<H&&B[y*W+x];if(b){if(st<0)st=y}else if(st>=0){if(y-st>=RL)for(let k=st;k<y;k++)L[k*W+x]=1;st=-1}}}
+  const keys=Object.keys(TRC);if(keys.length>3)delete TRC[keys[0]];return TRC[id]={L,W,H}}
+function bfs(M,vis,start,cap){const {L,W,H}=M;const comp=[start];vis[start]=1;let a=W,bx=0,c=H,dd=0;
+  for(let q=0;q<comp.length&&comp.length<cap;q++){const i=comp[q],x=i%W,y=(i/W)|0;if(x<a)a=x;if(x>bx)bx=x;if(y<c)c=y;if(y>dd)dd=y;
+    for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){const nx=x+ox,ny=y+oy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(L[j]&&!vis[j]){vis[j]=1;comp.push(j)}}}
+  return {comp,box:[a,c,bx,dd]}}
+function gapSeeds(M,vis,comp){const {L,W,H}=M,G=Math.max(40,W/45|0),out=[];
+  for(let k=0;k<comp.length;k+=2){const i=comp[k],x=i%W,y=(i/W)|0;
+    if(x>2&&x<W-1&&L[i-1]&&L[i-2]&&!L[i+1]){for(let g=2;g<G&&x+g<W;g++){const j=i+g;if(L[j]){if(!vis[j])out.push(j);break}}}
+    if(x>1&&x<W-2&&L[i+1]&&L[i+2]&&!L[i-1]){for(let g=2;g<G&&x-g>=0;g++){const j=i-g;if(L[j]){if(!vis[j])out.push(j);break}}}
+    if(y>2&&y<H-1&&L[i-W]&&L[i-2*W]&&!L[i+W]){for(let g=2;g<G&&y+g<H;g++){const j=i+g*W;if(L[j]){if(!vis[j])out.push(j);break}}}
+    if(y>1&&y<H-2&&L[i+W]&&L[i+2*W]&&!L[i-W]){for(let g=2;g<G&&y-g>=0;g++){const j=i-g*W;if(L[j]){if(!vis[j])out.push(j);break}}}}
+  return out}
+function traceFrom(M,boxes,opt){opt=opt||{};const {L,W,H}=M,vis=new Uint8Array(W*H),out=[];
+  for(const b of boxes){const x0=b[1]/1000*W,y0=b[2]/1000*H,x1=(b[1]+b[3])/1000*W,y1=(b[2]+b[4])/1000*H,cx=(x0+x1)/2,cy=(y0+y1)/2,P=Math.max(36,W/90);
+    let best=-1,bd=1e18;for(let y=Math.max(0,y0-P|0);y<Math.min(H,y1+P);y++)for(let x=Math.max(0,x0-P|0);x<Math.min(W,x1+P);x++){const i=y*W+x;if(L[i]){const dd=(x-cx)**2+(y-cy)**2;if(dd<bd){bd=dd;best=i}}}
+    if(best<0||vis[best])continue;const r=bfs(M,vis,best,500000);const [a,c,bx,dd]=r.box;
+    if((bx-a)>W*.72&&(dd-c)>H*.72)continue;out.push({comp:r.comp,box:r.box,col:b.col,lv:0})}
+  if(opt.bridge){let q=out.slice(),n=0,tot=out.reduce((s,o)=>s+o.comp.length,0);
+    while(q.length&&n<(opt.max||70)&&tot<1500000){const cur=q.shift();if(opt.maxLv!=null&&cur.lv>=opt.maxLv)continue;for(const sd of gapSeeds(M,vis,cur.comp)){if(vis[sd])continue;const r=bfs(M,vis,sd,300000);const [a,c,bx,dd]=r.box;n++;
+      if((bx-a)>W*.72&&(dd-c)>H*.72)continue;if(r.comp.length<M.W/40)continue;const o={comp:r.comp,box:r.box,col:"#e8251a",lv:cur.lv+1};out.push(o);q.push(o);tot+=r.comp.length;if(n>=(opt.max||70))break}}}
+  out.vis=vis;return out}
+function drawTrace(cv,M,nets){const S=2,W=Math.ceil(M.W/S),H=Math.ceil(M.H/S);cv.width=W;cv.height=H;const g=cv.getContext("2d");g.clearRect(0,0,W,H);g.globalAlpha=.75;
+  for(const n of nets){g.fillStyle=n.col||"#e8251a";g.globalAlpha=n.lv?.4:.55;for(let k=0;k<n.comp.length;k+=2){const i=n.comp[k];g.fillRect((i%M.W)/S|0,((i/M.W)|0)/S|0,1.5,1.5)}}}
+function hitCol(k){return k==="SAFE"?"#e8251a":/^F\d/.test(k)?"#ff7a00":/^(P|DC)\d/.test(k)?"#e8251a":/^N\d/.test(k)?"#1d4ed8":/^(A|B|AC)\d/.test(k)?"#9333ea":"#e0007a"}
+function findHits(ws,sig,extra){const hits=[];for(const w of ws){const t=normW(w[0].split("(")[0])||normW(w[0]);let k=null;for(const s of sig)if(s.toks.some(rx=>rx.test(t))){k=s.key;break}if(!k&&extra&&extra.some(rx=>rx.test(t)))k="글자";if(k)hits.push({w,k})}return hits}
+async function dvDocWords(sh){const ds=sh.split("_")[0];if(!DVDOC[ds]){try{DVDOC[ds]=await (await fetch(`data/dvb/${ds}.json`)).json()}catch(e){DVDOC[ds]={}}}return (DVDOC[ds]||{})[sh]||[]}
+/* 결과 화면 안에 바로 보이는 도면 */
+let inl=null;
+async function dvInline(key,sig,focus){const box=$("#dvinl");if(!box)return;const v=DVIDX[key];if(!v)return;const [d,p]=key.split("|"),doc=DOCBY[d];
+  inl={key,sig,focus:focus||null,crop:true,bridge:false};box.innerHTML=`<div class="small">도면 불러오는 중…</div>`;
+  const ws=await dvDocWords(v.s);const url=await dvImgSep(v);
+  box.innerHTML=`<div class="inlbar"><b>${esc(doc.n)} · ${p}쪽</b><span class="sp"></span><label class="dvtog"><input type="checkbox" id="inlbr" ${inl.bridge?"checked":""}> 접점 건너 끝까지</label><button class="btn" type="button" id="inlcrop">전체 보기</button><button class="btn pri" type="button" data-dv="${esc(key)}">크게 보기 ▸</button></div>
+  <div class="inlfig" id="inlfig"><div class="inlin" id="inlin"><img id="inlimg" alt="도면 ${esc(doc.n)} ${p}쪽" src="${url}"><canvas id="inlcv" class="inlcv"></canvas><div id="inlhl"></div></div></div><p class="small" id="inln"></p>`;
+  $("#inlbr").onchange=e=>{inl.bridge=e.target.checked;inlDraw()};
+  $("#inlcrop").onclick=()=>{inl.crop=!inl.crop;$("#inlcrop").textContent=inl.crop?"전체 보기":"선 부분 확대";inlLayout()};
+  inl.ws=ws;await inlDraw()}
+async function inlDraw(){const sg=inl.focus||inl.sig;const ex=inl.focus&&inl.focusExtra||null;const hits=findHits(inl.ws,sg,ex);inl.hits=hits;
+  $("#inlhl").innerHTML=hits.map(h=>{const [t,x,y,w,hh]=h.w;return `<div class="hl" style="left:${x/10-0.35}%;top:${y/10-0.45}%;width:${w/10+0.7}%;height:${hh/10+0.9}%;border-color:${hitCol(h.k)}" title="${esc(t)}"></div>`}).join("");
+  const img=$("#inlimg"),M=await lineMask(img,inl.key);let nets=[];
+  if(M){const bx=hits.slice(0,30).map(h=>Object.assign([...h.w],{col:hitCol(h.k)}));nets=traceFrom(M,bx,{bridge:inl.bridge,max:6,maxLv:1});drawTrace($("#inlcv"),M,nets)}
+  inl.nets=nets;inl.M=M;if(M&&nets.length)followRefs(nets,M);
+  $("#inln").textContent=hits.length?`표시 ${hits.length}곳 · 이어진 선 ${nets.length}가닥 (주황·빨강 굵은 선 = 같은 선으로 이어진 구간, 참고용)`:"이 쪽에서 찾는 글자를 못 찾았습니다. [크게 보기]에서 다른 글자로 찾아 보세요.";inlLayout()}
+function inlLayout(){const fig=$("#inlfig"),inn=$("#inlin");if(!fig||!inl)return;let bx=null;
+  if(inl.crop&&inl.M&&(inl.hits.length||inl.nets.length)){let a=1e9,b=1e9,c=-1,d=-1;const W=inl.M.W,H=inl.M.H;
+    for(const n of (inl.focus&&inl.hits.length?[]:inl.nets)){a=Math.min(a,n.box[0]/W);b=Math.min(b,n.box[1]/H);c=Math.max(c,n.box[2]/W);d=Math.max(d,n.box[3]/H)}
+    for(const h of inl.hits.slice(0,30)){const [t,x,y,w,hh]=h.w;a=Math.min(a,x/1000);b=Math.min(b,y/1000);c=Math.max(c,(x+w)/1000);d=Math.max(d,(y+hh)/1000)}
+    const m=.03;a=Math.max(0,a-m);b=Math.max(0,b-m);c=Math.min(1,c+m);d=Math.min(1,d+m);if(c-a<.25){const k=(.25-(c-a))/2;a=Math.max(0,a-k);c=Math.min(1,c+k)}if(d-b<.18){const k=(.18-(d-b))/2;b=Math.max(0,b-k);d=Math.min(1,d+k)}bx=[a,b,c-a,d-b]}
+  if(!bx||!inl.M){fig.style.aspectRatio="";inn.style.cssText="";return}
+  const ar=(bx[2]*inl.M.W)/(bx[3]*inl.M.H);fig.style.aspectRatio=String(Math.max(.9,ar));
+  inn.style.cssText=`position:absolute;width:${100/bx[2]}%;left:${-bx[0]/bx[2]*100}%;top:${-bx[1]/bx[3]*100}%`}
+async function dvImgSep(v){if(!v.c)return `data/dv/${v.s}.png`;let p=DVCH[v.c];if(!p)p=DVCH[v.c]=fetch("data/dvp/"+v.c).then(r=>{if(!r.ok)throw new Error("img");return r.blob()});const b=await p;return URL.createObjectURL(b.slice(v.o,v.o+v.l,"image/png"))}
+/* 다른 시트로 이어지는 선 (TO COL.3 A1) 따라가기 */
+function netNear(M,vis,b,pad){const W=M.W,H=M.H;const x0=Math.max(0,b[1]/1000*W-pad|0),x1=Math.min(W-1,(b[1]+b[3])/1000*W+pad|0),y0=Math.max(0,b[2]/1000*H-pad/2|0),y1=Math.min(H-1,(b[2]+b[4])/1000*H+pad/2|0);
+  for(let y=y0;y<=y1;y+=2)for(let x=x0;x<=x1;x+=2)if(vis[y*W+x])return true;return false}
+function sheetTitle(v){if(!v||!v.ct)return"";const w=v.ct[1].split(/\s+/);const two=["MAIN","HALL","SIGNAL","REMOTE","GOV","AUTO","EMP"].includes(w[0]);return `COL.${v.ct[0]} (${w.slice(0,two?2:1).join(" ")})`}
+function followRefs(nets,M){const box=$("#dvinl2");if(!box)return;if(!nets.vis){box.innerHTML="";return}
+  const vis=new Uint8Array(M.W*M.H);for(const n of nets)if(n.lv===0)for(const i of n.comp)vis[i]=1;const h0=inl.hits[0]&&inl.hits[0].w;
+  const ws=inl.ws,refs=[],labels=new Set();
+  for(let i=0;i<ws.length;i++){const w=ws[i],t=w[0].toUpperCase().replace(/^TO/,"");const m=t.match(/^COL\.?(\d+[A-Z]?)$/);
+    if(m&&netNear(M,vis,w,M.W/40)){let grid="";const nx=ws.find(z=>z!==w&&Math.abs(z[2]-w[2])<4&&z[1]>w[1]&&z[1]-(w[1]+w[3])<12&&/^[A-H][\dLI]{1,2}$/.test(z[0].toUpperCase()));if(nx)grid=nx[0].toUpperCase().replace(/[LI]/g,"1");refs.push({col:m[1],grid,dist:h0?Math.hypot(w[1]-h0[1],w[2]-h0[2]):0})}
+    const u=normW(w[0].split("(")[0]);if(/^(P|N|A|B)\d{2,3}F?$/.test(u)&&netNear(M,vis,w,M.W/60))labels.add(u)}
+  refs.sort((a,b)=>a.dist-b.dist);
+  const seen=new Set(),uniq=refs.filter(r=>{const k=r.col+r.grid;if(seen.has(k))return false;seen.add(k);return true});
+  if(!uniq.length){box.innerHTML="";return}
+  const [d]=inl.key.split("|");const cands=[];
+  for(const r of uniq){for(const [k,v] of Object.entries(DVIDX)){if(!k.startsWith(d+"|")||!v.ct)continue;const c=v.ct[0];if(c===r.col||(c.replace(/[A-Z]$/,"")===r.col.replace(/[A-Z]$/,"")&&!/[A-Z]$/.test(r.col)))cands.push({k,r,v})}}
+  {const sk=new Set();for(let i=cands.length-1;i>=0;i--){} }
+  const ded=[];const sk=new Set();for(const c of cands){if(sk.has(c.k))continue;sk.add(c.k);ded.push(c)}cands.length=0;cands.push(...ded);
+  const sv=DVIDX[inl.key];const h=inl.hits[0]&&inl.hits[0].w;
+  inl.follow={uniq,cands,labels:[...labels],srcCol:sv&&sv.ct?sv.ct[0].replace(/[A-Z]$/,""):"",srcGrid:h?"ABCDEFG"[Math.min(6,h[2]/1000*7|0)]+Math.min(10,1+(h[1]/100|0)):""};
+  box.innerHTML=`<div class="follow"><h4>이 선이 이어지는 다른 도면</h4><p class="small">이 쪽 선 끝에 ${uniq.map(r=>`<b>TO COL.${esc(r.col)}${r.grid?" "+esc(r.grid):""}</b>`).join(", ")} 표시가 있습니다. 같은 선 이름: ${[...labels].map(esc).join(", ")||"—"}</p>
+   <div class="chips">${cands.map((c,i)=>`<button type="button" class="chip fol" data-fol="${i}" aria-pressed="${i===0}">${esc(DOCBY[d].n)} <b>${c.k.split("|")[1]}쪽</b> · ${esc(sheetTitle(c.v))}${c.r.grid?" · 칸 "+esc(c.r.grid):""}</button>`).join("")||'<span class="small">같은 문서에서 그 시트를 못 찾았습니다.</span>'}</div><div id="inl2"></div></div>`;
+  if(cands.length)drawFollow(0)}
+async function drawFollow(i){const f=inl.follow,c=f.cands[i];if(!c)return;document.querySelectorAll(".fol").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fol==i));
+  const el=$("#inl2");el.innerHTML='<div class="small">이어진 도면 그리는 중…</div>';const ws=await dvDocWords(c.v.s),url=await dvImgSep(c.v);const [d,p]=c.k.split("|");
+  el.innerHTML=`<div class="inlbar"><b>${esc(DOCBY[d].n)} ${p}쪽 · ${esc(sheetTitle(c.v))}</b><span class="sp"></span><button class="btn pri" type="button" data-dv="${esc(c.k)}">크게 보기 ▸</button></div><div class="inlfig"><div class="inlin"><img id="f2img" alt="이어진 도면" src="${url}"><canvas id="f2cv" class="inlcv"></canvas><div id="f2hl"></div></div></div><p class="small" id="f2n"></p>`;
+  const img=$("#f2img"),M=await lineMask(img,c.k);if(!M)return;
+  // 시작점: 같은 선 이름(P110F 등) 글자, 칸(A1)이 있으면 그 칸에 가까운 것 우선
+  const want=new Set(f.labels.length?f.labels:["P110F","P110"]);let seeds=ws.filter(w=>want.has(normW(w[0].split("(")[0])));let how="같은 선 이름";
+  // 되돌아오는 표시(TO COL.1 E9)로 시작점 찾기
+  const back=[];if(f.srcCol)for(let i=0;i<ws.length;i++){const w=ws[i],t=w[0].toUpperCase().replace(/^TO/,"");let m=t.match(/^COL\.?(\d+)[A-Z]?$/),num=m&&m[1];
+    if(t==="COL"||t==="COL."){const nx=ws.find(z=>z!==w&&Math.abs(z[2]-w[2])<4&&z[1]>w[1]&&z[1]-(w[1]+w[3])<8&&/^\d+[A-Z]?$/.test(z[0]));if(nx)num=nx[0].replace(/[A-Z]$/,"")}
+    if(num===f.srcCol){const gr=ws.find(z=>z!==w&&Math.abs(z[2]-w[2])<4&&z[1]>w[1]&&z[1]-(w[1]+w[3])<30&&/^[A-H][\dLI]{1,2}$/.test(z[0].toUpperCase()));
+      const end=gr||w;back.push(Object.assign([w[0]+(gr?" "+gr[0]:""),w[1],w[2],end[1]+end[3]-w[1]+2,w[4]],{g:gr?gr[0].toUpperCase():""}))}}
+  if(back.length){back.sort((a,b)=>(b.g===f.srcGrid)-(a.g===f.srcGrid));const bs=back.filter(b=>!f.srcGrid||b.g===f.srcGrid);seeds=(bs.length?bs:back).slice(0,2).concat(seeds.slice(0,1));how="되돌아오는 표시"}
+  if(c.r.grid){const gx=(+c.r.grid.slice(1)-.5)/10*1000,gy=("ABCDEFGH".indexOf(c.r.grid[0])+.5)/7*1000;seeds.sort((a,b)=>Math.hypot(a[1]-gx,a[2]-gy)-Math.hypot(b[1]-gx,b[2]-gy));seeds=seeds.slice(0,2)}else seeds=seeds.slice(0,3);
+  const nets=traceFrom(M,seeds.map(w=>Object.assign([...w],{col:"#ff7a00"})),{bridge:true,max:90});drawTrace($("#f2cv"),M,nets);
+  $("#f2hl").innerHTML=seeds.map(w=>`<div class="hl cur" style="left:${w[1]/10-0.35}%;top:${w[2]/10-0.45}%;width:${w[3]/10+0.7}%;height:${w[4]/10+0.9}%"></div>`).join("");
+  const onNet=[];for(const w of ws){const u=normW(w[0].split("(")[0]);if(u.length>=2&&/[A-Z]/.test(u)&&!/^(TO|COL\.?\d*|CP|HARNESS)$/.test(u)&&netNear(M,nets.vis,w,M.W/120))onNet.push(u)}
+  const SAFE=new Set(SAFE_TOKS.concat(["UFL","DFL","TWS1","TWS2","LDS","ESCR","EMLD","SAFT","DZX1","DZX2","MC1","MC2"]));
+  const uq=[...new Set(onNet)].filter(t=>SAFE.has(t)||/^CN-[A-Z]{1,2}\d{1,3}[A-Z]?-\d{1,3}$/.test(t)||/^(P|N)\d{2,3}F?$/.test(t)).sort((a,b)=>SAFE.has(b)-SAFE.has(a)).slice(0,40);
+  $("#f2n").innerHTML=seeds.length?`시작(${how}): <b>${esc(seeds.map(w=>w[0]).join(", "))}</b> → 접점을 건너 이어진 선 ${nets.length}토막을 그렸습니다 (주황 = 시작 선, 빨강 = 접점 건너 이어진 구간, 참고용).<br>이 선을 따라 지나가는 접점·단자: ${uq.map(t=>`<span class="pill${SAFE.has(t)?" okp":""}">${esc(t)}</span>`).join(" ")||"—"}${(()=>{const L=swTips(uq.join(" "));return L.length?`<div class="swlist"><h4>이 선에 있는 스위치·부품 고장 TIP</h4>${swTipHtml(L)}</div>`:""})()}`:"시작할 선 이름(P110F 등)을 이 쪽에서 못 찾았습니다. [크게 보기]에서 직접 찾아 보세요."}
+document.addEventListener("click",e=>{const b=e.target.closest(".fol");if(b)drawFollow(+b.dataset.fol)});
+function swTips(text){const T=" "+String(text).toUpperCase().replace(/[_]/g,"-")+" ";return CARDS.filter(c=>c.fam==="스위치 고장팁"&&c.kw.some(k=>/[A-Z]/.test(k)&&k.length>=2&&new RegExp("[^A-Z0-9]"+esc2(k)+"(?=[^A-Z0-9])").test(T)))}
+function swTipHtml(list){return list.map(c=>`<div class="swt"><b>${esc(c.t)}</b><small>원인: ${esc(c.cause)}</small><small>점검: ${esc(c.checks.join(" / "))}</small><small class="tipl">TIP: ${esc(c.tip)}</small></div>`).join("")}
+/* 도면 해독 + TIP */
+function fuseInfo(n){const out=[];for(const c of CARDS){if(c.fam!=="도면 표기 사전"||!/F1~F13|퓨즈/.test(c.code+c.t))continue;const t=c.tip||"";for(const seg of t.split(/,\s*/)){const m=seg.match(/^((?:F\d+\/?)+)\s*(\([^)]*\))?\s*:\s*(.+)$/);if(m&&m[1].split("/").includes("F"+n))out.push({mdl:c.model,txt:`F${n}${m[2]?" "+m[2]:""} → ${m[3]}`,file:c.file})}}return out}
+function chainFor(doc,mdl){const tags=new Set([...(doc&&doc.g||[]),mdl].filter(Boolean));const L=CARDS.filter(c=>c.fam==="안전회로 순서"&&cardModels(c).some(t=>tags.has(t)));
+  const by={};L.forEach(c=>{const k=c.model;(by[k]||(by[k]=[])).push(c)});const best=Object.values(by).sort((a,b)=>b.length-a.length)[0]||[];return best.sort((a,b)=>a.code.localeCompare(b.code,"en",{numeric:true}))}
+function stepToks(c){const s=(c.t+" "+c.cause).toUpperCase();const t=new Set();for(const m of s.matchAll(/\b(CN_?[A-Z]{0,2}\d{1,3}[A-Z]?-\d{1,3}|TB[A-Z]{1,3}-\d{1,3}|[A-Z]{2,5}\d?)\b/g)){const x=m[1].replace("CN_","CN_");if(/^(DC|AC|THE|AND|HHT|GPIO|INPUT|ON|OFF|ER|MRL|COP|SAF|N110|TR1|BR1)$/.test(x))continue;t.add(x)}return [...t].slice(0,8)}
+function decodePanel(sig,list,mdl){if(!list.length)return"";const top=list[0],doc=DOCBY[top.d],pg=PAGES.find(x=>x.d===top.d&&x.p===top.p);const txt=pg?pg.t:"";
+  const col=(txt.match(/COL\.?\s*\d+[A-Z]?\s*\(([A-Z][A-Z .&\/-]{2,30})\)/)||[])[0];const v=DVIDX[top.key];const toks=v?v.t:"";
+  const cnt=(rx)=>{const m=toks.match(rx)||[];return [...new Set(m.map(x=>x.trim()))]};
+  const volt=cnt(/ (?:P|N)(?:24|48|110|125|180|220)F? /g),ac=cnt(/ (?:A|B)(?:110|220|380) /g),fu=cnt(/ F\d{1,2} /g),cn=cnt(/ CN-?[A-Z]{0,2}\d{1,3}-\d{1,3} /g);
+  let h=`<div class="dec"><h4>이 도면 읽는 법</h4><ul class="decl">`;
+  const stt=sheetTitle(v)||col||"";h+=`<li><b>무슨 시트:</b> ${esc(doc.n)} <b>${top.p}쪽</b>${stt?` · <b>${esc(stt)}</b>`:""}${/SAFETY/.test(stt)?" = 안전회로 시트":/POWER/.test(stt)?" = 전원 시트":""}</li>`;
+  if(volt.length||ac.length)h+=`<li><b>전원 표기:</b> ${[...volt,...ac].slice(0,10).map(t=>`<span class="pill">${esc(t)}</span>`).join(" ")} <span class="small">P=DC(+) · N=DC(−) · A/B=AC 두 선</span></li>`;
+  if(fu.length)h+=`<li><b>이 쪽 퓨즈:</b> ${fu.slice(0,13).map(t=>`<button class="pill okp decf" type="button" data-fz="${esc(t)}">${esc(t)}</button>`).join(" ")} <span class="small">누르면 그 퓨즈 선을 그립니다</span></li>`;
+  if(cn.length)h+=`<li><b>커넥터:</b> ${cn.slice(0,12).map(t=>`<span class="pill">${esc(t)}</span>`).join(" ")} <span class="small">CN_S1-2 = S1 커넥터 2번 핀</span></li>`;
+  h+=`</ul>`;
+  for(const s of sig.filter(s=>/^F\d/.test(s.key))){const fi=fuseInfo(s.key.slice(1));h+=`<div class="tipbox"><b>퓨즈 ${esc(s.key)}</b> ${fi.length?fi.map(f=>`<div>${esc(f.txt)} <span class="small">(${esc(f.mdl.replace(/ 도면 표기$/,""))} · ${esc(f.file)})</span></div>`).join(""):'<div class="small">이 기종 퓨즈 표가 아직 없습니다. 도면의 FUSE TABLE 쪽을 확인하세요.</div>'}<div class="small">도면 위 주황 선 = ${esc(s.key)}와 같은 선으로 이어진 구간. 퓨즈 앞뒤 선을 따라가 어느 보드·단자로 가는지 보세요. 끊김 확인: 퓨즈 양단 전압이 한쪽만 있으면 단선.</div></div>`}
+  const ch=chainFor(doc,mdl);
+  if(ch.length&&(sig.some(s=>s.key==="SAFE")||/SAFETY/.test(col||""))){h+=`<div class="chain"><h4>안전라인 순서 <span class="small">${esc(ch[0].model.replace(/^.*· /,""))} · 위에서부터 전기가 흐르는 순서. 단계를 누르면 도면에서 그 접점·단자를 찾아 그립니다</span></h4><ol>`+
+    ch.map((c,i)=>`<li><button type="button" class="stp" data-stp="${i}"><b>${esc(c.code)} ${esc(c.t.replace(/^\[[^\]]*\]\s*\S+\s*/,""))}</b><small>${esc(c.cause)}</small>${c.checks.length?`<small>측정: ${esc(c.checks.join(" / "))}</small>`:""}${c.fix&&c.fix.length?`<small>위치: ${esc(c.fix.join(" / "))}</small>`:""}${c.tip?`<small class="tipl">TIP: ${esc(c.tip)}</small>`:""}${swTips(c.t).slice(0,1).map(t=>`<small class="tipl">스위치 고장 TIP: ${esc(t.cause)} → ${esc(t.tip)}</small>`).join("")}</button></li>`).join("")+`</ol></div>`;inl&&(inl.chain=ch)}
+  return h+`</div>`}
+function pageItem(pg,W,i,tag){const d=DOCBY[pg.d];return `<details class="aitem" data-ref="${tag}${i}"><summary><span class="ptag ${d.k==="도면"?"dw":"mn"}">${d.k==="도면"?"도면":"매뉴얼"}</span><span class="at"><b>${esc(d.n)}</b> <span class="pp">${pg.p}쪽</span>${pg.o===2?'<span class="small"> · 도면 시트 내용 정리</span>':pg.o?'<span class="small"> · 스캔본(글자 인식)</span>':""}<small>${snip(pg.t,W,140)}</small></span><span class="ar">▸</span></summary>
+  <div class="body">${d.k==="도면"?`<div class="small">이 쪽 표기: ${esc(((DVIDX&&DVIDX[pg.d+"|"+pg.p]||{}).t||"").split(" ").filter(t=>/^(P|N|A|B)\d{2,3}F?$|^F\d{1,2}$|^CN-?[A-Z]{0,2}\d{1,3}-\d{1,3}$|^COL\.?\d/.test(t)).filter((t,i,a)=>a.indexOf(t)===i).slice(0,24).join(" · ")||"—")}</div><details class="raw"><summary class="small">인식된 글자 전체 보기</summary><div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div></details>`:`<div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div>`}${DVIDX&&DVIDX[pg.d+"|"+pg.p]?`<button class="btn pri dvbtn" type="button" data-dv="${esc(pg.d+"|"+pg.p)}">도면 크게 보기 · 위치 표시</button>`:""}<div class="small" style="margin-top:6px"><a href="${drive(d.id)}" target="_blank" rel="noopener">원문 열기 → ${pg.p}쪽으로 이동</a><span class="url">${drive(d.id)}</span></div></div></details>`}
+function renderAsk(R){const W=R.W;const sec=(t,n,h)=>`<section class="asec"><h3>${t} <span class="small">${n}</span></h3>${h}</section>`;
+  const cards=R.cards.map((c,i)=>`<details class="aitem" data-ref="C${i}"><summary><span class="code">${esc(c.code)}</span><span class="at"><b>${esc(c.t)}</b><small>${esc(c.model)} · ${esc(c.tip||"")}</small></span><span class="ar">▸</span></summary><div class="body">${body(c)}</div></details>`).join("");
+  const docs=R.docs.map(d=>`<div class="doc"><b>${hlW(d.n,W)}</b><small>${esc(d.k)} · ${esc((d.g||[]).map(mlabel).join(", ")||"기종 미분류")} · ${d.mb}MB</small><a href="${drive(d.id)}" target="_blank" rel="noopener">열기</a></div>`).join("");
+  const sig=lastSig,dvl=dvRank(sig,lastQ?lastQ.mdl:"",W);
+  $("#ares").innerHTML=`<div id="aai"></div>`+dvSection(sig,dvl,lastQ?lastQ.mdl:"")+
+   sec("관련 에러코드",R.cards.length+"건",cards||`<div class="empty">맞는 에러 카드가 없습니다.</div>`)+
+   sec("도면 페이지",R.draw.length+"쪽",R.draw.map((p,i)=>pageItem(p,W,i,"D")).join("")||`<div class="empty">맞는 도면 페이지가 없습니다. 아래 파일 목록을 확인하세요.</div>`)+
+   (()=>{const terms=[...W.keys()];const C=readCards(R.man,terms,8);return sec("매뉴얼 본문",C.length+"건"+(C.reduce((n,o)=>n+o.same.length,0)?" · 같은 내용 "+C.reduce((n,o)=>n+o.same.length,0)+"건 합침":""),C.length?readHtml(C,terms):`<div class="empty">맞는 매뉴얼 내용이 없습니다.</div>`)})()+
+   sec("관련 파일",R.docs.length+"개",`<div class="docs" style="max-height:none">${docs||'<div class="empty">없습니다.</div>'}</div>`);
+  if(dvl.length){const ch=chainFor(DOCBY[dvl[0].d],lastQ?lastQ.mdl:"");dvInline(dvl[0].key,sig).then(()=>{if(inl)inl.chain=ch})}}
+document.addEventListener("click",e=>{const f=e.target.closest(".decf");if(f&&inl){inl.focus=sigParse(" "+f.dataset.fz+" ");inl.focusExtra=null;inlDraw();$("#dvinl").scrollIntoView({block:"start",behavior:"smooth"});return}
+  const st=e.target.closest(".stp");if(st&&inl&&inl.chain){const c=inl.chain[+st.dataset.stp];document.querySelectorAll(".stp").forEach(b=>b.classList.toggle("on",b===st));
+    const toks=stepToks(c);inl.focus=[];inl.focusExtra=toks.map(t=>tokRx(normW(t)));inlDraw().then(()=>$("#inln").insertAdjacentText("afterbegin",`${c.code} 찾는 글자: ${toks.join(", ")} · `));$("#dvinl").scrollIntoView({block:"start",behavior:"smooth"})}});
+let sampleFn=null;(async()=>{try{const c=window.claude&&window.claude.use?await window.claude.use("sample"):null;if(c){sampleFn=c;$("#aai-btn").hidden=false}}catch(e){}})();
+async function askClaude(){if(!sampleFn)return;const raw=$("#aq").value.trim();if(!raw)return;const btn=$("#aai-btn");btn.disabled=true;
+  const box=()=>$("#aai")||($("#ares").insertAdjacentHTML("afterbegin",'<div id="aai"></div>'),$("#aai"));
+  try{$("#aStat").textContent="Claude가 질문의 뜻을 풀고 있습니다…";
+    const mdl=$("#amdl").value;
+    const ex=await sampleFn.json(`너는 14년차 승강기 정비 전문가다. 정비사의 검색 문장을 보고 도면·매뉴얼·에러코드에서 찾을 검색어로 풀어라.
+검색 문장: "${raw}"
+선택된 기종: ${mlabel(mdl)}
+가능한 기종 코드: ${MODELS.map(m=>m[0]).filter(Boolean).join(", ")}
+가능한 주제: ${Object.keys(CONCEPTS).join(", ")}
+JSON 하나로만 답하라: {"model":"기종 코드 또는 빈 문자열","concepts":["주제"],"terms":["도면·매뉴얼에 실제로 적혀 있을 법한 단어 8~20개(한글·영문 약어·신호명·보드명·커넥터명·에러코드)"]}`,{modelTier:"quick"});
+    if(ex&&ex.model&&MODELS.some(m=>m[0]===ex.model))$("#amdl").value=ex.model;
+    const extra={terms:(ex&&Array.isArray(ex.terms)?ex.terms:[]).slice(0,24).map(String),concepts:(ex&&Array.isArray(ex.concepts)?ex.concepts:[])};
+    await runAsk(extra);const R=lastRes;
+    const cand=[...R.cards.slice(0,8).map((c,i)=>`C${i} [에러 ${c.code}] ${c.t} — ${c.model} — 원인: ${String(c.cause).slice(0,140)} — 팁: ${c.tip||""}`),
+      ...R.draw.slice(0,8).map((p,i)=>`D${i} [도면] ${DOCBY[p.d].n} ${p.p}쪽 — ${p.t.slice(0,260)}`),
+      ...R.man.slice(0,8).map((p,i)=>`M${i} [매뉴얼] ${DOCBY[p.d].n} ${p.p}쪽 — ${p.t.slice(0,260)}`),...notesFor([...R.W.keys()],$("#amdl").value).map((n,i)=>`N${i} [현장 기록] ${n.code||""} ${n.sym||""} — 원인: ${n.cause||""} — 조치: ${String(n.fix||"").slice(0,300)} — 팁: ${n.tip||""}`)].join("\n");
+    $("#aStat").textContent="Claude가 찾은 자료를 정리하고 있습니다…";const b=box();b.innerHTML=`<div class="aibox"><b>Claude 정리</b><p class="small">정리 중…</p></div>`;
+    const out=await sampleFn.json(`너는 14년차 승강기 정비 전문가다. 현장 정비사의 질문에 아래 후보 자료만 근거로 답하라. 후보에 없는 내용은 지어내지 말고, 수치·단자번호는 원문 확인하라고 적어라.
+질문: "${raw}" / 기종: ${mlabel($("#amdl").value)}
+후보 자료:
+${cand||"(없음)"}
+JSON 하나로만 답하라: {"summary":"2~3문장 한국어 요약","steps":["현장 점검 순서 3~6개, 짧게"],"picks":[{"ref":"C0|D1|M2 같은 후보 번호","why":"이 자료를 보는 이유 한 줄"}]}`,{modelTier:"default"});
+    const picks=(out&&Array.isArray(out.picks)?out.picks:[]).filter(p=>p&&/^[CDM]\d+$/.test(p.ref)).slice(0,8);
+    b.innerHTML=`<div class="aibox"><b>Claude 정리</b><p></p><ol class="fx"></ol><div class="apicks"></div><p class="small">후보 자료만 보고 정리한 내용입니다. 수치·단자 번호는 원문으로 확인하세요.</p></div>`;
+    b.querySelector("p").textContent=out&&out.summary||"정리 결과가 없습니다.";
+    const ol=b.querySelector("ol");(out&&Array.isArray(out.steps)?out.steps:[]).slice(0,8).forEach(s=>{const li=document.createElement("li");li.textContent=String(s);ol.appendChild(li)});
+    const pk=b.querySelector(".apicks");picks.forEach(p=>{const el=document.querySelector(`#ares [data-ref="${p.ref}"]`);if(!el)return;el.classList.add("picked");const a=document.createElement("button");a.type="button";a.className="pickb";
+      const lab=el.querySelector(".at b")?el.querySelector(".at b").textContent:p.ref;const pp=el.querySelector(".pp");a.textContent=lab+(pp?" "+pp.textContent:"")+" — "+String(p.why||"");a.addEventListener("click",()=>{el.open=true;el.scrollIntoView({behavior:"smooth",block:"center"})});pk.appendChild(a)});
+    $("#aStat").textContent=""}
+  catch(e){$("#aStat").textContent=e&&e.code==="not_granted"?"Claude 정리를 쓰려면 권한을 허용해 주세요.":e&&e.code==="rate_limited"?"잠시 후 다시 눌러 주세요.":"Claude 정리에 실패했습니다. 기본 검색 결과는 그대로 쓸 수 있습니다."}
+  finally{btn.disabled=false}}
+
+/* ===== 전압 라인 지도 ===== */
+let LM=null,lnM="",lnD="";async function loadLM(){if(LM)return;try{LM=await (await fetch("data/linemap.json")).json()}catch(e){LM={}}}
+const LG=[["AC380","AC 380V 동력","#57534e",["R380","S380","T380"]],["AC220","AC 220V 제어·조명","#9333ea",["A220","B220"]],["AC220B","AC 220V 건물 전원 (카 조명·콘센트)","#a21caf",["22X","22Y"]],["AC220T","AC 220V 옵션 TR2 (세이프텍 BK)","#86198f",["A220","B220"]],["AC110B","AC 86~110V 3상 (브레이크·안전 정류 입력)","#a855f7",["R110","S110","T110"]],["DC110B","DC 110V 브레이크","#f97316",["B3","B4"]],["AC200","AC 200V","#9333ea",["AC200","R200"]],["AC110","AC 110V","#c026d3",["A110","B110"]],["AC100","AC 100V","#c026d3",["AC100"]],["AC55","AC 55V","#be185d",["A55","B55"]],["AC38","AC 38V","#be185d",["AC38"]],
+ ["DC180","DC 180V 브레이크 (PWR B'd P180·N180)","#ea580c",["P180","N180"]],["DCBK","DC 브레이크 (VCON P160·N160)","#ea580c",["P160","N160","B3","B4"]],["DC125","DC 125V 안전회로","#e8251a",["P125","N125"]],["DC110","DC 110V 안전회로","#e8251a",["P110","N110"]],["DC48","DC 48V","#16a34a",["P48","N48"]],["DC24","DC 24V 제어·신호","#1d4ed8",["P24","N24"]]];
+async function renderLine(){await Promise.all([loadLM(),loadDV()]);const docs=DOCS.filter(d=>LM[d.id]);const ms={};
+  docs.forEach(d=>(d.g.length?d.g:["기타"]).forEach(g=>(ms[g]||(ms[g]=[])).push(d)));
+  const keys=Object.keys(ms).sort((a,b)=>{const ia=MODELS.findIndex(m=>m[0]===a),ib=MODELS.findIndex(m=>m[0]===b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  if(!lnM||!ms[lnM])lnM=keys.includes("WB")?"WB":keys[0];
+  $("#lnm").innerHTML=keys.map(k=>`<button class="chip" type="button" data-lnm="${esc(k)}" aria-pressed="${k===lnM}">${esc(k==="기타"?"기종 미분류":mlabel(k).replace(/ \(.*\)/,""))}<i>${ms[k].length}</i></button>`).join("");
+  const L=(ms[lnM]||[]).slice().sort((a,b)=>lmPages(b.id)-lmPages(a.id));if(!L.some(d=>d.id===lnD))lnD=L[0]?L[0].id:"";
+  $("#lnd").innerHTML=L.map(d=>`<option value="${d.id}"${d.id===lnD?" selected":""}>${esc(d.n)} (${lmPages(d.id)}쪽)</option>`).join("");drawLine()}
+function lmPages(id){const m=LM[id]||{};return new Set(Object.values(m).flat().map(e=>e.p)).size}
+const ZC={"제어반":"#eef2f7","기계실":"#e7e5e4","승강로":"#dcfce7","피트":"#fef3c7","카 상부":"#dbeafe","카 내":"#ede9fe","승장":"#fce7f3"};
+function zoneOf(c){const z=(c.fix||[]).join(" ");for(const k of ["카 상부","카 내","피트","승장","제어반","기계실","승강로"])if(z.includes(k))return k;if(/COP|카 내부/.test(z))return"카 내";if(/카 도어|카상부|Car Top/i.test(z))return"카 상부";if(/승장|각 층/.test(z))return"승장";if(/피트|PIT/i.test(z))return"피트";return"제어반"}
+function ntype(c){const t=c.t;if(/^[A-Z][A-Z0-9 \-]{1,14}$/.test(t)&&!/^(TB|CN|CT|T)\d/.test(t))return/^(X29|SA|SAF|MC\d?)$/.test(t)?"load":"sw";if(/^(TR1|PS1|SMPS|정류|건물|안전회로 전원)/.test(t))return"src";if(/퓨즈|차단기|NFB|^F\d/.test(t))return"brk";if(/변압기|TR1|SMPS|PS1|정류|전원 입력|전원 \(별도\)|건물|전원 공급/.test(t))return"src";if(/모터|코일|램프|팬|FAN/i.test(t))return"load";if(/스위치|접점|접촉기|릴레이|인터록|MC2|BKA|RE1|NPR|ESCP|GOV/.test(t))return"sw";if(/단자|커넥터|입력|출력/.test(t))return"conn";return"dev"}
+function wrapT(s,n){const ws=String(s).split(/\s+/).filter(Boolean),out=[];let cur="";for(const w of ws){if(!cur)cur=w;else if((cur+" "+w).length<=n)cur+=" "+w;else{out.push(cur);cur=w}}if(cur)out.push(cur);return out.flatMap(x=>x.length>n+7?x.match(new RegExp(".{1,"+(n+3)+"}","g")):[x]).slice(0,4)}
+function sym(t,x,y,col){switch(t){
+  case"brk":return `<rect x="${x-16}" y="${y-7}" width="32" height="14" rx="2" fill="#fff" stroke="${col}" stroke-width="2"/><line x1="${x-16}" y1="${y}" x2="${x+16}" y2="${y}" stroke="${col}" stroke-width="1"/>`;
+  case"sw":return `<rect x="${x-18}" y="${y-6}" width="36" height="12" fill="#fff"/><line x1="${x-18}" y1="${y}" x2="${x-8}" y2="${y}" stroke="${col}" stroke-width="3"/><line x1="${x+8}" y1="${y}" x2="${x+18}" y2="${y}" stroke="${col}" stroke-width="3"/><line x1="${x-8}" y1="${y-11}" x2="${x-8}" y2="${y+11}" stroke="${col}" stroke-width="2.5"/><line x1="${x+8}" y1="${y-11}" x2="${x+8}" y2="${y+11}" stroke="${col}" stroke-width="2.5"/><line x1="${x-14}" y1="${y+12}" x2="${x+14}" y2="${y-12}" stroke="${col}" stroke-width="2"/>`;
+  case"src":return `<rect x="${x-22}" y="${y-16}" width="44" height="32" rx="4" fill="#fff" stroke="${col}" stroke-width="2.5"/><path d="M${x-12} ${y} q6 -9 12 0 t12 0" fill="none" stroke="${col}" stroke-width="2"/>`;
+  case"load":return `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${col}" stroke-width="2.5"/><path d="M${x-8} ${y} q4 -8 8 0 t8 0" fill="none" stroke="${col}" stroke-width="2"/>`;
+  case"conn":return `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+  default:return `<rect x="${x-24}" y="${y-13}" width="48" height="26" rx="3" fill="#fff" stroke="${col}" stroke-width="2"/>`}}
+function lineSteps(g,doc,ch){const tags=lnM?new Set([lnM]):new Set(doc.g||[]);
+  let L=CARDS.filter(c=>c.fam==="전압 라인 순서"&&c.code.toUpperCase().startsWith(g+"-")&&cardModels(c).some(t=>tags.has(t))).map(c=>{const m=c.code.slice(g.length+1).match(/^(\d+)([a-z]?)/i)||[0,0,""];return{c,n:+m[1],br:(m[2]||"").toLowerCase(),id:c.id}});
+  const chG=ch.length&&/P125/.test(ch.map(c=>c.t+c.cause).join(" "))?"DC125":"DC110";
+  if(g===chG&&ch.length){const mx=L.filter(x=>!x.br||x.br==="a").reduce((a,x)=>Math.max(a,x.n),0);ch.forEach((c,i)=>{if(L.length&&/S01/.test(c.code))return;L.push({c,n:mx+i+1,br:"",chain:i})})}
+  L.sort((a,b)=>a.n-b.n||a.br.localeCompare(b.br));if(L.some(x=>(x.c.code||"").includes(".")))return L.filter(x=>x.chain==null);return L.flatMap(expandStep)}
+const SWZ=[[/GOV/,"기계실"],[/PMR|NPR|E-STOP|CP |X29|SA\b|SAF/,"제어반"],[/UFL|DFL|FL\b/,"승강로"],[/BUF|PIT/,"피트"],[/SAFT|ESDN|RESON|EXIT|ESCH|ESCR|TWS|GS\b|GST/,"카 상부"],[/ESIN|COP/,"카 내"],[/INTER|DS\b|LOCK/,"승장"]];
+function expandStep(st){const c=st.c,ar=(c.cause||"").split(/\s*→\s*/);if(st.chain!=null||ar.length<5||(c.code||"").includes("."))return[st];
+  const out=[];let prev=ar[0];ar.forEach((seg,j)=>{const m=seg.match(/\(([^)]{2,24})\)/);let nm=m&&m[1].replace(/^\d+[-,]?\d*$/,"");if(nm&&/\d/.test(nm)&&/(\d\s*(A|V|VA|W|Ω)\b|,)/.test(nm)){nm=seg.replace(/\s+/g," ").trim().slice(0,22)}
+    if(nm&&!/^(P|N)\d+$/.test(nm)&&!/^[A-Z]?\d+$/.test(nm)){const z=(SWZ.find(x=>x[0].test(nm))||[0,(c.fix||[])[0]||"제어반"])[1];
+      out.push({c:{t:nm,code:c.code+"-"+(out.length+1),cause:prev+" → "+seg,fix:[z],checks:c.checks||[],tip:c.tip,file:c.file,fid:c.fid},n:st.n,br:st.br,id:st.id,sub:out.length});prev=seg}});
+  if(out.length<2)return[st];const last=ar[ar.length-1];if(!/\(/.test(last))out.push({c:{t:last.replace(/\(.*$/,"").trim()||"끝",code:c.code+"-끝",cause:last,fix:[(c.fix||[])[0]||"제어반"],checks:[]},n:st.n,br:st.br,id:st.id,sub:out.length});
+  return out}
+/* 나무 구조 라인: 코드 = 전압-01.a01.b02 */
+function treeOf(cards,g){const nodes=new Map();for(const c of cards){const p=c.code.slice(c.code.indexOf("-")+1).trim();if(p)nodes.set(p,{c,key:p,kids:[],id:c.id})}
+  const parentKey=k=>{const seg=k.split(".");const last=seg[seg.length-1];const m=last.match(/^([a-z]?)(\d+)$/i);if(!m)return null;const n=+m[2];
+    if(n>1){seg[seg.length-1]=m[1]+String(n-1).padStart(m[2].length,"0");const pk=seg.join(".");if(nodes.has(pk))return pk;
+      for(let i=n-2;i>=1;i--){seg[seg.length-1]=m[1]+String(i).padStart(m[2].length,"0");if(nodes.has(seg.join(".")))return seg.join(".")}}
+    if(seg.length>1)return seg.slice(0,-1).join(".");return null};
+  const roots=[];for(const nd of nodes.values()){const pk=parentKey(nd.key);if(pk&&nodes.has(pk)){nd.series=!/^[a-z]?\d+$/i.test(nd.key.split(".").pop())?false:nd.key.split(".").length===pk.split(".").length;nodes.get(pk).kids.push(nd)}else roots.push(nd)}
+  const ord=(a,b)=>a.key.localeCompare(b.key,"en",{numeric:true});for(const nd of nodes.values())nd.kids.sort((a,b)=>(b.series-a.series)||ord(a,b));roots.sort(ord);return roots}
+function svgTree(cards,col,g){const roots=treeOf(cards,g);const DX=150,DY=150,X0=120,Y0=80;let row=0,maxc=0;const pos=[];
+  /* 빈칸 채우기 배치: 가지 블록을 부모 바로 아래 가장 가까운 빈 줄에 끼워 넣음 */
+  function lay(nd){const cells=[{nd,c:0,r:0}],occ=new Set(["0,0"]);let first=true;
+    for(const k of nd.kids){const sub=lay(k);let dr=0;
+      if(k.series&&first){first=false}else{k.br=true;dr=1;const fits=d=>[...sub.occ].every(key=>{const [c,r]=key.split(",").map(Number);return !occ.has((c+1)+","+(r+d))});
+        while(!fits(dr))dr++;for(let i=1;i<=dr;i++)occ.add("0,"+i)}
+      for(const x of sub.cells)cells.push({nd:x.nd,c:x.c+1,r:x.r+dr});for(const key of sub.occ){const [c,r]=key.split(",").map(Number);occ.add((c+1)+","+(r+dr))}}
+    cells.occ=occ;return {cells,occ}}
+  roots.forEach((rt,i)=>{const L=lay(rt).cells;const base=i?row+1:0;for(const x of L){pos.push({nd:x.nd,c:x.c,r:x.r+base});maxc=Math.max(maxc,x.c);row=Math.max(row,x.r+base)}});
+  const W=X0+(maxc+1)*DX+40,H=Y0+(row+1)*DY;const P=new Map(pos.map(p=>[p.nd,p]));const X=p=>X0+p.c*DX,Y=p=>Y0+p.r*DY;
+  let o=`<svg class="lnsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(g)} 라인 그림">`;
+  for(const p of pos){o+=`<rect x="${X(p)-DX/2+3}" y="${Y(p)-50}" width="${DX-6}" height="${DY-8}" rx="6" fill="${ZC[zoneOf(p.nd.c)]||"#f5f5f5"}" opacity=".55"/>`}
+  o+=`<rect x="8" y="${Y0-26}" width="78" height="52" rx="6" fill="#111"/><text x="47" y="${Y0-4}" text-anchor="middle" class="cp">CP</text><text x="47" y="${Y0+14}" text-anchor="middle" class="cp2">제어반</text>`;
+  for(const p of pos){const par=pos.find(q=>q.nd.kids.includes(p.nd));const x=X(p),y=Y(p);
+    if(!par){o+=`<line x1="86" y1="${Y0}" x2="${x}" y2="${Y0}" stroke="${col}" stroke-width="3"/>`;if(p.r!==0)o+=`<path d="M60 ${Y0+26} V${y} H${x}" fill="none" stroke="${col}" stroke-width="2.5"/>`;continue}
+    const px=X(par),py=Y(par);if(py===y)o+=`<line x1="${px}" y1="${py}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3"/>`;else o+=`<path d="M${px+DX*0.35} ${py} V${y} H${x}" fill="none" stroke="${col}" stroke-width="2.2"/><circle cx="${px+DX*0.35}" cy="${py}" r="3.5" fill="${col}"/>`}
+  for(const p of pos){const c=p.nd.c,x=X(p),y=Y(p),t=ntype(c),ck=c.chk;
+    o+=`<g class="lnn${ck?" chk":""}" data-lnl="${esc(p.nd.id)}" tabindex="0" role="button">${ck?`<rect x="${x-34}" y="${y-44}" width="68" height="14" rx="7" fill="#fde68a"/><text x="${x}" y="${y-33}" text-anchor="middle" class="ckt">확인 필요</text>`:""}${sym(t,x,y,col)}<text x="${x}" y="${y-24}" text-anchor="middle" class="nc" fill="${col}">${esc(p.nd.key)}</text>`+
+      wrapT((c.t||"").replace(/^\[[^\]]*\]\s*/,m=>m),11).map((l,i)=>`<text x="${x}" y="${y+30+i*14}" text-anchor="middle" class="nt">${esc(l)}</text>`).join("")+
+      wrapT((c.cause||"").replace(/\s*→\s*/g,"→"),17).slice(0,2).map((l,i)=>`<text x="${x}" y="${y+90+i*12}" text-anchor="middle" class="nm">${esc(l)}</text>`).join("")+`</g>`}
+  return o+`</svg>`}
+function svgLine(steps,col,g){const DX=150,X0=120,Y=78,BR=150;const main=steps.filter(s=>!s.br||s.br==="a");const brs=steps.filter(s=>s.br&&s.br!=="a");
+  const pos=new Map();main.forEach((s,i)=>pos.set(s,{x:X0+i*DX,y:Y}));const rowsAt={};
+  const grp={};brs.forEach(s=>{const k=s.n+s.br;(grp[k]||(grp[k]=[])).push(s)});
+  let maxX=0;Object.values(grp).forEach(G=>{const s0=G[0];const parent=main.filter(m=>m.n<=s0.n).pop()||main[0];const px=pos.get(parent).x+DX/2;const k=(rowsAt[px]=(rowsAt[px]||0)+1);
+    G.forEach((s,j)=>{const x=px+DX*0.45+j*DX;pos.set(s,{x,y:Y+BR*k,px:j?null:px,lx:j?px+DX*0.45+(j-1)*DX:null});maxX=Math.max(maxX,x)})});
+  const W=Math.max(X0+Math.max(main.length,1)*DX+60,maxX+DX),H=Y+BR*(Math.max(0,...Object.values(rowsAt),0))+95;
+  let o=`<svg class="lnsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(g)} 라인 그림">`;
+  // zone bands along main
+  let zs=null,zx=0;main.forEach((s,i)=>{const z=zoneOf(s.c),x=X0+i*DX-DX/2;if(z!==zs){if(zs!==null)o+=band(zs,zx,x);zs=z;zx=x}});if(zs!==null)o+=band(zs,zx,X0+main.length*DX-DX/2);
+  function band(z,a,b){return `<rect x="${a}" y="4" width="${b-a}" height="${H-8}" fill="${ZC[z]||"#f5f5f5"}" opacity=".7"/><text x="${a+6}" y="18" class="zt">${esc(z)}</text>`}
+  o+=`<rect x="8" y="${Y-26}" width="78" height="52" rx="6" fill="#111"/><text x="47" y="${Y-4}" text-anchor="middle" class="cp">CP</text><text x="47" y="${Y+14}" text-anchor="middle" class="cp2">제어반</text>`;
+  if(main.length)o+=`<line x1="86" y1="${Y}" x2="${pos.get(main[main.length-1]).x}" y2="${Y}" stroke="${col}" stroke-width="3.5"/>`;
+  for(const s of brs){const p=pos.get(s);if(p.px!=null)o+=`<path d="M${p.px} ${Y} V${p.y} H${p.x}" fill="none" stroke="${col}" stroke-width="2.5"/>`;else o+=`<line x1="${p.lx}" y1="${p.y}" x2="${p.x}" y2="${p.y}" stroke="${col}" stroke-width="2.5"/>`}
+  for(const s of steps){const p=pos.get(s);const t=ntype(s.c);const name=(s.c.t||"").replace(/^\[[^\]]*\]\s*\S+\s*/,"");
+    const lab=s.chain!=null?`data-lnc="${s.chain}"`:`data-lnl="${esc(s.id)}"`;
+    const ck=s.c.chk||(s.id&&(CARDS.find(x=>x.id===s.id)||{}).chk);
+    o+=`<g class="lnn${ck?" chk":""}" ${lab} tabindex="0" role="button">${ck?`<rect x="${p.x-34}" y="${p.y-44}" width="68" height="14" rx="7" fill="#fde68a"/><text x="${p.x}" y="${p.y-33}" text-anchor="middle" class="ckt">확인 필요</text>`:""}${sym(t,p.x,p.y,col)}<text x="${p.x}" y="${p.y-26}" text-anchor="middle" class="nc" fill="${col}">${esc(s.c.code.replace(/^(AC|DC)\w*-/,""))}</text>`+
+      wrapT(name,10).map((l,i)=>`<text x="${p.x}" y="${p.y+32+i*15}" text-anchor="middle" class="nt">${esc(l)}</text>`).join("")+
+      wrapT((s.c.cause||"").replace(/\s*→\s*/g,"→"),16).slice(0,2).map((l,i)=>`<text x="${p.x}" y="${p.y+92+i*13}" text-anchor="middle" class="nm">${esc(l)}</text>`).join("")+`</g>`}
+  return o+`</svg>`}
+function drawLine(){const doc=DOCBY[lnD],m=LM[lnD]||{};$("#lndet").hidden=true;if(!doc){$("#lnmap").innerHTML='<div class="empty">이 기종은 아직 라인 지도가 없습니다.</div>';return}
+  const ch=chainFor(lnM?{g:[]}:doc,lnM);let h="",drawn=0,auto="";
+  const tagsX=lnM?new Set([lnM]):new Set(doc.g||[]);const known=new Set(LG.map(x=>x[0]));const extraG=[...new Set(CARDS.filter(c=>c.fam==="전압 라인 순서"&&cardModels(c).some(t=>tagsX.has(t))).map(c=>c.code.split("-")[0].toUpperCase()))].filter(g=>!known.has(g));
+  const LGX=LG.concat(extraG.map(g=>[g,g.replace(/^(AC|DC)(\d+)/,"$1 $2V"),"#64748b",[g]]));
+  for(const [g,label,col,tk] of LGX){const st=lineSteps(g,doc,ch);const E=m[g];
+    const isTree=st.some(x=>x.c.code&&x.c.code.includes("."));
+    if(st.length){drawn++;const tc=isTree?st.map(x=>x.c).filter(c=>c.fam==="전압 라인 순서"):null;h+=`<section class="lnsec" style="--c:${col}"><h4><span class="sw0"></span>${esc(label)} <small>${esc(tk.join(" · "))} · ${isTree?tc.length+"개 부위":st.length+"단계"} · 칸을 누르면 설명·고장 TIP·원본 도면</small></h4><div class="lnscroll">${isTree?svgTree(tc,col,g):svgLine(st,col,g)}</div></section>`}
+    else if(E){auto+=`<div class="rail" style="--c:${col}"><div class="rl"><b>${esc(label)}</b><small>${esc(tk.join(" · "))} · 도면 ${E.length}쪽</small></div><div class="rline">${E.slice().sort((a,b)=>((b.c?2:0)+b.n/10)-((a.c?2:0)+a.n/10)).slice(0,10).sort((a,b)=>a.p-b.p).map(e=>`<button type="button" class="nd" data-lnp="${e.p}" data-lng="${g}"><b>${e.c?"COL."+esc(e.c):e.p+"쪽"}</b><span>${esc(e.t||"")}</span><small>${e.p}쪽 · 표기 ${e.n}곳</small></button>`).join("")}</div></div>`}}
+  const cov=coverage(doc,m)+pending(doc);
+  $("#lnmap").innerHTML=cov+(drawn?`<div class="lnlegend"><span><svg width="34" height="20">${sym("src",17,10,"#333")}</svg>전원·변압기·정류</span><span><svg width="34" height="20">${sym("brk",17,10,"#333")}</svg>퓨즈·차단기</span><span><svg width="40" height="26">${sym("sw",20,13,"#333")}</svg>스위치·접점</span><span><svg width="20" height="20">${sym("conn",10,10,"#333")}</svg>커넥터·단자</span><span><svg width="34" height="34">${sym("load",17,17,"#333")}</svg>모터·코일</span>${Object.entries(ZC).map(([k,v])=>`<span><i style="background:${v}"></i>${esc(k)}</span>`).join("")}</div>`+h:`<div class="empty">이 기종은 전압별 라인 순서표가 아직 없습니다. 제미나이가 원문 도면에서 만드는 중입니다(협업노트 #6). 아래는 앱이 도면 글자에서 자동으로 찾은 전압별 시트 목록입니다.</div>`)+
+   (auto?`<details class="lnauto"${drawn?"":" open"}><summary>순서표가 없는 전압: 도면에 나오는 시트 목록(자동, 참고용)</summary><div class="lnrails">${auto}</div></details>`:"")+
+   `<p class="small">그림은 원문 도면을 읽어 전원 흐름 순서대로 새로 그린 것입니다. 위쪽 띠는 설치 위치(제어반·기계실·승강로·피트·카 상부·카 내·승장)입니다. 값과 단자는 원본 도면으로 꼭 확인하세요.</p>`}
+function pending(doc){const tags=lnM?new Set([lnM]):new Set(doc.g||[]);const P=CARDS.filter(c=>c.fam==="라인 검수대기"&&cardModels(c).some(t=>tags.has(t)));if(!P.length)return"";
+  return `<details class="lncov"><summary><b>검수 대기 ${P.length}행</b> — 전압·경로가 아직 확정되지 않아 그림에 넣지 않은 항목 (미검증)</summary><ul>${P.map(c=>`<li><b>${esc(c.t||"")}</b> <small>${esc(c.cause||"")} · ${esc(c.file||"")}</small></li>`).join("")}</ul></details>`}
+function coverage(doc,m){const tags=lnM?new Set([lnM]):new Set(doc.g||[]);const L=CARDS.filter(c=>c.fam==="전압 라인 순서"&&cardModels(c).some(t=>tags.has(t)));if(!L.length)return"";
+  const dn=doc.n.replace(/\.pdf$/i,"");const myL=L.filter(c=>(c.file||"").startsWith(dn));const usedP=new Set();myL.forEach(c=>{const mm=(c.file||"").slice(dn.length).match(/([\d,\s]+)쪽/);if(mm)mm[1].split(/[,\s]+/).filter(Boolean).forEach(n=>usedP.add(+n))});
+  const txt=" "+L.map(c=>(c.t+" "+c.cause).toUpperCase().replace(/_/g,"-")).join(" ")+" ";
+  const pages=new Map(),devs=new Map();for(const [g,E] of Object.entries(m))for(const e of E){pages.set(e.p,e);for(const d of e.d||[])if(!devs.has(d))devs.set(d,e.p)}
+  const missP=[...pages.keys()].filter(p=>!usedP.has(p)).sort((a,b)=>a-b);const missD=[...devs.keys()].filter(d=>!new RegExp("[^A-Z0-9]"+esc2(d)+"(?=[^0-9])").test(txt));
+  const pc=pages.size?Math.round((pages.size-missP.length)/pages.size*100):100,dc=devs.size?Math.round((devs.size-missD.length)/devs.size*100):100,ok=!missP.length&&!missD.length;
+  return `<details class="cov ${ok?"ok":"ng"}"${ok?"":" open"}><summary><b>누락 점검</b> · ${esc(doc.n)} · 전압 표기가 있는 도면 ${pages.size}쪽 중 ${pages.size-missP.length}쪽 반영 (${pc}%) · 자동으로 찾은 커넥터·부품 ${devs.size}개 중 ${devs.size-missD.length}개 반영 (${dc}%) ${ok?"· 완성":"· 아직 미완성"}</summary>
+   ${missP.length?`<p><b>아직 라인표에 안 들어간 쪽:</b> ${missP.map(p=>{const e=pages.get(p);return `<button type="button" class="pill" data-lnp="${p}" data-lng="${Object.keys(m).find(g=>(m[g]||[]).some(x=>x.p===p))}">${p}쪽${e.c?" COL."+esc(e.c):""}</button>`}).join(" ")}</p>`:""}
+   ${missD.length?`<p><b>아직 안 들어간 커넥터·부품:</b> ${missD.slice(0,80).map(d=>`<span class="pill">${esc(d)} <small>${devs.get(d)}쪽</small></span>`).join(" ")}</p>`:""}
+   <p class="small">자동 점검은 도면 글자 인식 결과를 기준으로 하므로 일부는 인식 오류일 수 있습니다.</p></details>`}
+function lnDetail(html){const d=$("#lndet");d.hidden=false;d.innerHTML=html;d.scrollIntoView({block:"nearest",behavior:"smooth"})}
+$("#lnm").addEventListener("click",e=>{const b=e.target.closest("[data-lnm]");if(!b)return;lnM=b.dataset.lnm;lnD="";renderLine()});
+$("#lnd").addEventListener("change",e=>{lnD=e.target.value;drawLine()});
+$("#lnmap").addEventListener("click",e=>{const doc=DOCBY[lnD];const c=e.target.closest("[data-lnc]");
+  if(c){const ch=chainFor(doc,lnM),st=ch[+c.dataset.lnc];if(!st)return;const pg=(st.file.match(/(\d+)(?:,\s*\d+)*쪽/)||[])[1];const fdoc=DOCS.find(d=>st.file.startsWith(d.n.replace(/\.pdf$/i,"")))||doc;const toks=stepToks(st);
+    lnDetail(`<h4>${esc(st.code)} ${esc(st.t)}</h4><p><b>지나가는 단자:</b> ${esc(st.cause)}</p>${st.checks.length?`<p><b>측정:</b> ${esc(st.checks.join(" / "))}</p>`:""}${st.fix&&st.fix.length?`<p><b>현장 위치:</b> ${esc(st.fix.join(" / "))}</p>`:""}${st.tip?`<p class="tipl"><b>TIP:</b> ${esc(st.tip)}</p>`:""}${swTipHtml(swTips(st.t))}
+      ${pg&&DVIDX[fdoc.id+"|"+pg]?`<button class="btn pri" type="button" data-lnopen="${esc(fdoc.id+"|"+pg)}" data-lntok="${esc(toks.join(" "))}">원본 도면 ${pg}쪽에서 보기 ▸</button>`:`<p class="small">원문: ${esc(st.file)}</p>`}`);return}
+  const l=e.target.closest("[data-lnl]");if(l){const st=CARDS.find(c=>c.id===l.dataset.lnl);if(!st)return;const ckw=st.chk?`<p class="ckw"><b>확인 필요</b> · ${esc(st.chk)} — 대표님 검수 전까지 확정 자료가 아닙니다.</p>`:"";const pg=(st.file.match(/(\d+)(?:,\s*\d+)*쪽/)||[])[1];const fdoc=DOCS.find(d=>st.file.startsWith(d.n.replace(/\.pdf$/i,"")))||doc;const toks=stepToks(st);
+    lnDetail(`<h4>${esc(st.code)} ${esc(st.t)}</h4>${ckw}<p><b>단자:</b> ${esc(st.cause)}</p>${st.checks.length?`<p><b>측정:</b> ${esc(st.checks.join(" / "))}</p>`:""}${st.fix&&st.fix.length?`<p><b>현장 위치:</b> ${esc(st.fix.join(" / "))}</p>`:""}${st.tip?`<p class="tipl"><b>TIP:</b> ${esc(st.tip)}</p>`:""}${swTipHtml(swTips(st.t+" "+st.cause))}${pg&&DVIDX[fdoc.id+"|"+pg]?`<button class="btn pri" type="button" data-lnopen="${esc(fdoc.id+"|"+pg)}" data-lntok="${esc(toks.join(" "))}">원본 도면 ${pg}쪽에서 보기 ▸</button>`:""}`);return}
+  const n=e.target.closest("[data-lnp]");if(n){const key=lnD+"|"+n.dataset.lnp,g=n.dataset.lng,G=LG.find(x=>x[0]===g),E=(LM[lnD][g]||[]).find(x=>x.p===+n.dataset.lnp)||{};
+    lnDetail(`<h4>${esc(G[1])} · ${esc(doc.n)} ${E.p}쪽${E.c?" · COL."+esc(E.c)+" "+esc(E.t||""):""}</h4><p>이 쪽에 ${esc(G[3].join("·"))} 표기가 ${E.n}곳 있습니다.</p>${E.d&&E.d.length?`<p><b>이 전압 선에 붙은 커넥터·부품:</b> ${E.d.map(t=>`<span class="pill">${esc(t)}</span>`).join(" ")}</p>`:""}${E.r&&E.r.length?`<p><b>이어지는 시트:</b> ${E.r.map(r=>"COL."+esc(r)).join(", ")}</p>`:""}${swTipHtml(swTips((E.d||[]).join(" ")))}
+      <button class="btn pri" type="button" data-lnopen="${esc(key)}" data-lntok="${esc(G[3].join(" "))}">원본 도면에서 이 전압 선 보기 ▸</button>`)}});
+$("#lnmap").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest(".lnn"))e.target.closest(".lnn").dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+$("#lndet").addEventListener("click",async e=>{const b=e.target.closest("[data-lnopen]");if(!b)return;const toks=b.dataset.lntok;await openDV(b.dataset.lnopen,sigParse(" "+toks+" "),false);$("#dvq").value=toks;dvMark()});
+/* ===== 자료실 ===== */
+const LMK=[["tk","티센크루프·동양"],["hd","현대"],["ot","오티스"],["etc","중소기업·기타"]];let lmk=st.get("ef_lmk","hd"),lmd="",ldoc=null,PBY=null,DVBY=null;
+function libIdx(){if(PAGES&&!PBY){PBY={};for(const p of PAGES)(PBY[p.d]||(PBY[p.d]=[])).push(p);for(const k in PBY)PBY[k].sort((a,b)=>a.p-b.p)}
+  if(DVIDX&&!DVBY){DVBY={};for(const k in DVIDX){const d=k.split("|")[0];DVBY[d]=(DVBY[d]||0)+1}}}
+async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);
+  $("#lmk").innerHTML=LMK.map(([k,n])=>`<button type="button" data-lmk="${k}" aria-pressed="${k===lmk}">${esc(n)}<small>문서 ${DOCS.filter(d=>d.m===k).length}개</small></button>`).join("");
+  const cnt={};mkDocs.forEach(d=>(d.g.length?d.g:["기타"]).forEach(g=>cnt[g]=(cnt[g]||0)+1));
+  const ms=Object.keys(cnt).sort((a,b)=>{const ia=MODELS.findIndex(m=>m[0]===a),ib=MODELS.findIndex(m=>m[0]===b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  if(lmd&&!cnt[lmd])lmd="";
+  $("#lmd").innerHTML=`<button class="chip" type="button" data-lmd="" aria-pressed="${!lmd}">전체<i>${mkDocs.length}</i></button>`+ms.map(m=>`<button class="chip" type="button" data-lmd="${esc(m)}" aria-pressed="${m===lmd}">${esc(m==="기타"?"기종 미분류":mlabel(m).replace(/ \(.*\)/,""))}<i>${cnt[m]}</i></button>`).join("");
+  const q=$("#lq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const ko={"도면":0,"에러집":1,"매뉴얼":2};
+  let r=mkDocs.filter(d=>(!lmd||(lmd==="기타"?!d.g.length:d.g.includes(lmd)))&&q.every(t=>norm(d.n+" "+d.f).includes(norm(t))));
+  await Promise.all([loadPages(),loadDV()]);libIdx();
+  r.sort((a,b)=>(ko[a.k]-ko[b.k])||((DVBY[b.id]||0)-(DVBY[a.id]||0))||a.n.localeCompare(b.n,"ko"));
+  $("#lcount").textContent=`${r.length}개 문서 · 도면 ${r.filter(d=>d.k==="도면").length} · 에러집 ${r.filter(d=>d.k==="에러집").length} · 매뉴얼 ${r.filter(d=>d.k==="매뉴얼").length}`;
+  $("#ldocs").innerHTML=r.length?r.map(d=>{const np=(PBY[d.id]||[]).length,nv=DVBY[d.id]||0;return `<button type="button" class="ldoc" data-ldoc="${d.id}" aria-current="${ldoc===d.id}"><span class="ptag ${d.k==="도면"?"dw":d.k==="에러집"?"er":"mn"}">${esc(d.k)}</span><b>${esc(d.n)}</b><small>${np?np+"쪽 내용":"쪽 내용 읽는 중"}${nv?` · <b style="color:#1d4ed8">도면 보기 ${nv}쪽</b>`:""} · ${d.mb}MB</small></button>`}).join(""):`<div class="empty">맞는 문서가 없습니다.</div>`}
+function openLibDoc(id){ldoc=id;const d=DOCBY[id];if(!d)return;libIdx();document.querySelectorAll(".ldoc").forEach(b=>b.setAttribute("aria-current",b.dataset.ldoc===id));
+  const ps=(PBY&&PBY[id])||[];const nv=DVBY&&DVBY[id]||0;
+  const rows=ps.slice(0,400).map(p=>{const key=id+"|"+p.p,has=DVIDX&&DVIDX[key];const t=p.t.replace(/\s*\|?\s*도면 표기:.*$/s,"").trim();const sn=t.slice(0,90)||(has?"(글자 위치 표시 가능)":"");
+    return `<details class="lrow"><summary><span class="pp">${p.p}쪽</span><span class="sn">${esc(sn)}</span>${has?`<button type="button" class="dvgo" data-lbdv="${esc(key)}">도면 보기</button>`:"<span></span>"}</summary><div class="ptext">${esc(p.t)}</div></details>`}).join("");
+  $("#lpg").innerHTML=`<div class="lhead"><span class="ptag ${d.k==="도면"?"dw":d.k==="에러집"?"er":"mn"}">${esc(d.k)}</span><a class="btn" href="${drive(id)}" target="_blank" rel="noopener">원문 PDF 열기</a>${d.g.map(g=>`<span class="pill">${esc(mlabel(g).replace(/ \(.*\)/,""))}</span>`).join("")}</div><h3>${esc(d.n)}</h3><p class="small">${ps.length?`${ps.length}쪽${nv?` · 이 중 ${nv}쪽은 앱에서 도면 보기(글자·라인 표시)`:""}`:"아직 쪽 내용을 읽는 중인 문서입니다. 원문 PDF로 보세요."}</p>${rows}`;
+  if(innerWidth<=820)$("#lpg").scrollIntoView({block:"start",behavior:"smooth"})}
+$("#lmk").addEventListener("click",e=>{const b=e.target.closest("[data-lmk]");if(!b)return;lmk=b.dataset.lmk;st.set("ef_lmk",lmk);lmd="";renderLib()});
+$("#lmd").addEventListener("click",e=>{const b=e.target.closest("[data-lmd]");if(!b)return;lmd=b.dataset.lmd;renderLib()});
+$("#lq").addEventListener("input",()=>renderLib());$("#flib").addEventListener("submit",e=>e.preventDefault());$("#lclr").addEventListener("click",()=>{$("#lq").value="";renderLib()});
+$("#ldocs").addEventListener("click",e=>{const b=e.target.closest("[data-ldoc]");if(b)openLibDoc(b.dataset.ldoc)});
+$("#lpg").addEventListener("click",e=>{const b=e.target.closest("[data-lbdv]");if(b){e.preventDefault();e.stopPropagation();openDV(b.dataset.lbdv,null,true)}});
+$("#dvline").addEventListener("change",()=>{dvNets();dvTrace()});
+function show(v){document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));if(v==="docs")v="lib";if(v==="line")renderLine();["ask","one","multi","docs","lib","line","note"].forEach(x=>{const el=$("#v-"+x);if(el)el.hidden=x!==v});if(v==="note")renderNotes();if(v==="lib")renderLib();if(v==="ask")loadPages()}
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)show(t.dataset.v)});
+$("#mk").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;mk=b.dataset.mk;fam="";kind="";st.set("ef4_mk",mk);refresh();syncModel()});
+$("#fam").addEventListener("click",e=>{const b=e.target.closest("[data-fam]");if(!b||!mk)return;fam=b.dataset.fam;kind="";refresh();syncModel()});
+$("#kind").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b)return;kind=b.dataset.kind;refresh()});
+$("#q").addEventListener("input",renderList);
+$("#f1").addEventListener("submit",e=>{e.preventDefault();const b=$("#list .item");if(b)openCard(CARDS.find(c=>c.id===b.dataset.id),true)});
+$("#clr").addEventListener("click",()=>{$("#q").value="";renderList()});
+$("#list").addEventListener("click",e=>{if(e.target.id==="gofam"){const x=(EXTRA[mk]||[]).find(z=>z[0]===fam);$("#lq").value=x?x[1]:fam;show("lib");return}const b=e.target.closest(".item");if(b)openCard(CARDS.find(c=>c.id===b.dataset.id),true)});
+function onCk(e){const t=e.target;if(t.dataset.cid===undefined)return false;const a=checks[t.dataset.cid]||[];a[+t.dataset.i]=t.checked;checks[t.dataset.cid]=a;st.set("ef2_chk",checks);updG();t.closest(".ck").classList.toggle("done",t.checked);const h=t.closest(".cf").querySelector("h4");if(h)h.textContent=`점검 ${a.filter(Boolean).length}/${t.closest(".cf").querySelectorAll(".ck").length}`;return true}
+$("#det").addEventListener("change",onCk);
+$("#det").addEventListener("input",e=>{if(e.target.id==="memo"){notes[cur.id]=e.target.value;st.set("ef2_note",notes)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rel]");if(!b)return;const c=CARDS.find(x=>x.id===b.dataset.rel);if(!c)return;const m=cardModels(c)[0]||"";if($("#gwrap")&&!$("#gwrap").hidden)closeG();$("#amdl").value=m;$("#aq").value=`${c.code} ${String(c.t).replace(/ — .*/,"")} 도면`;show("ask");runAsk();window.scrollTo({top:0,behavior:"smooth"})});
+$("#det").addEventListener("click",e=>{if(e.target.id==="rst"){delete checks[cur.id];st.set("ef2_chk",checks);updG();renderDet()}});
+$("#gbtn").addEventListener("click",openG);$("#gclose").addEventListener("click",closeG);
+$("#gwrap").addEventListener("click",e=>{if(e.target.id==="gwrap")closeG()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#gwrap").hidden)closeG()});
+$("#glist").addEventListener("change",e=>{if(onCk(e)){const s=e.target.closest(".gcard"),id=e.target.dataset.cid,a=checks[id]||[],c=CARDS.find(x=>x.id===id),pr=s.querySelector(".pr");pr.textContent=`점검 ${a.filter(Boolean).length}/${c.checks.length}`;pr.classList.toggle("full",a.filter(Boolean).length===c.checks.length)}});
+$("#gall").addEventListener("click",()=>{const ds=[...document.querySelectorAll("#glist .gcard")],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);$("#gall").textContent=open?"모두 접기":"모두 펼치기"});
+$("#gclear").addEventListener("click",()=>{if($("#gclear").dataset.sure!=="1"){$("#gclear").dataset.sure="1";$("#gclear").textContent="정말 지울까요? 한 번 더";setTimeout(()=>{$("#gclear").dataset.sure="";$("#gclear").textContent="체크 모두 지우기"},3000);return}
+  checks={};mdone={};st.set("ef2_chk",checks);st.set("ef2_mdone",mdone);$("#gclear").dataset.sure="";$("#gclear").textContent="체크 모두 지우기";updG();renderG()});
+$("#mform").addEventListener("submit",e=>{e.preventDefault();runMulti()});
+$("#mex").addEventListener("click",()=>{$("#mq").value="1007 1104 1503 627 690 1521";mk="티센크루프(동양)";fam="";kind="";st.set("ef4_mk",mk);renderMfr();renderList();runMulti()});
+$("#mclr").addEventListener("click",()=>{$("#mq").value="";$("#msum").innerHTML="";$("#mres").innerHTML=""});
+$("#mres").addEventListener("change",e=>{if(onCk(e))return;const k=e.target.dataset.k;if(k){mdone[k]=e.target.checked;st.set("ef2_mdone",mdone);updG();e.target.closest(".mitem").classList.toggle("done",e.target.checked)}});
+$("#aform").addEventListener("submit",e=>{e.preventDefault();runAsk()});
+$("#aai-btn").addEventListener("click",askClaude);
+$("#amdl").addEventListener("change",e=>{const v=e.target.value;if(v){const m=MK.find(x=>(MKM[x]||[]).includes(v));if(m){mk=m;st.set("ef4_mk",mk)}}fam=v;refresh();syncModel();if(lastQ&&!document.querySelector(".tab[data-v=ask][aria-selected=true]"))runAsk()});
+$("#ares").addEventListener("change",onCk);
+$("#dq").addEventListener("input",renderDocs);$("#f3").addEventListener("submit",e=>e.preventDefault());
+$("#dclr").addEventListener("click",()=>{$("#dq").value="";renderDocs()});
+Promise.all([fetch("data/cards.json").then(r=>r.json()),fetch("data/docs.json").then(r=>r.json())]).then(([c,d])=>{CARDS=c;DOCS=d;
+  $("#lead").textContent=`고장 카드 ${c.length}장 · 원문 매뉴얼 ${d.length}개. 요점은 카드로, 확인은 원문으로.`;d.forEach(x=>DOCBY[x.id]=x);loadPages();renderMfr();renderList();renderDocs();updG();renderHowto()}).catch(()=>{$("#list").innerHTML=`<div class="empty">자료를 불러오지 못했습니다. 새로고침해 주세요.</div>`});
+}
+</script>
+</body></html>
