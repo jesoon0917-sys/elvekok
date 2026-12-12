@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v0.2 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v0.3 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -299,6 +299,29 @@ button,.btn,.chip,.pill,label.dvtog{overflow-wrap:anywhere}
 .dvgo{font:inherit;font-size:13px;font-weight:700;background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;white-space:nowrap}
 
 /* ===== v38 심플·친근 디자인 ===== */
+.rsteps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.rsteps button{flex:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.rsteps button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.rsteps button.dn{color:var(--acc);border-color:var(--acc)}
+.rq{font-size:17px;font-weight:800;margin:4px 0 8px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.rchips button{font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 13px;cursor:pointer}
+.rchips button[aria-pressed=true]{background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:700}
+.rnav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.rnav .go{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer}
+.rcode{display:flex;gap:6px}.rcode input{flex:1;min-width:0}
+.rerr{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--panel)}
+.rerr h4{margin:0 0 4px;font-size:15px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rerr .tg{font-size:12px;background:#fee2e2;color:#b91c1c;border-radius:999px;padding:1px 8px}
+.rerr dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px}.rerr dt{color:var(--mute);font-weight:700}.rerr dd{margin:0;white-space:pre-line}
+.rdoc{background:#fff;color:#111;border:1px solid #cbd5e1;border-radius:8px;padding:22px;font-size:14px;line-height:1.6}
+.rdoc h2{margin:0 0 2px;font-size:22px}.rdoc .sub{color:#475569;font-size:12.5px;margin-bottom:12px}
+.rdoc table{width:100%;border-collapse:collapse;margin:6px 0 12px}.rdoc th,.rdoc td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-line}.rdoc th{background:#eff6ff;width:28%;font-weight:700}
+.rdoc .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid #2563eb;padding-bottom:8px;margin-bottom:10px}.rdoc .hd img{height:46px}
+.rdoc .ph{display:flex;flex-wrap:wrap;gap:6px}.rdoc .ph img{width:150px;height:150px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1}
+.rsend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.rsend button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;color:#fff}
+
 .fbbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:50;font:inherit;font-weight:700;font-size:14px;background:#111;color:#fff;border:0;border-radius:999px;padding:11px 16px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .fbdlg{border:0;border-radius:16px;padding:18px;width:min(520px,calc(100vw - 32px));background:var(--panel);color:var(--ink)}
 .fbdlg::backdrop{background:rgba(15,23,42,.45)}
@@ -381,6 +404,7 @@ h1 .hi{font-size:15px;font-weight:600;color:var(--acc)}
   </div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="ask" aria-selected="true">🔍 검색</button>
+    <button class="tab" role="tab" data-v="rep" aria-selected="false">🛠 고장 리포트</button>
     <button class="tab" role="tab" data-v="note" aria-selected="false">📝 현장 기록</button>
     <button class="tab" role="tab" data-v="one" aria-selected="false">에러코드</button>
     <button class="tab" role="tab" data-v="line" aria-selected="false">전압 지도</button>
@@ -414,6 +438,15 @@ h1 .hi{font-size:15px;font-weight:600;color:var(--acc)}
     <p class="small" id="fb_stat" aria-live="polite"></p>
     <div class="nbtns"><button type="button" class="go" id="fb_send">보내기</button><button type="button" class="ghostb" id="fb_close">닫기</button></div>
   </form></dialog>
+
+  <div class="view" id="v-rep" hidden>
+    <div class="pane">
+      <div class="rsteps" id="rsteps"></div>
+      <div id="rbody"></div>
+      <div class="rnav"><button type="button" class="ghostb" id="rprev">◀ 이전</button><button type="button" class="ghostb" id="rnew">새로 작성</button><button type="button" class="go" id="rnext">다음 ▶</button></div>
+      <p class="small" id="rstat" aria-live="polite"></p>
+    </div>
+  </div>
   <div class="view" id="v-note" hidden>
     <div class="pane nform">
       <h2 class="nh">현장 기록 남기기</h2>
@@ -750,6 +783,77 @@ $("#fb_send").addEventListener("click",async()=>{const t=$("#fb_text").value.tri
     await gasPost({type:"feedback",name:$("#fb_name").value.trim(),text:t,mdl:mlabel($("#amdl").value),view:v?v.textContent.trim():"",ua:navigator.userAgent,photos});
     $("#fb_text").value="";$("#fb_ph").value="";$("#fb_stat").textContent="고맙습니다! 받았습니다. 확인 후 고쳐서 업데이트하겠습니다."}
   catch(e){$("#fb_stat").textContent="보내지 못했습니다: "+(e.message||"오류")+" — 잠시 뒤 다시 시도해 주세요."}b.disabled=false});
+
+/* ===== 🛠 고장 리포트 (출동 → 에러 → 점검 → 조치 → 리포트 전송) ===== */
+const RSTEPS=["도착 상황","에러 확인","점검","조치·결과","리포트 전송"];
+const R_STATE=["점검 중 정지","도어 열림 정지","층간 정지","승객 갇힘","운행 불량(소음·진동)","착상 불량","버튼·표시 불량","도어 개폐 불량","기타"];
+const R_CHECK=["제어반 전원 확인","퓨즈 확인","안전회로 점검","도어 스위치·인터록","브레이크 개방 신호","엔코더·착상장치","인버터 상태","리밋 스위치","통신선·커넥터","기계실 점검","피트 점검","카 상부 점검","에러 이력 확인"];
+const R_ACT=["리셋","퓨즈 교체","커넥터 재체결","접점 청소","스위치 교체","보드 교체","파라미터 조정","브레이크 조정","도어 조정","센서 조정·교체","부품 주문","시운전 확인"];
+const R_RES=["정상 운행 복구","임시 조치 후 운행","운행 정지(부품 대기)","관리 주체 확인 필요"];
+const nowHM=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const rNew=()=>({step:0,site:"",unit:"",floor:"",arrive:nowHM(),state:[],report:"",codes:[],checks:[],fuse:"",meas:"",cause:"",acts:[],detail:"",parts:"",result:"",done:"",tech:"",techTel:"",mgr:"",mgrTel:"",mgrMail:"",mdl:""});
+let REP=(()=>{try{return Object.assign(rNew(),JSON.parse(localStorage.getItem("ek_rep")||"{}"))}catch(e){return rNew()}})(),rFiles=[];
+try{const p=JSON.parse(localStorage.getItem("ek_person")||"{}");["tech","techTel","mgr","mgrTel","mgrMail"].forEach(k=>{if(p[k]&&!REP[k])REP[k]=p[k]})}catch(e){}
+function rSave(){try{localStorage.setItem("ek_rep",JSON.stringify(REP));localStorage.setItem("ek_person",JSON.stringify({tech:REP.tech,techTel:REP.techTel,mgr:REP.mgr,mgrTel:REP.mgrTel,mgrMail:REP.mgrMail}))}catch(e){}}
+const rChips=(key,opts)=>`<div class="rchips" data-rk="${key}">${opts.map(o=>`<button type="button" data-rv="${esc(o)}" aria-pressed="${(Array.isArray(REP[key])?REP[key].includes(o):REP[key]===o)}">${esc(o)}</button>`).join("")}</div>`;
+const rIn=(key,label,ph,type,full)=>`<label class="${full===false?"":"full"}">${label}<${type==="ta"?"textarea rows=\"3\"":"input"} data-rf="${key}" placeholder="${esc(ph||"")}"${type==="ta"?">"+esc(REP[key]||"")+"</textarea>":` value="${esc(REP[key]||"")}">`}</label>`;
+function rErrCards(code){const n=String(code).toUpperCase().replace(/\s+/g,"");const m=REP.mdl||$("#amdl").value;
+  const L=CARDS.filter(c=>!["전압 라인 순서","라인 검수대기","조정 방법","도면 표기 사전","스위치 고장팁"].includes(c.fam)&&String(c.code).toUpperCase().replace(/\s+/g,"").replace(/^ER_?/,"")===n.replace(/^ER_?/,"")&&(!m||cardModels(c).includes(m)));
+  return L.slice(0,3)}
+function rErrHtml(code){const L=rErrCards(code);if(!L.length)return `<div class="rerr"><h4><span class="tg">${esc(code)}</span>이 기종 자료에서 이 코드를 찾지 못했습니다</h4><div class="small">위에서 기종을 맞게 골랐는지 확인하세요. 검색 탭에서 "${esc(code)}"로 찾으면 매뉴얼 본문까지 찾아봅니다.</div></div>`;
+  return L.map(c=>`<div class="rerr"><h4><span class="tg">${esc(c.code)}</span>${esc(c.t)}</h4><dl>${c.cause?`<dt>원인</dt><dd>${esc(String(c.cause).slice(0,400))}</dd>`:""}${(c.checks||[]).length?`<dt>점검</dt><dd>${esc(c.checks.slice(0,6).map((x,i)=>(i+1)+". "+x).join("\n"))}</dd>`:""}${(c.fix||[]).length?`<dt>조치</dt><dd>${esc(c.fix.slice(0,5).join("\n"))}</dd>`:""}${c.tip?`<dt>팁</dt><dd>${esc(c.tip)}</dd>`:""}</dl><div class="small">출처: ${esc(c.model)}${c.file?" · "+esc(c.file):""}</div></div>`).join("")}
+function rDocHtml(){const L=(t,v)=>v&&String(v).trim()?`<tr><th>${t}</th><td>${esc(v)}</td></tr>`:"";
+  const logo=(document.querySelector(".brand img")||{}).src||"";
+  const errs=REP.codes.map(c=>{const k=rErrCards(c)[0];return c+(k?" — "+k.t:"")}).join("\n");
+  return `<div class="rdoc" id="rdoc"><div class="hd"><div><h2>승강기 고장처리 리포트</h2><div class="sub">작성: 엘베콕 · ${esc(nowHM())}</div></div>${logo?`<img src="${logo}" alt="엘베콕">`:""}</div>
+  <table>${L("현장",REP.site)}${L("호기",REP.unit)}${L("기종",mlabel(REP.mdl||$("#amdl").value))}${L("도착 시각",REP.arrive)}${L("정지 층",REP.floor)}${L("도착 시 상태",REP.state.join(", "))}${L("신고 내용",REP.report)}</table>
+  <table>${L("에러 코드",errs)}${L("점검 항목",REP.checks.join(", "))}${L("확인한 퓨즈",REP.fuse)}${L("측정·확인값",REP.meas)}${L("고장 원인",REP.cause)}</table>
+  <table>${L("작업 내용",REP.acts.join(", "))}${L("상세 조치",REP.detail)}${L("교체·필요 부품",REP.parts)}${L("처리 결과",REP.result)}${L("완료 시각",REP.done)}</table>
+  <table>${L("처리 기사",[REP.tech,REP.techTel].filter(Boolean).join(" / "))}${L("관리 담당자",[REP.mgr,REP.mgrTel,REP.mgrMail].filter(Boolean).join(" / "))}</table>
+  ${rFiles.length?`<div class="ph">${rFiles.map(f=>`<img src="${URL.createObjectURL(f)}" alt="현장 사진">`).join("")}</div>`:""}</div>`}
+function rText(){return `[승강기 고장처리 리포트]\n현장: ${REP.site} ${REP.unit}\n기종: ${mlabel(REP.mdl||$("#amdl").value)}\n도착: ${REP.arrive} / ${REP.floor}층 ${REP.state.join(", ")}\n에러: ${REP.codes.join(", ")||"없음"}\n원인: ${REP.cause}\n조치: ${[REP.acts.join(", "),REP.detail].filter(Boolean).join(" / ")}\n부품: ${REP.parts||"-"}\n결과: ${REP.result} (${REP.done})\n처리 기사: ${REP.tech} ${REP.techTel}`}
+function repRender(){REP.mdl=REP.mdl||$("#amdl").value;$("#rsteps").innerHTML=RSTEPS.map((t,i)=>`<button type="button" data-rs="${i}" class="${i===REP.step?"on":i<REP.step?"dn":""}">${i+1}. ${t}</button>`).join("");
+  const st=REP.step;let h="";
+  if(st===0)h=`<div class="rq">도착했을 때 상황</div><div class="ngrid">${rIn("site","현장(건물명)","예: ○○아파트 101동",0,false)}${rIn("unit","호기","예: 1호기",0,false)}${rIn("floor","정지 층","예: 4",0,false)}${rIn("arrive","도착 시각","",0,false)}</div><div class="rq" style="margin-top:12px">정지 상태 (여러 개 선택)</div>${rChips("state",R_STATE)}<div class="ngrid">${rIn("report","신고 내용·특이사항","예: 4층 점검 중 정지, 문 열린 상태로 멈춤","ta")}</div>`;
+  if(st===1)h=`<div class="rq">기계실 표시창 에러 코드 입력 <span class="small">(기종: ${esc(mlabel(REP.mdl))} — 위에서 바꿀 수 있음)</span></div><div class="rcode"><input id="rcode_in" placeholder="예: F52, 1007, ER_BKOP" autocomplete="off"><button type="button" class="go" id="rcode_add" style="background:var(--acc);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700">추가</button></div>
+    <div class="rchips">${REP.codes.map(c=>`<button type="button" data-rdel="${esc(c)}" aria-pressed="true">${esc(c)} ✕</button>`).join("")||'<span class="small">에러가 여러 개면 하나씩 추가하세요. 없으면 바로 다음으로.</span>'}</div>${REP.codes.map(rErrHtml).join("")}`;
+  if(st===2)h=`<div class="rq">무엇을 점검했나요?</div>${rChips("checks",R_CHECK)}<div class="ngrid">${rIn("fuse","확인한 퓨즈·차단기","예: F2(3A) 단선 확인",0,false)}${rIn("meas","측정·확인값","예: P110-N110 0V, F2 양단 110V",0,false)}${rIn("cause","고장 원인","예: 승강장 4층 도어 인터록 접점 불량","ta")}</div>`;
+  if(st===3)h=`<div class="rq">어떤 작업을 했나요?</div>${rChips("acts",R_ACT)}<div class="ngrid">${rIn("detail","상세 조치 내용","① … ② … 실제 한 순서대로","ta")}${rIn("parts","교체·필요 부품","예: F2 퓨즈 3A 1개",0,false)}${rIn("done","완료 시각","",0,false)}</div><div class="rq" style="margin-top:12px">처리 결과</div>${rChips("result",R_RES)}<label class="small" style="display:grid;gap:4px">현장 사진(선택, 리포트에 들어감)<input type="file" id="r_ph" accept="image/*" multiple></label><div class="nprev">${rFiles.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join("")}</div>`;
+  if(st===4)h=`<div class="rq">리포트 확인 후 보내기</div><div class="ngrid">${rIn("tech","처리 기사","이름",0,false)}${rIn("techTel","기사 연락처","010-",0,false)}${rIn("mgr","승강기 담당자(관리소)","이름·소속",0,false)}${rIn("mgrTel","담당자 휴대폰","010-",0,false)}${rIn("mgrMail","담당자 이메일","manager@…",0,false)}</div><div style="overflow-x:auto;margin-top:12px">${rDocHtml()}</div>
+    <div class="rsend"><button type="button" data-rsend="share" style="background:#2563eb">📎 PDF 만들어 공유<br><small>(카톡·메일·문자 앱 선택)</small></button><button type="button" data-rsend="sms" style="background:#16a34a">💬 문자 보내기</button><button type="button" data-rsend="kakao" style="background:#ca8a04">🟡 카톡 등으로 글 공유</button><button type="button" data-rsend="mail" style="background:#475569">✉️ 메일 보내기</button><button type="button" data-rsend="pdf" style="background:#111">⬇ PDF 저장</button></div>
+    <p class="small">메일·카톡은 기사님 폰에 로그인된 계정으로 보내집니다(보내는 사람 = 기사님). "PDF 만들어 공유"에서 Gmail을 고르면 리포트 PDF가 첨부된 메일이 열립니다.</p>`;
+  $("#rbody").innerHTML=h;$("#rprev").disabled=st===0;$("#rnext").textContent=st===4?"✔ 처리 완료·기록 저장":"다음 ▶";rSave()}
+$("#v-rep").addEventListener("click",e=>{const s1=e.target.closest("[data-rs]");if(s1){REP.step=+s1.dataset.rs;repRender();return}
+  const cb=e.target.closest("[data-rv]");if(cb){const k=cb.closest("[data-rk]").dataset.rk,v=cb.dataset.rv;if(Array.isArray(REP[k])){const i=REP[k].indexOf(v);i<0?REP[k].push(v):REP[k].splice(i,1)}else REP[k]=REP[k]===v?"":v;repRender();return}
+  const dl=e.target.closest("[data-rdel]");if(dl){REP.codes=REP.codes.filter(c=>c!==dl.dataset.rdel);repRender();return}
+  if(e.target.id==="rcode_add"){const v=$("#rcode_in").value.trim();if(v){v.split(/[,\s]+/).filter(Boolean).forEach(x=>{if(!REP.codes.includes(x.toUpperCase()))REP.codes.push(x.toUpperCase())});repRender();setTimeout(()=>$("#rcode_in")&&$("#rcode_in").focus(),0)}return}
+  const sd=e.target.closest("[data-rsend]");if(sd)rSend(sd.dataset.rsend)});
+$("#v-rep").addEventListener("input",e=>{const f=e.target.dataset.rf;if(f){REP[f]=e.target.value;rSave();if(REP.step===4&&$("#rdoc")){clearTimeout(window._rdt);window._rdt=setTimeout(()=>{$("#rdoc").outerHTML=rDocHtml()},250)}}});
+$("#v-rep").addEventListener("keydown",e=>{if(e.target.id==="rcode_in"&&e.key==="Enter"){e.preventDefault();$("#rcode_add").click()}});
+$("#v-rep").addEventListener("change",e=>{if(e.target.id==="r_ph"){rFiles=[...e.target.files].slice(0,6);repRender()}});
+$("#rprev").addEventListener("click",()=>{if(REP.step>0){REP.step--;repRender()}});
+$("#rnew").addEventListener("click",e=>{if(e.target.dataset.sure!=="1"){e.target.dataset.sure="1";e.target.textContent="정말 새로? 한 번 더";setTimeout(()=>{e.target.dataset.sure="";e.target.textContent="새로 작성"},3000);return}const keep={tech:REP.tech,techTel:REP.techTel,mgr:REP.mgr,mgrTel:REP.mgrTel,mgrMail:REP.mgrMail};REP=Object.assign(rNew(),keep);rFiles=[];e.target.textContent="새로 작성";e.target.dataset.sure="";repRender()});
+$("#rnext").addEventListener("click",async()=>{if(REP.step<4){if(REP.step===3&&!REP.done)REP.done=nowHM();REP.step++;repRender();window.scrollTo({top:$("#v-rep").offsetTop-10,behavior:"smooth"});return}await rLearn()});
+function loadLib(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function rPdf(){$("#rstat").textContent="PDF 만드는 중…";if(!window.html2canvas)await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");if(!window.jspdf)await loadLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const el=$("#rdoc");const w0=el.style.width;el.style.width="760px";const cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true});el.style.width=w0;
+  const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});const W=210,H=297,m=10,iw=W-2*m,ih=cv.height*iw/cv.width;let y=0,first=true;const pageH=H-2*m;
+  while(y<ih){const sh=Math.min(pageH,ih-y);const c2=document.createElement("canvas");c2.width=cv.width;c2.height=Math.round(sh*cv.width/iw);c2.getContext("2d").drawImage(cv,0,Math.round(y*cv.width/iw),cv.width,c2.height,0,0,cv.width,c2.height);if(!first)pdf.addPage();pdf.addImage(c2.toDataURL("image/jpeg",.9),"JPEG",m,m,iw,sh);first=false;y+=sh}
+  const name=`고장리포트_${(REP.site||"현장").replace(/[^0-9A-Za-z가-힣]+/g,"")}_${nowHM().replace(/[^0-9]/g,"").slice(0,12)}.pdf`;$("#rstat").textContent="";return new File([pdf.output("blob")],name,{type:"application/pdf"})}
+async function rSend(kind){const txt=rText();try{
+  if(kind==="share"){const f=await rPdf();if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"승강기 고장처리 리포트",text:txt});$("#rstat").textContent="공유 창을 열었습니다."}else{rDl(f);$("#rstat").textContent="이 기기는 파일 공유를 지원하지 않아 PDF를 저장했습니다. 메일·카톡에 직접 첨부해 주세요."}}
+  if(kind==="pdf"){rDl(await rPdf())}
+  if(kind==="sms"){location.href=`sms:${(REP.mgrTel||"").replace(/[^0-9]/g,"")}${/iPhone|iPad/.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(txt)}`}
+  if(kind==="kakao"){if(navigator.share)await navigator.share({title:"승강기 고장처리 리포트",text:txt});else{await navigator.clipboard.writeText(txt);$("#rstat").textContent="리포트 글을 복사했습니다. 카톡 대화방에 붙여넣으세요."}}
+  if(kind==="mail"){const f=await rPdf().catch(()=>null);if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"승강기 고장처리 리포트",text:txt});$("#rstat").textContent="메일 앱(Gmail 등)을 골라 보내세요. PDF가 첨부됩니다."}else{if(f)rDl(f);location.href=`mailto:${encodeURIComponent(REP.mgrMail||"")}?subject=${encodeURIComponent("[고장처리 리포트] "+(REP.site||"")+" "+(REP.unit||""))}&body=${encodeURIComponent(txt+"\n\n(PDF 리포트를 첨부해 주세요)")}`}}
+}catch(e){if(e&&e.name==="AbortError")return;$("#rstat").textContent="보내지 못했습니다: "+(e&&e.message?e.message:(e&&e.type==="error"?"PDF 도구를 불러오지 못했습니다(인터넷 연결 확인)":String(e)))}}
+function rDl(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+async function rLearn(){const doc={mk:mk||"",mdl:REP.mdl||$("#amdl").value||"",code:REP.codes.join(", "),sym:[REP.floor?REP.floor+"층":"",REP.state.join(", "),REP.report].filter(Boolean).join(" · "),cause:[REP.cause,REP.fuse,REP.meas].filter(Boolean).join(" / "),fix:[REP.acts.join(", "),REP.detail,REP.parts?"부품: "+REP.parts:""].filter(Boolean).join("\n"),tip:REP.result,ai:"",photos:[],by:nMe,at:Date.now()};
+  $("#rstat").textContent="처리 기록 저장 중…";try{
+    if(NMODE==="gas"){const photos=[];for(const f of rFiles)photos.push(await toJpeg(f));await gasPost(Object.assign({},doc,{type:"note",name:REP.tech,photos,report:REP}));gasLoadNotes()}
+    else if(NMODE==="db"){for(const f of rFiles){if(!NAS)break;const a=await NAS.upload(f);doc.photos.push(a.id)}await NDB.collection("notes").doc().set(doc)}
+    else{$("#rstat").textContent="저장소가 연결되지 않아 이 기기에만 남았습니다. 리포트는 위 버튼으로 보내 주세요.";return}
+    $("#rstat").textContent="✔ 저장했습니다. 다음에 같은 고장을 검색하면 이 처리 내용이 맨 위에 나옵니다."}catch(e){$("#rstat").textContent="저장하지 못했습니다: "+(e.message||e)}}
 /* ===== 읽기 카드: 본문을 바로 텍스트로 ===== */
 const JUNK=[/※\s*무단\s*복사를?\s*금합?니?다?\.?/g,/보수요원\s*기\S{0,2}\s*향상\s*교육/g,/\d{4}\.\s?\d{2}\.\s?\(REV\.\s?\d+\)/gi,/STVF\s*SYSTEM\s*TROUBLE\s*SHOOTING\s*MANUAL\s*CM-[\w-]+\s*\(\s*\d+\s*\/\s*\d+\s*\)/gi,/Doc\.\s*No\.?.{0,60}?Page\s*\d+\s*\/\s*\d+/gi,/REV\d\s*\d{4}\.\d{2}\.\d{2}\s*TITLE\s*\S+\s*(Operation\s*&\s*Maintenance)?/gi,/(TITLE\s*)?WBVF\s*시스템\s*/g,/\S{0,4}엘리베이터\s*\(주\)\s*\S{0,6}\s*(보수요원\s*)?\S{0,6}교육\s*(\(\d+\)\s*)?(\S{0,4}\s*고객지원부)?/g,/File\s*Name\s*:\s*\S+/gi,/[\u{F0000}-\u{10FFFF}-]+/gu,/[-–_=]{4,}|[.·]{5,}/g];
 function cleanT(t){let x=String(t||"");for(const r of JUNK)x=x.replace(r," ");x=x.replace(/\s*\|\s*도면 표기:.*$/,"");return x.replace(/[ \t\r]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{2,}/g,"\n").trim()}
@@ -1222,7 +1326,7 @@ $("#lq").addEventListener("input",()=>renderLib());$("#flib").addEventListener("
 $("#ldocs").addEventListener("click",e=>{const b=e.target.closest("[data-ldoc]");if(b)openLibDoc(b.dataset.ldoc)});
 $("#lpg").addEventListener("click",e=>{const b=e.target.closest("[data-lbdv]");if(b){e.preventDefault();e.stopPropagation();openDV(b.dataset.lbdv,null,true)}});
 $("#dvline").addEventListener("change",()=>{dvNets();dvTrace()});
-function show(v){document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));if(v==="docs")v="lib";if(v==="line")renderLine();["ask","one","multi","docs","lib","line","note"].forEach(x=>{const el=$("#v-"+x);if(el)el.hidden=x!==v});if(v==="note")renderNotes();if(v==="lib")renderLib();if(v==="ask")loadPages()}
+function show(v){document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));if(v==="docs")v="lib";if(v==="line")renderLine();["ask","one","multi","docs","lib","line","note","rep"].forEach(x=>{const el=$("#v-"+x);if(el)el.hidden=x!==v});if(v==="note")renderNotes();if(v==="rep")repRender();if(v==="lib")renderLib();if(v==="ask")loadPages()}
 document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)show(t.dataset.v)});
 $("#mk").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;mk=b.dataset.mk;fam="";kind="";st.set("ef4_mk",mk);refresh();syncModel()});
 $("#fam").addEventListener("click",e=>{const b=e.target.closest("[data-fam]");if(!b||!mk)return;fam=b.dataset.fam;kind="";refresh();syncModel()});
