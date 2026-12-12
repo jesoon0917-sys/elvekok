@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v0.3 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v0.4 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -388,6 +388,30 @@ h1 .hi{font-size:15px;font-weight:600;color:var(--acc)}
 .howto{display:grid;grid-auto-flow:column;grid-template-rows:auto auto auto;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .howto .htl{grid-row:1;grid-column:1/span 8;width:auto}}
 @media(max-width:600px){.ngrid{grid-template-columns:minmax(0,1fr)}h1{font-size:20px}}
+/* v44 버튼 작게 */
+.elvi{margin:8px 0 2px;font-size:13.5px}
+.elvi summary{cursor:pointer;color:var(--mute);font-weight:700;list-style:none;display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.elvi summary::-webkit-details-marker{display:none}
+.elvib{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.elvib input{flex:1;min-width:160px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);color:var(--ink)}
+.elvib button{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:var(--acc);color:#fff;cursor:pointer}
+.cat .chip{min-height:28px;padding:3px 10px;font-size:13.5px}
+.cat{padding:6px 8px}
+.tab{font-size:13.5px;padding:6px 11px}
+.gbtn{font-size:13px;padding:5px 10px}
+.howto button{font-size:13px;padding:4px 10px}
+.howto .htl{font-size:12.5px}
+.rchips button{font-size:14px;padding:6px 11px;border-radius:10px}
+.rsteps button{font-size:12.5px;padding:4px 10px}
+.rq{font-size:15.5px;margin:2px 0 6px}
+.rnav .go,.nbtns .go{padding:9px 18px}
+.ghostb{padding:8px 12px;font-size:14px}
+.rsend button{padding:10px 8px;font-size:14px}
+.lead{font-size:12px}
+.brand img{height:56px!important}
+.abar{padding:4px}
+.abar .go{padding:6px 14px}
+.fbbtn{font-size:13px;padding:8px 12px}
 </style>
 
 <section class="band"><div class="wrap">
@@ -421,6 +445,7 @@ h1 .hi{font-size:15px;font-weight:600;color:var(--acc)}
         <button class="go" type="submit">찾기</button>
         <button class="ghost" type="button" id="aai-btn" hidden>Claude 정리</button>
       </form>
+      <details class="elvi"><summary>🔎 승강기 정보검색</summary><div class="elvib"><input id="elv_no" inputmode="numeric" placeholder="승강기번호 (카 안 번호판·QR 스티커)" autocomplete="off"><button type="button" id="elv_go">국가승강기정보센터에서 보기</button></div><p class="small">번호를 복사한 뒤 정보센터 조회 화면을 엽니다. 승강기번호 칸에 붙여넣고 조회하면 설치·검사·유지관리업체 정보를 볼 수 있습니다.</p></details>
       <div class="howto" id="howto"></div>
       <div class="arec" id="arec"></div>
       <p class="small" id="aStat" aria-live="polite"></p>
@@ -784,6 +809,8 @@ $("#fb_send").addEventListener("click",async()=>{const t=$("#fb_text").value.tri
     $("#fb_text").value="";$("#fb_ph").value="";$("#fb_stat").textContent="고맙습니다! 받았습니다. 확인 후 고쳐서 업데이트하겠습니다."}
   catch(e){$("#fb_stat").textContent="보내지 못했습니다: "+(e.message||"오류")+" — 잠시 뒤 다시 시도해 주세요."}b.disabled=false});
 
+/* ===== 승강기 정보검색 */
+$("#elv_go").addEventListener("click",async()=>{const n=$("#elv_no").value.replace(/[^0-9-]/g,"");try{if(n)await navigator.clipboard.writeText(n)}catch(e){}window.open("https://www.elevator.go.kr/com/ElvtrNumAddrLM.do","_blank","noopener")});
 /* ===== 🛠 고장 리포트 (출동 → 에러 → 점검 → 조치 → 리포트 전송) ===== */
 const RSTEPS=["도착 상황","에러 확인","점검","조치·결과","리포트 전송"];
 const R_STATE=["점검 중 정지","도어 열림 정지","층간 정지","승객 갇힘","운행 불량(소음·진동)","착상 불량","버튼·표시 불량","도어 개폐 불량","기타"];
@@ -791,7 +818,7 @@ const R_CHECK=["제어반 전원 확인","퓨즈 확인","안전회로 점검","
 const R_ACT=["리셋","퓨즈 교체","커넥터 재체결","접점 청소","스위치 교체","보드 교체","파라미터 조정","브레이크 조정","도어 조정","센서 조정·교체","부품 주문","시운전 확인"];
 const R_RES=["정상 운행 복구","임시 조치 후 운행","운행 정지(부품 대기)","관리 주체 확인 필요"];
 const nowHM=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
-const rNew=()=>({step:0,site:"",unit:"",floor:"",arrive:nowHM(),state:[],report:"",codes:[],checks:[],fuse:"",meas:"",cause:"",acts:[],detail:"",parts:"",result:"",done:"",tech:"",techTel:"",mgr:"",mgrTel:"",mgrMail:"",mdl:""});
+const rNew=()=>({step:0,site:"",unit:"",elvNo:"",floor:"",arrive:nowHM(),state:[],report:"",codes:[],checks:[],fuse:"",meas:"",cause:"",acts:[],detail:"",parts:"",result:"",done:"",tech:"",techTel:"",mgr:"",mgrTel:"",mgrMail:"",mdl:""});
 let REP=(()=>{try{return Object.assign(rNew(),JSON.parse(localStorage.getItem("ek_rep")||"{}"))}catch(e){return rNew()}})(),rFiles=[];
 try{const p=JSON.parse(localStorage.getItem("ek_person")||"{}");["tech","techTel","mgr","mgrTel","mgrMail"].forEach(k=>{if(p[k]&&!REP[k])REP[k]=p[k]})}catch(e){}
 function rSave(){try{localStorage.setItem("ek_rep",JSON.stringify(REP));localStorage.setItem("ek_person",JSON.stringify({tech:REP.tech,techTel:REP.techTel,mgr:REP.mgr,mgrTel:REP.mgrTel,mgrMail:REP.mgrMail}))}catch(e){}}
@@ -806,15 +833,15 @@ function rDocHtml(){const L=(t,v)=>v&&String(v).trim()?`<tr><th>${t}</th><td>${e
   const logo=(document.querySelector(".brand img")||{}).src||"";
   const errs=REP.codes.map(c=>{const k=rErrCards(c)[0];return c+(k?" — "+k.t:"")}).join("\n");
   return `<div class="rdoc" id="rdoc"><div class="hd"><div><h2>승강기 고장처리 리포트</h2><div class="sub">작성: 엘베콕 · ${esc(nowHM())}</div></div>${logo?`<img src="${logo}" alt="엘베콕">`:""}</div>
-  <table>${L("현장",REP.site)}${L("호기",REP.unit)}${L("기종",mlabel(REP.mdl||$("#amdl").value))}${L("도착 시각",REP.arrive)}${L("정지 층",REP.floor)}${L("도착 시 상태",REP.state.join(", "))}${L("신고 내용",REP.report)}</table>
+  <table>${L("현장",REP.site)}${L("호기",REP.unit)}${L("승강기번호",REP.elvNo)}${L("기종",mlabel(REP.mdl||$("#amdl").value))}${L("도착 시각",REP.arrive)}${L("정지 층",REP.floor)}${L("도착 시 상태",REP.state.join(", "))}${L("신고 내용",REP.report)}</table>
   <table>${L("에러 코드",errs)}${L("점검 항목",REP.checks.join(", "))}${L("확인한 퓨즈",REP.fuse)}${L("측정·확인값",REP.meas)}${L("고장 원인",REP.cause)}</table>
   <table>${L("작업 내용",REP.acts.join(", "))}${L("상세 조치",REP.detail)}${L("교체·필요 부품",REP.parts)}${L("처리 결과",REP.result)}${L("완료 시각",REP.done)}</table>
   <table>${L("처리 기사",[REP.tech,REP.techTel].filter(Boolean).join(" / "))}${L("관리 담당자",[REP.mgr,REP.mgrTel,REP.mgrMail].filter(Boolean).join(" / "))}</table>
   ${rFiles.length?`<div class="ph">${rFiles.map(f=>`<img src="${URL.createObjectURL(f)}" alt="현장 사진">`).join("")}</div>`:""}</div>`}
-function rText(){return `[승강기 고장처리 리포트]\n현장: ${REP.site} ${REP.unit}\n기종: ${mlabel(REP.mdl||$("#amdl").value)}\n도착: ${REP.arrive} / ${REP.floor}층 ${REP.state.join(", ")}\n에러: ${REP.codes.join(", ")||"없음"}\n원인: ${REP.cause}\n조치: ${[REP.acts.join(", "),REP.detail].filter(Boolean).join(" / ")}\n부품: ${REP.parts||"-"}\n결과: ${REP.result} (${REP.done})\n처리 기사: ${REP.tech} ${REP.techTel}`}
+function rText(){return `[승강기 고장처리 리포트]\n현장: ${REP.site} ${REP.unit}${REP.elvNo?" (승강기번호 "+REP.elvNo+")":""}\n기종: ${mlabel(REP.mdl||$("#amdl").value)}\n도착: ${REP.arrive} / ${REP.floor}층 ${REP.state.join(", ")}\n에러: ${REP.codes.join(", ")||"없음"}\n원인: ${REP.cause}\n조치: ${[REP.acts.join(", "),REP.detail].filter(Boolean).join(" / ")}\n부품: ${REP.parts||"-"}\n결과: ${REP.result} (${REP.done})\n처리 기사: ${REP.tech} ${REP.techTel}`}
 function repRender(){REP.mdl=REP.mdl||$("#amdl").value;$("#rsteps").innerHTML=RSTEPS.map((t,i)=>`<button type="button" data-rs="${i}" class="${i===REP.step?"on":i<REP.step?"dn":""}">${i+1}. ${t}</button>`).join("");
   const st=REP.step;let h="";
-  if(st===0)h=`<div class="rq">도착했을 때 상황</div><div class="ngrid">${rIn("site","현장(건물명)","예: ○○아파트 101동",0,false)}${rIn("unit","호기","예: 1호기",0,false)}${rIn("floor","정지 층","예: 4",0,false)}${rIn("arrive","도착 시각","",0,false)}</div><div class="rq" style="margin-top:12px">정지 상태 (여러 개 선택)</div>${rChips("state",R_STATE)}<div class="ngrid">${rIn("report","신고 내용·특이사항","예: 4층 점검 중 정지, 문 열린 상태로 멈춤","ta")}</div>`;
+  if(st===0)h=`<div class="rq">도착했을 때 상황</div><div class="ngrid">${rIn("site","현장(건물명)","예: ○○아파트 101동",0,false)}${rIn("unit","호기","예: 1호기",0,false)}${rIn("elvNo","승강기번호","예: 1234567 (카 안 번호판·QR 스티커)",0,false)}${rIn("floor","정지 층","예: 4",0,false)}${rIn("arrive","도착 시각","",0,false)}</div><div class="rq" style="margin-top:12px">정지 상태 (여러 개 선택)</div>${rChips("state",R_STATE)}<div class="ngrid">${rIn("report","신고 내용·특이사항","예: 4층 점검 중 정지, 문 열린 상태로 멈춤","ta")}</div>`;
   if(st===1)h=`<div class="rq">기계실 표시창 에러 코드 입력 <span class="small">(기종: ${esc(mlabel(REP.mdl))} — 위에서 바꿀 수 있음)</span></div><div class="rcode"><input id="rcode_in" placeholder="예: F52, 1007, ER_BKOP" autocomplete="off"><button type="button" class="go" id="rcode_add" style="background:var(--acc);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700">추가</button></div>
     <div class="rchips">${REP.codes.map(c=>`<button type="button" data-rdel="${esc(c)}" aria-pressed="true">${esc(c)} ✕</button>`).join("")||'<span class="small">에러가 여러 개면 하나씩 추가하세요. 없으면 바로 다음으로.</span>'}</div>${REP.codes.map(rErrHtml).join("")}`;
   if(st===2)h=`<div class="rq">무엇을 점검했나요?</div>${rChips("checks",R_CHECK)}<div class="ngrid">${rIn("fuse","확인한 퓨즈·차단기","예: F2(3A) 단선 확인",0,false)}${rIn("meas","측정·확인값","예: P110-N110 0V, F2 양단 110V",0,false)}${rIn("cause","고장 원인","예: 승강장 4층 도어 인터록 접점 불량","ta")}</div>`;
