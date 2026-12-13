@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v10.4</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v10.6</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -632,6 +632,47 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
 .pg-c small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pg-at{margin-top:8px;font-size:12.5px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.pg-bar i,.pg-c .mb i{transition:none}}
+
+/* ===== 검색 통합 v10.5 ===== */
+#libnav.snav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 8px;margin:4px 0 2px;background:none!important;border:0!important;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+#libnav.snav[hidden]{display:none!important}
+#libnav.snav::-webkit-scrollbar{display:none}
+#libnav.snav .tab{flex:none;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;font-weight:700}
+#libnav.snav .tab[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#libnav.snav .tab.lk{color:var(--mute)}#libnav.snav .tab.lk::after{content:" · 골드";font-size:11.5px;font-weight:600}
+.fmode{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--panel);cursor:pointer}
+.fmode:has(input:checked){border-color:#ea580c;background:light-dark(#fff7ed,#2a1a0e)}
+.fmode input{width:26px;height:26px;flex:none;accent-color:#ea580c}
+.fmode b{display:block;font-size:17px}.fmode small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.4}
+
+/* ===== 홈 · 십자 메뉴 · 폭발 효과 v10.6 ===== */
+#v-home .ekprog{margin-top:6px}
+body:has(#v-home:not([hidden])) .tabs{display:none!important}
+.hstage{position:relative;display:grid;place-items:center;padding:8px 0 90px;min-height:min(112vw,500px)}
+.hgrid{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:min(92vw,420px)!important;gap:8px!important}
+.hgrid .mt{opacity:0;transform:scale(.2) rotate(-200deg)}
+.hstage.hon .hgrid .mt{opacity:1;transform:none}
+.hstage.hon .mt.m1{transition-delay:.35s}.hstage.hon .mt.m3{transition-delay:.42s}.hstage.hon .mt.m4{transition-delay:.49s}.hstage.hon .mt.m2{transition-delay:.56s}.hstage.hon .mt.mc{transition-delay:.25s}
+.hgrid .mt b{width:min(22vw,100px)!important}.hgrid .mt.mc b{width:min(24vw,108px)!important}
+.hgrid .mt span{font-size:16px}
+.hlogo b{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#dbe8ff)!important}
+.hlogo b img{width:84%;height:84%;object-fit:contain}
+.hlogo b em{position:absolute;right:6%;bottom:6%;font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#ff375f;border-radius:999px;padding:1px 6px}
+.hlogo b img[src]+em{display:none}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.fx i{position:absolute;left:var(--x);top:var(--y);display:block}
+.fx .fl{left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at var(--x) var(--y),#fff 0,rgba(255,255,255,.95) 18%,rgba(255,236,170,.6) 38%,rgba(255,255,255,0) 70%);animation:fxfl .55s ease-out forwards}
+@keyframes fxfl{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.fx .rg{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:6px solid rgba(255,214,102,.95);box-shadow:0 0 30px rgba(255,159,10,.8),inset 0 0 20px rgba(255,255,255,.9);animation:fxrg .75s cubic-bezier(.1,.7,.2,1) forwards}
+.fx .rg.r2{border-color:rgba(10,132,255,.8);animation-delay:.08s;animation-duration:.9s}
+@keyframes fxrg{0%{transform:scale(.2);opacity:1}100%{transform:scale(9);opacity:0;border-width:1px}}
+.fx .sp{width:var(--w);height:5px;margin-top:-2.5px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--c) 40%,#fff);transform-origin:0 50%;transform:rotate(var(--a)) translateX(0) scaleX(.2);animation:fxsp var(--d) cubic-bezier(.05,.8,.2,1) var(--dl) forwards;opacity:0}
+@keyframes fxsp{0%{opacity:1;transform:rotate(var(--a)) translateX(10px) scaleX(.3)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scaleX(1)}}
+.fx .st{width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px #ffd60a);animation:fxst var(--d) ease-out var(--dl) forwards;opacity:0}
+@keyframes fxst{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1;transform:translate(calc(var(--tx)*.5),calc(var(--ty)*.5)) scale(1.6) rotate(45deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.4) rotate(160deg)}}
+.fx .cl{width:var(--s);height:calc(var(--s)*.72);margin:calc(var(--s)*-.36) 0 0 calc(var(--s)*-.5);border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff 0,#fff 45%,rgba(240,246,255,.9) 62%,rgba(240,246,255,0) 72%);filter:blur(6px);box-shadow:calc(var(--s)*.28) calc(var(--s)*-.12) 0 calc(var(--s)*-.08) #fff,calc(var(--s)*-.3) calc(var(--s)*.05) 0 calc(var(--s)*-.1) #f4f8ff;animation:fxcl 1.25s cubic-bezier(.4,0,.2,1) var(--dl) forwards;opacity:.97}
+@keyframes fxcl{0%{opacity:.97;transform:translate(var(--ox),var(--oy)) scale(1)}35%{opacity:.95}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.hgrid .mt{opacity:1;transform:none}}
 </style>
 
 <section class="band"><div class="wrap">
@@ -641,7 +682,7 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
       <p class="lead" id="lead">드라이브 자료에서 요점만 뽑은 고장 카드와 원문 매뉴얼을 한 곳에서 찾습니다.</p>
     </div>
   </div>
-  <section class="ekprog" id="prog" hidden aria-label="자료 업데이트 진행률"><div class="pg-top"><span class="pg-ver" id="pg_ver"></span><span class="pg-tt">AI 자료 정리 진행률</span><b class="pg-pct" id="pg_pct">0%</b></div><div class="pg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pg_bar"><i id="pg_fill"></i></div><div class="pg-sub" id="pg_sub"></div><div class="pg-at" id="pg_at"></div></section>
+  
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-v="ask" aria-selected="true">검색</button>
     <button class="tab" role="tab" data-v="rep" aria-selected="false">고장 리포트</button>
@@ -649,8 +690,8 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
     <button class="tab" role="tab" data-v="lib" data-grp="lib" aria-selected="false">자료실</button>
     <button class="curv" type="button" id="curv" aria-label="메뉴 열기">검색</button><button class="ubtn" type="button" id="ubtn" aria-label="이용자 바꾸기"><i class="gd"></i><span id="ubtn_n">이용자 선택</span><small id="ubtn_g"></small></button><button class="gbtn" type="button" id="gbtn" hidden>체크<i id="gcnt">0</i></button>
   </div>
-    <nav class="libnav" id="libnav" aria-label="자료실 메뉴" hidden>
-      <button class="tab" type="button" data-v="lib" aria-selected="false">매뉴얼·도면</button><button class="tab" type="button" data-v="one" aria-selected="false">에러코드</button><button class="tab" type="button" data-v="multi" aria-selected="false">에러 여러 개 한번에</button><button class="tab" type="button" data-v="line" aria-selected="false">전압별 도면</button><button class="tab" type="button" data-v="comm" aria-selected="false">통신라인 별도면</button>
+    <nav class="libnav snav" id="libnav" aria-label="검색 종류" hidden>
+      <button class="tab" type="button" data-v="ask" aria-selected="true">전체 검색</button><button class="tab" type="button" data-v="one" aria-selected="false">에러코드</button><button class="tab" type="button" data-v="multi" aria-selected="false">에러 여러 개</button><button class="tab" type="button" data-v="lib" aria-selected="false">매뉴얼·도면</button><button class="tab" type="button" data-v="line" aria-selected="false">전압 도면</button><button class="tab" type="button" data-v="comm" aria-selected="false">통신 도면</button>
     </nav>
     <nav class="cat" id="catnav" aria-label="분류" hidden>
       <div class="crow"><span class="cl">제조사</span><div class="chips" id="mk"></div></div>
@@ -685,10 +726,10 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
   <button type="button" class="mbtn" id="mbtn" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
   <div class="mveil" id="mveil" aria-hidden="true"><div class="mgrid">
     <button type="button" class="mt m1" data-mv="ask"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>검색</span></button>
-    <button type="button" class="mt m2" data-mv="rep"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.6 17.4a2 2 0 0 0 3 3l5.7-5.7a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></b><span>고장 리포트</span></button>
+    <button type="button" class="mt m2" data-mv="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button>
     <button type="button" class="mt mc" data-mv="home"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg></b><span>처음으로</span></button>
-    <button type="button" class="mt m3" data-mv="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button>
-    <button type="button" class="mt m4" data-mv="lib"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v12a2.8 2.8 0 0 0-2.8-2.8H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v12a2.8 2.8 0 0 1 2.8-2.8H21z"/></svg></b><span>자료실</span></button>
+    <button type="button" class="mt m3" data-mv="user"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg></b><span>이용자·등급</span></button>
+    <button type="button" class="mt m4" data-mv="fb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><span>의견 보내기</span></button>
   </div><p class="mhint">빈 곳을 누르면 닫혀요</p></div>
   <button type="button" id="fbbtn" class="fbbtn" hidden>문제점·의견 보내기</button>
   <dialog id="fbdlg" class="fbdlg"><form method="dialog" id="fbform">
@@ -701,6 +742,7 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
   </form></dialog>
 
   <div class="view" id="v-rep" hidden>
+    <label class="fmode"><input type="checkbox" data-fmode><span><b>고장처리 시</b><small>체크하면 고장처리 리포트(도착→에러→점검·조치→결과)로 작성해요</small></span></label>
     <div class="pane">
       <div class="rsteps" id="rsteps"></div>
       <div id="rbody"></div>
@@ -708,7 +750,14 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
       <p class="small" id="rstat" aria-live="polite"></p>
     </div>
   </div>
+  <div class="view" id="v-home" hidden>
+    <section class="ekprog" id="prog" hidden aria-label="자료 업데이트 진행률"><div class="pg-top"><span class="pg-ver" id="pg_ver"></span><span class="pg-tt">AI 자료 정리 진행률</span><b class="pg-pct" id="pg_pct">0%</b></div><div class="pg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pg_bar"><i id="pg_fill"></i></div><div class="pg-sub" id="pg_sub"></div><div class="pg-at" id="pg_at"></div></section>
+    <div class="hstage" id="hstage"><div class="mgrid hgrid">
+      <button type="button" class="mt m1" data-hv="ask"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>검색</span></button><button type="button" class="mt m2" data-hv="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button><button type="button" class="mt mc hlogo" data-hv="boom"><b><img alt="" id="hlogo_img"><em>콕!</em></b><span>엘베콕</span></button><button type="button" class="mt m3" data-hv="user"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg></b><span>이용자·등급</span></button><button type="button" class="mt m4" data-hv="fb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><span>의견 보내기</span></button>
+    </div></div>
+  </div>
   <div class="view" id="v-note" hidden>
+    <label class="fmode"><input type="checkbox" data-fmode><span><b>고장처리 시</b><small>체크하면 고장처리 리포트(도착→에러→점검·조치→결과)로 작성해요</small></span></label>
     <div class="nseg" role="tablist"><button type="button" role="tab" data-nseg="w" aria-selected="true">기록 저장</button><button type="button" role="tab" data-nseg="r" aria-selected="false">기록 보기 <i id="n_cnt2"></i></button></div>
     <div class="pane nform" id="n_wpane">
       <h2 class="nh">현장 기록 남기기</h2>
@@ -1001,7 +1050,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v10.4";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v10.6";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2023,9 +2072,9 @@ async function verCheck(){try{const t=await (await fetch(location.pathname+"?nv=
 setTimeout(verCheck,3000);setInterval(verCheck,600000);
 function show(v){window._curV=v;{const g=$("#gbtn");if(g)g.hidden=["ask","rep","note"].includes(v)}{const c=$("#curv");if(c&&window._mName)c.textContent=window._mName[v]||c.textContent}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));if(v==="comm"||v==="line"){lnMode=v==="comm"?"comm":"volt";const it=$("#lnintro");if(it)it.textContent=lnMode==="comm"?"CAN·RS-485·RS-232·LAN·인터폰 등 통신선만 따로 모아 다시 그린 도면입니다. 기종을 고르면 그 기종의 통신 라인이 종류별로 한 줄씩 나옵니다. 칸을 누르면 오른쪽에서 설명과 원본 도면이 나옵니다.":"도면 여러 장에 흩어진 전원 라인을 전압별로 한 장에 다시 그린 도면입니다. 왼쪽 CP 제어반에서 시작해 전압마다 한 줄씩 나옵니다. 칸을 누르면 오른쪽에서 설명·고장 TIP과 원본 도면이 나옵니다.";v="line"}if(v==="docs")v="lib";if(v==="line")renderLine();{const cn=$("#catnav");if(cn)cn.hidden=!["one","multi"].includes(v);const ln=$("#libnav");const sub=["lib","one","multi","line"].includes(v);if(ln)ln.hidden=!sub;const tl=document.querySelector('.tabs .tab[data-grp="lib"]');if(tl)tl.setAttribute("aria-selected",sub)}["ask","one","multi","docs","lib","line","note","rep"].forEach(x=>{const el=$("#v-"+x);if(el)el.hidden=x!==v});if(v==="note"){nSiteRender();renderNotes()}if(v==="rep")repRender();if(v==="lib")renderLib();if(v==="ask")loadPages()}
 {const MB=$("#mbtn"),MV=$("#mveil"),NM={ask:"검색",rep:"고장 리포트",note:"현장 기록",lib:"자료실",one:"자료실",multi:"자료실",line:"자료실",comm:"자료실"};
- const mset=o=>{MB.classList.toggle("on",o);MV.classList.toggle("on",o);MB.setAttribute("aria-expanded",o);MV.setAttribute("aria-hidden",!o);if(o){const cur=window._curV||"ask";const g=["one","multi","line","comm"].includes(cur)?"lib":cur;MV.querySelectorAll("[data-mv]").forEach(b=>b.setAttribute("aria-current",b.dataset.mv===g))}};
+ const mset=o=>{MB.classList.toggle("on",o);MV.classList.toggle("on",o);MB.setAttribute("aria-expanded",o);MV.setAttribute("aria-hidden",!o);if(o){const cur=window._curV||"ask";const g=["one","multi","line","comm","lib"].includes(cur)?"ask":cur;MV.querySelectorAll("[data-mv]").forEach(b=>b.setAttribute("aria-current",b.dataset.mv===g))}};
  MB.addEventListener("click",()=>mset(!MV.classList.contains("on")));$("#curv").addEventListener("click",()=>mset(true));
- MV.addEventListener("click",e=>{const t=e.target.closest("[data-mv]");if(t){const v=t.dataset.mv==="home"?"ask":t.dataset.mv;show(v);if(t.dataset.mv==="home")scrollTo({top:0,behavior:"smooth"})}mset(false)});
+ MV.addEventListener("click",e=>{const t=e.target.closest("[data-mv]");if(t){const v=t.dataset.mv;show(v);if(t.dataset.mv==="home")scrollTo({top:0,behavior:"smooth"})}mset(false)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&MV.classList.contains("on"))mset(false)});
  window._mName=NM}
 
@@ -2140,6 +2189,40 @@ uApply();if(!UME)setTimeout(()=>uOpen(),400);
     window._progOk=1;box.hidden=(window._curV||"ask")!=="ask";
     requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#pg_fill").style.width=all+"%";box.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%")}))}).catch(()=>{})})();
 {const _show1=show;show=function(v){_show1(v);const b=$("#prog");if(b&&window._progOk)b.hidden=(window._curV||v)!=="ask"}}
+
+
+/* ===== v10.5 자료실 → 검색 통합 ===== */
+{const SV=["ask","one","multi","lib","line","comm","docs"];const _show2=show;show=function(v){_show2(v);const cur=window._curV||v;const on=SV.includes(cur);const n=$("#libnav");if(n){n.hidden=!on;n.querySelectorAll("[data-v]").forEach(b=>{b.setAttribute("aria-selected",b.dataset.v===(cur==="docs"?"lib":cur));if(VPERM[b.dataset.v])b.classList.toggle("lk",!can(VPERM[b.dataset.v]))});const a=n.querySelector('[aria-selected="true"]');if(a&&a.scrollIntoView)try{a.scrollIntoView({block:"nearest",inline:"center"})}catch(_){}}
+  if(on){const c=$("#curv");if(c)c.textContent="검색"}}}
+
+/* ===== v10.5 현장 기록 + 고장처리 체크 ===== */
+{const fm=()=>{try{return localStorage.getItem("ef_fmode")==="1"}catch(_){return false}};
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-mv="note"]'))window._mvNote=1},true);
+ document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matches("[data-fmode]"))return;try{localStorage.setItem("ef_fmode",t.checked?"1":"0")}catch(_){}
+   if(t.checked&&!can("rep")){t.checked=false;try{localStorage.setItem("ef_fmode","0")}catch(_){}uOpen("rep");return}show(t.checked?"rep":"note");scrollTo({top:0})});
+ const _show3=show;show=function(v){if(v==="note"&&window._mvNote){window._mvNote=0;if(fm()&&can("rep"))v="rep"}window._mvNote=0;_show3(v);
+   const cur=window._curV||v;document.querySelectorAll("[data-fmode]").forEach(c=>c.checked=cur==="rep");
+   const c=$("#curv");if(c&&(cur==="rep"||cur==="note"))c.textContent=cur==="rep"?"현장 기록 · 고장처리":"현장 기록"}}
+
+
+/* ===== v10.6 홈(진행상황판 + 큰 십자 메뉴) · 폭발·번쩍·구름 효과 ===== */
+function ekBoom(x,y){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const W=innerWidth,H=innerHeight;x=x??W/2;y=y??H/2;
+  const f=document.createElement("div");f.className="fx";f.style.setProperty("--x",x+"px");f.style.setProperty("--y",y+"px");const R=(a,b)=>a+Math.random()*(b-a);let h='<i class="fl"></i><i class="rg"></i><i class="rg r2"></i>';
+  const C=["#ffd60a","#ff9f0a","#ff375f","#bf5af2","#0a84ff","#30d158"];
+  for(let k=0;k<30;k++)h+=`<i class="sp" style="--a:${(k/30*360+R(-6,6)).toFixed(1)}deg;--r:${R(130,Math.max(W,H)*.45).toFixed(0)}px;--w:${R(40,90).toFixed(0)}px;--c:${C[k%6]};--d:${R(.6,.9).toFixed(2)}s;--dl:${R(0,.08).toFixed(2)}s"></i>`;
+  for(let k=0;k<14;k++){const a=R(0,Math.PI*2),r=R(80,220);h+=`<i class="st" style="--tx:${(Math.cos(a)*r).toFixed(0)}px;--ty:${(Math.sin(a)*r).toFixed(0)}px;--d:${R(.7,1.1).toFixed(2)}s;--dl:${R(.05,.3).toFixed(2)}s"></i>`}
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2+R(-.2,.2),o=R(10,70),d=R(Math.max(W,H)*.45,Math.max(W,H)*.75);h+=`<i class="cl" style="--s:${R(150,260).toFixed(0)}px;--ox:${(Math.cos(a)*o).toFixed(0)}px;--oy:${(Math.sin(a)*o).toFixed(0)}px;--tx:${(Math.cos(a)*d).toFixed(0)}px;--ty:${(Math.sin(a)*d).toFixed(0)}px;--dl:${R(.18,.3).toFixed(2)}s"></i>`}
+  f.innerHTML=h;document.body.appendChild(f);setTimeout(()=>f.remove(),1700);try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}}
+function homeBoom(){const st=$("#hstage");if(!st||$("#v-home").hidden)return;st.classList.remove("hon");void st.offsetWidth;const g=st.querySelector(".hgrid").getBoundingClientRect();ekBoom(g.left+g.width/2,g.top+g.height/2);setTimeout(()=>st.classList.add("hon"),60)}
+{const _show4=show;show=function(v){if(v==="user"){uOpen();return}if(v==="fb"){const b=$("#fbbtn");if(b)b.click();return}
+  if(v==="home"){_show4("home");window._curV="home";$("#v-home").hidden=false;const pg=$("#prog");if(pg&&window._progOk)pg.hidden=false;const ln=$("#libnav");if(ln)ln.hidden=true;const cn=$("#catnav");if(cn)cn.hidden=true;const c=$("#curv");if(c)c.textContent="처음";scrollTo({top:0});setTimeout(homeBoom,40);return}
+  const hv=$("#v-home");if(hv)hv.hidden=true;_show4(v)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hv]");if(!b)return;const v=b.dataset.hv;if(v==="boom"){homeBoom();return}show(v)});
+{const MB=$("#mbtn");MB&&MB.addEventListener("click",()=>{if($("#mveil").classList.contains("on"))ekBoom(innerWidth/2,innerHeight/2)})}
+{const pg=$("#prog");if(pg){new MutationObserver(()=>{if(!$("#v-home").hidden&&window._progOk&&pg.hidden)pg.hidden=false}).observe(pg,{attributes:true,attributeFilter:["hidden"]})}}
+
+{const bi=document.querySelector(".brand img"),hi=$("#hlogo_img");if(bi&&hi&&bi.src)hi.src=bi.src}
+show("home");
 
 }
 </script>
