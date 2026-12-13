@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.11</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.12</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1190,7 +1190,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.11";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.12";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2164,7 +2164,7 @@ $("#lnmap").addEventListener("click",e=>{const doc=DOCBY[lnD];const gsel=e.targe
 $("#lnmap").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest(".lnn"))e.target.closest(".lnn").dispatchEvent(new MouseEvent("click",{bubbles:true}))});
 $("#lndet").addEventListener("click",async e=>{if(e.target.closest("#lndx")){lnClose();return}const pv=$("#lndpv");if(e.target.closest("[data-pvz]")){pv._z=pv._z>1?1:3;lnPvZ(pv);return}const pn=e.target.closest("[data-pvn]");if(pn){const n=pv.querySelectorAll(".pvh").length;pv._hi=(pv._hi+(+pn.dataset.pvn)+n)%n;if(pv._z<2)pv._z=3;lnPvZ(pv);return}if(e.target.closest(".pvh")){pv._hi=+e.target.closest(".pvh").dataset.i;pv._z=3;lnPvZ(pv);return}let b=e.target.closest("[data-lnopen]");if(!b&&e.target.closest("[data-lnopen2]"))b=$("#lndet [data-lnopen]");if(!b)return;const toks=b.dataset.lntok;await openDV(b.dataset.lnopen,sigParse(" "+toks+" "),false);$("#dvq").value=toks;dvMark()});
 /* ===== 자료실 ===== */
-const LMK=[["tk","티센크루프·동양"],["hd","현대"],["ot","오티스"],["etc","중소기업·기타"]];let lkd="",lmk=st.get("ef_lmk","hd"),lmd="",ldoc=null,PBY=null,DVBY=null;
+const LMK=[["tk","TK"],["hd","현대"],["ot","오티스"],["etc","중소기업·기타"],["esc","에스컬레이터"]];let lkd="",lmk=st.get("ef_lmk","hd"),lmd="",ldoc=null,PBY=null,DVBY=null;
 function libFind(raw){const out={mdl:"",ht:[],res:[],terms:[],docs:new Set(),tried:false};const tk=raw.trim().split(/\s+/).filter(Boolean).flatMap(t=>{const m=t.match(/^([A-Za-z][A-Za-z0-9-]*)([가-힣].*)$/);return m?[m[1],m[2]]:[t]});if(!PAGES||!tk.length)return out;const rest=[];
   for(const t of tk){const T=t.toUpperCase();const m=MODELS.find(x=>x[0]&&(x[0]===T||x[0].split("-").pop()===T));if(m&&!out.mdl)out.mdl=m[0];else rest.push(t)}
   const q=rest.join(" ");if(q.replace(/\s/g,"").length<2)return out;out.tried=true;out.ht=detectHowto(q);let res=out.ht.length?howtoSearch(out.ht,out.mdl):[];out.terms=out.ht.length?HOWTO.filter(t=>out.ht.includes(t[0])).flatMap(t=>t[1]).sort((a,b)=>b.length-a.length):[];
@@ -2179,11 +2179,11 @@ async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);
   const cnt={};mkDocs.forEach(d=>(d.g.length?d.g:["기타"]).forEach(g=>cnt[g]=(cnt[g]||0)+1));
   const ms=Object.keys(cnt).sort((a,b)=>{const ia=MODELS.findIndex(m=>m[0]===a),ib=MODELS.findIndex(m=>m[0]===b);return (ia<0?99:ia)-(ib<0?99:ib)});
   /* v10.4: 위 제조사 버튼과 겹치는 분류는 숨김 — 이 제조사 기종만, 제조사 이름은 떼고 보여줌 */
-  const MKOF=m=>/^TK-/.test(m)?"tk":/^(ST\d|WB|GT|HD-)/.test(m)?"hd":/^(SIGMA|ACD|DI)$/.test(m)?"ot":"etc";
+  const MKOF=m=>/^ESC-/.test(m)?"esc":/^TK-/.test(m)?"tk":/^(ST\d|WB|GT|HD-)/.test(m)?"hd":/^(SIGMA|ACD|DI)$/.test(m)?"ot":"etc";
   const ms2=ms.filter(m=>m==="기타"||MKOF(m)===lmk);
-  if(lmd&&(!cnt[lmd]||!ms2.includes(lmd)))lmd="";
-  const MSH={"TK-CL":"CL70·75·벨리노·마론","SMALL":"도어·ARD·비상통화"};const mshort=m=>m==="기타"?"기종 미분류":MSH[m]?MSH[m]:!MODELS.some(z=>z[0]===m)?m:mlabel(m).replace(/ \(.*\)/,"").replace(/^(티센크루프|티센|동양|현대|오티스|중소기업|중소|누리앤지)\s+/,"");
-  $("#lmd").innerHTML=ms2.length<2&&!ms2.some(m=>m!=="기타")?"":`<button class="chip" type="button" data-lmd="" aria-pressed="${!lmd}">전체 기종<i>${mkDocs.length}</i></button>`+ms2.map(m=>`<button class="chip" type="button" data-lmd="${esc(m)}" aria-pressed="${m===lmd}">${esc(mshort(m))}<i>${cnt[m]}</i></button>`).join("");
+  if(lmd&&(!cnt[lmd]||!ms2.includes(lmd)))lmd="";if(!lmd&&ms2.length)lmd=ms2.find(m=>m!=="기타")||ms2[0];
+  const MSH={"TK-CL":"CL70·75·벨리노·마론","ESC-TK":"TK (벨리노·오리노코·마론·CL70·75)","TK-IMS":"TAK","SMALL":"도어·ARD·비상통화"};const mshort=m=>m==="기타"?"기종 미분류":MSH[m]?MSH[m]:!MODELS.some(z=>z[0]===m)?m:mlabel(m).replace(/ \(.*\)/,"").replace(/^(티센크루프|티센|동양|현대|오티스|중소기업|중소|누리앤지)\s+/,"");
+  $("#lmd").innerHTML=ms2.length<2&&!ms2.some(m=>m!=="기타")?"":ms2.map(m=>`<button class="chip" type="button" data-lmd="${esc(m)}" aria-pressed="${m===lmd}">${esc(mshort(m))}<i>${cnt[m]}</i></button>`).join("");
   const q=$("#lq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const ko={"도면":0,"에러집":1,"매뉴얼":2};
   const KD=[["","전체"],["도면","회로도·도면"],["매뉴얼","매뉴얼"],["에러집","에러집"]];const base=mkDocs.filter(d=>!lmd||(lmd==="기타"?!d.g.length:d.g.includes(lmd)));
@@ -2472,7 +2472,7 @@ function famHas(c,k){if(k==="ST123")return cardModels(c).some(x=>x==="ST1"||x===
 
 
 /* v11.10: 중소기업·기타 해체 — 제조사별로 밖으로, 도어·ARD는 종류별 */
-{const NEWMK=["대성","SICON","구일","AS380","네티스","동일인버터","쉰들러","미쓰비시","도어","ARD","기타 부품"];
+{const NEWMK=["대성","SICON","구일","AS380","네티스","동일인버터","쉰들러","미쓰비시","도어","ARD","에스컬레이터","기타 부품"];
  const DOOR=[[/BG211/,"BG211 (TK)"],[/BG203/,"BG203 (TK)"],[/DCU-?3C/i,"DCU-3C-A"],[/MS400/,"MS400 (현대)"],[/DCD-?23X/i,"DCD-23X (오티스)"],[/BHC-?500/i,"BHC-500"],[/KLD-?200/i,"KLD-200 (대성)"],[/ACE-?400/i,"ER-ACE400"],[/ACD4 MRL/,"ACD4 MRL 도어 (오티스)"],[/금보/,"금보"]];
  const ARD=[[/성암|ARD-?0(22|30|50)/,"성암 ARD-022·030·050"]];
  const key=(m,n)=>{const k="X:"+m+":"+n;if(!MKM[m])MKM[m]=[];if(!MKM[m].includes(k))MKM[m].push(k);SHORT[k]=n;return k};
@@ -2482,6 +2482,7 @@ function famHas(c,k){if(k==="ST123")return cardModels(c).some(x=>x==="ST1"||x===
    if(f==="부속-ARD"||/ARD/.test(f)||/부속-ARD/.test(m)){const d=ARD.find(x=>x[0].test(all));c.mk="ARD";c._k=key("ARD",d?d[1]:"기타 ARD");continue}
    if(f==="부속-인버터"||/부속-인버터/.test(m)){if(/700G|WBHS/.test(fl)){c.mk="현대";c.model="현대 · 인버터 ("+(/700G/.test(fl)?"700G":"WBHS")+")"}else if(/CPIW|CPIK/.test(c.code+" "+c.t)){c.mk="티센크루프(동양)";c.fam="CPIK 에러"}else{c.mk="티센크루프(동양)";c.fam="TK MHC2"}continue}
    if(f==="부속-기타"){c.mk="기타 부품";c._k=key("기타 부품",/UIF/.test(all)?"EL_UIF 보드":"기타");continue}
+   if(/벨리노|MAROHN|마론|orinoco|velino/i.test(all)){c.mk="에스컬레이터";c._k=key("에스컬레이터","TK (벨리노·오리노코·마론)");continue}
    if(/^TK |동양/.test(f)||(c.mk==="기타"&&/· (TK|동양)/.test(m))){c.mk="티센크루프(동양)";continue}
    if(/쉰들러|쉴들러/.test(all)){c.mk="쉰들러";c._k=key("쉰들러",/300P/.test(all)?"300P":(/S3300/.test(all)?"S3300":"쉰들러 기타"));continue}
    if(/미쓰비시/.test(all)){c.mk="미쓰비시";c._k=key("미쓰비시",/VFGL|GPS/.test(all)?"VFGL·GPS":"미쓰비시 기타");continue}
@@ -2503,6 +2504,14 @@ function famHas(c,k){if(k==="ST123")return cardModels(c).some(x=>x==="ST1"||x===
   if(!popping){try{if(!history.state||history.state.v!==cur)history.pushState({v:cur},"")}catch(_){}}};
  addEventListener("popstate",e=>{const v=(e.state&&e.state.v)||"home";popping=true;try{show(v)}finally{popping=false}});
  try{history.replaceState({v:window._curV||"home"},"")}catch(_){}}
+
+
+/* v11.12: TK 표기·TAK·에스컬레이터 분류 */
+{SHORT["TK-IMS"]="TAK";
+ const _rl3=renderLib;renderLib=function(){(DOCS||[]).forEach(d=>{if(d.g&&d.g.includes("TK-CL")){d.m="esc";d.g=d.g.map(x=>x==="TK-CL"?"ESC-TK":x)}});return _rl3.apply(this,arguments)};
+ const tkTxt=root=>{if(!root)return;root.querySelectorAll("[data-mk]").forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3);if(t&&/티센크루프\(동양\)/.test(t.nodeValue))t.nodeValue="TK"})};
+ const _rm4=renderMfr;renderMfr=function(){_rm4.apply(this,arguments);tkTxt($("#mk"))};
+ try{if(CARDS&&CARDS.length)refresh()}catch(_){}}
 
 }
 </script>
