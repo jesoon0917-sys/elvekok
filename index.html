@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.4</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.5</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -764,6 +764,22 @@ body.hcenter .mbtn::after{animation-duration:2.2s}
 /* 십자 메뉴: 두 가지만 (검색 · 현장 기록) + 가운데 처음으로 */
 .mveil .mgrid{grid-template-rows:1fr!important;aspect-ratio:3/1.3!important}
 .mveil .mgrid .mt.m1{grid-area:1/1!important}.mveil .mgrid .mt.mc{grid-area:1/2!important}.mveil .mgrid .mt.m2{grid-area:1/3!important}
+
+/* ===== v11.5 첫 화면 키패드(1~9, 0) · 이용자 선택 끔 ===== */
+.kst{min-height:0!important;padding:4px 0 96px!important;display:block!important}
+.kpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:440px;margin:14px auto 0}
+.kp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;aspect-ratio:1/0.92;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;padding:10px 6px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 16px -10px rgba(20,30,50,.25)!important;transition:transform .12s ease,box-shadow .2s,border-color .2s}
+.kp:active{transform:scale(.95)}
+.kp b{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accs)}
+.kp b svg{width:26px;height:26px;color:var(--acc)}
+.kp span{font-size:14px;font-weight:800;letter-spacing:-.01em;text-align:center;line-height:1.2;word-break:keep-all}
+.kp .kn{position:absolute;left:11px;top:8px;font-style:normal;font:800 12px/1 system-ui;color:var(--mute)}
+.kp0{grid-column:2}
+.kp.lk{opacity:.5}
+@media(hover:hover){.kp:hover{border-color:var(--acc)}}
+body.hcenter .mbtn{top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:max(14px,env(safe-area-inset-right,0px))!important;transform:none!important}
+body.hcenter .hhint,.hhint{display:none!important}
+#ubtn{display:none!important}
 </style>
 
 <section class="band"><div class="wrap">
@@ -841,9 +857,7 @@ body.hcenter .mbtn::after{animation-duration:2.2s}
   </div>
   <div class="view" id="v-home" hidden>
     <section class="ekprog" id="prog" hidden aria-label="자료 업데이트 진행률"><div class="pg-top"><span class="pg-ver" id="pg_ver"></span><span class="pg-tt">AI 자료 정리 진행률</span><b class="pg-pct" id="pg_pct">0%</b></div><div class="pg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pg_bar"><i id="pg_fill"></i></div><div class="pg-sub" id="pg_sub"></div><div class="pg-at" id="pg_at"></div></section>
-    <div class="hstage" id="hstage"><p class="hhint" id="hhint">눌러서 시작</p><div class="mgrid hgrid">
-      <button type="button" class="mt m1" data-hv="ask"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>검색</span></button><button type="button" class="mt m2" data-hv="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button><button type="button" class="mt mc hlogo" data-hv="boom"><b><img alt="" id="hlogo_img"><em>콕!</em></b><span>엘베콕</span></button><button type="button" class="mt m3" data-hv="user"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg></b><span>이용자·등급</span></button><button type="button" class="mt m4" data-hv="fb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><span>의견 보내기</span></button>
-    </div></div>
+    <div class="hstage kst" id="hstage"><div class="kpad" id="kpad"><button type="button" class="kp kp1" data-kp="one"><i class="kn">1</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.5v.01"/></svg></b><span>에러코드</span></button><button type="button" class="kp kp2" data-kp="ask"><i class="kn">2</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>통합 검색</span></button><button type="button" class="kp kp3" data-kp="note"><i class="kn">3</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button><button type="button" class="kp kp4" data-kp="rep"><i class="kn">4</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.6 17.4a2 2 0 0 0 3 3l5.7-5.7a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></b><span>고장처리 리포트</span></button><button type="button" class="kp kp5" data-kp="elv"><i class="kn">5</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18"/><path d="M8.5 9 7 10.5 8.5 12M15.5 12 17 10.5 15.5 9"/></svg></b><span>승강기 정보</span></button><button type="button" class="kp kp6" data-kp="adj"><i class="kn">6</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></b><span>조정·설정</span></button><button type="button" class="kp kp7" data-kp="lib"><i class="kn">7</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v12a2.8 2.8 0 0 0-2.8-2.8H3z"/><path d="M21 4.5h-5.5A3.5 3.5 0 0 0 12 8v12a2.8 2.8 0 0 1 2.8-2.8H21z"/></svg></b><span>매뉴얼·도면</span></button><button type="button" class="kp kp8" data-kp="line"><i class="kn">8</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></b><span>전압별 도면</span></button><button type="button" class="kp kp9" data-kp="comm"><i class="kn">9</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/><path d="M12 13v8"/></svg></b><span>통신라인 도면</span></button><button type="button" class="kp kp0" data-kp="fb"><i class="kn">0</i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><span>의견 보내기</span></button></div></div>
   </div>
   <div class="view" id="v-note" hidden>
     <label class="fmode"><input type="checkbox" data-fmode><span><b>고장처리 시</b><small>체크하면 고장처리 리포트(도착→에러→점검·조치→결과)로 작성해요</small></span></label>
@@ -1139,7 +1153,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.4";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.5";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2232,14 +2246,14 @@ const PNAME={rep:"고장 리포트",note_w:"현장 기록 저장",prd:"원문·A
 const VPERM={rep:"rep",lib:"lib",docs:"lib",line:"lib",comm:"lib"};
 let UME=(()=>{try{const o=JSON.parse(localStorage.getItem("ef_user")||"null");return o&&o.n?o:null}catch(_){return null}})();
 const uG=()=>UME&&GRANK[UME.g]?UME.g:"b",gNm=g=>(GRADES.find(x=>x[0]===g)||GRADES[0])[1];
-const can=k=>GRANK[uG()]>=GRANK[PERM[k]||"b"];
+const can=k=>window.USER_OFF!==false?true:GRANK[uG()]>=GRANK[PERM[k]||"b"];
 const uLabel=()=>UME?`${UME.n}(${gNm(uG())})`:"";
 function uCanDel(n){if(can("delAny"))return true;const a=String(n.gname||"").replace(/\(.*$/,"").trim();return !!(UME&&a&&a===UME.n)}
 function uPermTxt(g){const ok=Object.keys(PERM).filter(k=>GRANK[g]>=GRANK[PERM[k]]).map(k=>PNAME[k]);return "검색·에러카드, 현장 기록 보기"+(ok.length?" + "+ok.join(", "):"")}
 let uPick="b";
 function uDrawGr(){$("#u_gr").innerHTML=GRADES.map(([g,n])=>`<button type="button" data-ug="${g}" aria-pressed="${g===uPick}"><i class="gd g-${g}"></i><div><b>${n}</b><span>${esc(uPermTxt(g))}</span></div></button>`).join("")}
 function uRecent(){try{return JSON.parse(localStorage.getItem("ef_users")||"[]")}catch(_){return []}}
-function uOpen(lock){const L=$("#u_lock");if(lock){L.hidden=false;L.innerHTML=`<b>${esc(PNAME[lock])}</b> — <b>${gNm(PERM[lock])}</b> 등급부터 쓸 수 있어요.<br>지금: ${esc(UME?UME.n:"이용자 없음")} · ${gNm(uG())}`}else L.hidden=true;
+function uOpen(lock){if(window.USER_OFF!==false)return;const L=$("#u_lock");if(lock){L.hidden=false;L.innerHTML=`<b>${esc(PNAME[lock])}</b> — <b>${gNm(PERM[lock])}</b> 등급부터 쓸 수 있어요.<br>지금: ${esc(UME?UME.n:"이용자 없음")} · ${gNm(uG())}`}else L.hidden=true;
   uPick=lock?PERM[lock]:uG();$("#u_name").value=UME?UME.n:"";uDrawGr();
   const R=uRecent();$("#u_rec").innerHTML=R.length?R.map((u,i)=>`<button type="button" data-urec="${i}"><i class="gd g-${esc(u.g)}" style="display:inline-block;margin-right:5px"></i>${esc(u.n)} · ${gNm(u.g)}</button>`).join(""):"";
   $("#umod").hidden=false}
@@ -2357,7 +2371,16 @@ function ekIntro(done){const red=matchMedia("(prefers-reduced-motion: reduce)").
  new MutationObserver(()=>{if(!$("#mveil").classList.contains("on")&&window._curV==="home")document.body.classList.add("hcenter")}).observe($("#mveil"),{attributes:true,attributeFilter:["class"]});
  const _show5=show;show=function(v){_show5(v);document.body.classList.toggle("hcenter",(window._curV||v)==="home"&&!$("#mveil").classList.contains("on"))}}
 
-show("home");{/* v11.3: 카운트다운 인트로 없앰 — 접속하면 번쩍 → 메뉴 두 가지 → 이용자 선택 */show("home");setTimeout(()=>ekBoom(innerWidth/2,innerHeight*.6),80);setTimeout(()=>{let np=false;try{np=localStorage.getItem("ef_nopick")==="1"}catch(_){}if(np)return;const m=$("#mbtn");if(m)m.click();setTimeout(uOpen,2000)},500)}
+
+/* ===== v11.5 키패드 동작 · 이용자 선택 끔 ===== */
+var USER_OFF=true;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-kp]");if(!b)return;const v=b.dataset.kp;
+  if(v==="rep"){try{localStorage.setItem("ef_fmode","1")}catch(_){}show("rep");return}
+  if(v==="note"){try{localStorage.setItem("ef_fmode","0")}catch(_){}show("note");return}
+  if(v==="elv"||v==="adj"){show("ask");const d=$(v==="elv"?"details.elvi":"details.htw");if(d){d.open=true;setTimeout(()=>{d.scrollIntoView({block:"center",behavior:"smooth"});if(v==="elv"){const x=$("#elv_no");if(x)x.focus()}},120)}return}
+  show(v)});
+
+show("home");{/* v11.3: 카운트다운 인트로 없앰 — 접속하면 번쩍 → 메뉴 두 가지 → 이용자 선택 */show("home");setTimeout(()=>ekBoom(innerWidth/2,innerHeight*.6),80);setTimeout(()=>{let np=false;try{np=localStorage.getItem("ef_nopick")==="1"}catch(_){}},500)}
 
 }
 </script>
