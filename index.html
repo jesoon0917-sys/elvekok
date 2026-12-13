@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v8.7 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#92400e;font:14px/1.5 system-ui,sans-serif;padding:6px 16px;text-align:center">엘베콕 베타 v8.8 (2026.12.12) · 동료 테스트용 · 외부 공유 금지</div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,6 +482,19 @@ body:has(#v-rep:not([hidden])) .fbbtn,body:has(#v-note:not([hidden])) .fbbtn{bot
 .tabs{padding-right:70px}
 @media (prefers-reduced-motion:reduce){.mbtn,.mgrid .mt{transition:none}.mbtn::after{animation:none}}
 
+.prd[hidden]{display:none!important}
+.prd{position:fixed;inset:0;z-index:85;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.prdh{display:flex;align-items:center;gap:10px;padding:12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.prdt{flex:1;min-width:0}.prdt b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prdnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.prdnav select{font:inherit;font-size:15px;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-width:0}
+.prdb{flex:1;overflow:auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 40px);-webkit-overflow-scrolling:touch}
+.prdp{font-size:28px;font-weight:800;color:var(--acc);margin-bottom:8px}
+.prdtx{font-size:17px;line-height:1.75;max-width:70ch;word-break:keep-all;overflow-wrap:anywhere}
+.prdkw{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
+.prdsrc{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.prdbtn{margin-top:8px}
+body:has(#prd:not([hidden])) .mbtn,body:has(#prd:not([hidden])) .fbbtn{display:none}
 /* ===== simple theme v8.7 ===== */
 :root{--bg:light-dark(#f5f6f8,#111316);--panel:light-dark(#fff,#1a1d21);--ink:light-dark(#121417,#eceef1);--mute:light-dark(#5c6470,#a1a9b3);--line:light-dark(#e1e4e9,#2e333a);--acc:light-dark(#1f5eff,#6b9bff);--accs:light-dark(#eef3ff,#1c2740);--soft:light-dark(#f2f4f7,#22262b)}
 body{background:var(--bg)!important;color:var(--ink)}
@@ -571,6 +584,11 @@ button:active,.btn:active,.chip:active{transform:scale(.97)}
   </div>
 
 
+  <div class="prd" id="prd" hidden role="dialog" aria-modal="true" aria-label="AI 정리본">
+  <div class="prdh"><div class="prdt"><b id="prd_doc"></b><span class="small" id="prd_meta"></span></div><button type="button" class="ghostb" id="prd_x">닫기</button></div>
+  <div class="prdnav"><button type="button" class="ghostb" id="prd_prev">◀ 앞 쪽</button><select id="prd_sel" aria-label="쪽 고르기"></select><button type="button" class="ghostb" id="prd_next">다음 쪽 ▶</button></div>
+  <div class="prdb" id="prd_body"></div>
+</div>
   <button type="button" class="mbtn" id="mbtn" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
   <div class="mveil" id="mveil" aria-hidden="true"><div class="mgrid">
     <button type="button" class="mt m1" data-mv="ask"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>검색</span></button>
@@ -877,7 +895,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v8.7";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v8.8";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -1354,6 +1372,25 @@ function closeDV(){$("#dvwrap").hidden=true;document.body.style.overflow=""}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dv]");if(b){e.preventDefault();openDV(b.dataset.dv,lastSig);return}
   const h=e.target.closest("#dvhl .hl");if(h)dvGo(+h.dataset.i)});
 let lastSig=[];
+function prdPrep(t){return esc(String(t||"").replace(/^■\s*/,"")).replace(/\[키워드:([^\]]*)\]/g,'<span class="prdkw">$1</span>').replace(/\s*([①-⑳]|\d+\)|- )\s*/g,m=>"<br>"+m.trim()+" ").replace(/;\s*/g,";<br>").replace(/\.\s+(?=[A-Za-z가-힣])/g,".<br>").replace(/^(<br>)+/,"")}
+function prdOpen(key){const [d,pp]=String(key).split("|");const p=+pp;loadPages().then(()=>{const doc=DOCBY[d]||{n:"문서"};
+  const M=new Map();(PAGES||[]).filter(x=>x.d===d).forEach(x=>{const o=M.get(x.p);if(!o||(x.o||0)>(o.o||0)||((x.o||0)===(o.o||0)&&x.t.length>o.t.length))M.set(x.p,x)});
+  const L=[...M.values()].sort((a,b)=>a.p-b.p);prdOpen.L=L;prdOpen.d=d;let i=L.findIndex(x=>x.p===p);if(i<0)i=0;
+  $("#prd_doc").textContent=doc.n;$("#prd_meta").textContent=` · 정리된 쪽 ${L.length}개`;
+  $("#prd_sel").innerHTML=L.map((x,j)=>`<option value="${j}">${x.p}쪽 — ${esc(x.t.replace(/^■\s*/,"").slice(0,24))}</option>`).join("");
+  $("#prd").hidden=false;document.body.style.overflow="hidden";prdGo(i)})}
+function prdGo(i){const L=prdOpen.L||[];if(!L.length)return;i=Math.max(0,Math.min(L.length-1,i));prdGo.i=i;const x=L[i],d=prdOpen.d,k=d+"|"+x.p;
+  $("#prd_sel").value=i;$("#prd_prev").disabled=i===0;$("#prd_next").disabled=i===L.length-1;
+  const dv=typeof DVIDX!=="undefined"&&DVIDX&&DVIDX[k];
+  $("#prd_body").innerHTML=`<div class="prdp">${x.p}쪽</div><div class="prdtx">${prdPrep(x.t)}</div>${dv?`<button class="btn pri" type="button" data-dv="${esc(k)}">이 쪽 도면 그림 보기</button>`:""}<p class="small prdsrc">AI가 원문을 읽고 다시 정리한 내용입니다. 수치·단자 번호는 현장에서 한 번 더 확인하세요. 새 정리본이 들어오면 자동으로 바뀝니다.</p>`;
+  $("#prd_body").scrollTop=0}
+function prdClose(){$("#prd").hidden=true;document.body.style.overflow=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-prd]");if(b){e.preventDefault();prdOpen(b.dataset.prd)}});
+$("#prd_x").addEventListener("click",prdClose);$("#prd_prev").addEventListener("click",()=>prdGo(prdGo.i-1));$("#prd_next").addEventListener("click",()=>prdGo(prdGo.i+1));
+$("#prd_sel").addEventListener("change",e=>prdGo(+e.target.value));
+document.addEventListener("keydown",e=>{if($("#prd").hidden)return;if(e.key==="Escape")prdClose();if(e.key==="ArrowLeft")prdGo(prdGo.i-1);if(e.key==="ArrowRight")prdGo(prdGo.i+1)});
+{let sx=0;const pb=$("#prd_body");pb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});pb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)prdGo(prdGo.i+(dx<0?1:-1))},{passive:true})}
+
 
 $("#dvclose").addEventListener("click",closeDV);$("#dvprev").addEventListener("click",()=>dvGo(dvIdx-1));$("#dvnext").addEventListener("click",()=>dvGo(dvIdx+1));
 $("#dvzi").addEventListener("click",()=>dvZoom(1.4));$("#dvzo").addEventListener("click",()=>dvZoom(1/1.4));
@@ -1485,7 +1522,7 @@ function decodePanel(sig,list,mdl){if(!list.length)return"";const top=list[0],do
     ch.map((c,i)=>`<li><button type="button" class="stp" data-stp="${i}"><b>${esc(c.code)} ${esc(c.t.replace(/^\[[^\]]*\]\s*\S+\s*/,""))}</b><small>${esc(c.cause)}</small>${c.checks.length?`<small>측정: ${esc(c.checks.join(" / "))}</small>`:""}${c.fix&&c.fix.length?`<small>위치: ${esc(c.fix.join(" / "))}</small>`:""}${c.tip?`<small class="tipl">TIP: ${esc(c.tip)}</small>`:""}${swTips(c.t).slice(0,1).map(t=>`<small class="tipl">스위치 고장 TIP: ${esc(t.cause)} → ${esc(t.tip)}</small>`).join("")}</button></li>`).join("")+`</ol></div>`;inl&&(inl.chain=ch)}
   return h+`</div>`}
 function pageItem(pg,W,i,tag){const d=DOCBY[pg.d];return `<details class="aitem" data-ref="${tag}${i}"><summary><span class="ptag ${d.k==="도면"?"dw":"mn"}">${d.k==="도면"?"도면":"매뉴얼"}</span><span class="at"><b>${esc(d.n)}</b> <span class="pp">${pg.p}쪽</span>${pg.o===2?'<span class="small"> · 도면 시트 내용 정리</span>':pg.o?'<span class="small"> · 스캔본(글자 인식)</span>':""}<small>${snip(pg.t,W,140)}</small></span><span class="ar">▸</span></summary>
-  <div class="body">${d.k==="도면"?`<div class="small">이 쪽 표기: ${esc(((DVIDX&&DVIDX[pg.d+"|"+pg.p]||{}).t||"").split(" ").filter(t=>/^(P|N|A|B)\d{2,3}F?$|^F\d{1,2}$|^CN-?[A-Z]{0,2}\d{1,3}-\d{1,3}$|^COL\.?\d/.test(t)).filter((t,i,a)=>a.indexOf(t)===i).slice(0,24).join(" · ")||"—")}</div><details class="raw"><summary class="small">인식된 글자 전체 보기</summary><div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div></details>`:`<div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div>`}${DVIDX&&DVIDX[pg.d+"|"+pg.p]?`<button class="btn pri dvbtn" type="button" data-dv="${esc(pg.d+"|"+pg.p)}">도면 크게 보기 · 위치 표시</button>`:""}<div class="small" style="margin-top:6px"><a href="${drive(d.id)}" target="_blank" rel="noopener">원문 열기 → ${pg.p}쪽으로 이동</a><span class="url">${drive(d.id)}</span></div></div></details>`}
+  <div class="body">${d.k==="도면"?`<div class="small">이 쪽 표기: ${esc(((DVIDX&&DVIDX[pg.d+"|"+pg.p]||{}).t||"").split(" ").filter(t=>/^(P|N|A|B)\d{2,3}F?$|^F\d{1,2}$|^CN-?[A-Z]{0,2}\d{1,3}-\d{1,3}$|^COL\.?\d/.test(t)).filter((t,i,a)=>a.indexOf(t)===i).slice(0,24).join(" · ")||"—")}</div><details class="raw"><summary class="small">인식된 글자 전체 보기</summary><div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div></details>`:`<div class="ptext">${hlW(pg.t.slice(0,1500),W)}</div>`}${DVIDX&&DVIDX[pg.d+"|"+pg.p]?`<button class="btn pri dvbtn" type="button" data-dv="${esc(pg.d+"|"+pg.p)}">도면 크게 보기 · 위치 표시</button>`:""}<button class="btn pri prdbtn" type="button" data-prd="${esc(pg.d+"|"+pg.p)}">${pg.p}쪽 바로 보기 (AI 정리본)</button><div class="small" style="margin-top:6px">원본 PDF(드라이브 권한 필요): <a href="${drive(d.id)}" target="_blank" rel="noopener">${pg.p}쪽 원문 열기</a><span class="url">${drive(d.id)}</span></div></div></details>`}
 function renderAsk(R){const W=R.W;const sec=(t,n,h)=>`<section class="asec"><h3>${t} <span class="small">${n}</span></h3>${h}</section>`;
   const cards=R.cards.map((c,i)=>`<details class="aitem" data-ref="C${i}"><summary><span class="code">${esc(c.code)}</span><span class="at"><b>${esc(c.t)}</b><small>${esc(c.model)} · ${esc(c.tip||"")}</small></span><span class="ar">▸</span></summary><div class="body">${body(c)}</div></details>`).join("");
   const docs=R.docs.map(d=>`<div class="doc"><b>${hlW(d.n,W)}</b><small>${esc(d.k)} · ${esc((d.g||[]).map(mlabel).join(", ")||"기종 미분류")} · ${d.mb}MB</small><a href="${drive(d.id)}" target="_blank" rel="noopener">열기</a></div>`).join("");
