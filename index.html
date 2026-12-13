@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.13</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.14</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -814,6 +814,12 @@ body.inview #v-multi #mform,body.inview #v-multi #mtool{display:none!important}
 .cchip{display:inline-flex;align-items:stretch;border:1px solid #93c5fd;border-radius:999px;background:#fff;overflow:hidden}
 .cchip button{all:unset;cursor:pointer;padding:4px 8px;font-weight:800;font-size:13px}.cchip small{font-weight:600;color:#475569}
 .cchip .cx{padding:4px 8px;border-left:1px solid #dbeafe;color:#ef4444}
+
+.mimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:10px 0}
+.mimgs a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.mimgs img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+
+body:has(#lndet:not([hidden])) #mbtn,body:has(#prd:not([hidden])) #mbtn,body:has(#mview:not([hidden])) #mbtn{display:none!important}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1108,7 +1114,7 @@ function renderDocs(){const q=$("#dq").value.trim().toLowerCase(),toks=q.split(/
   $("#docs").innerHTML=r.slice(0,150).map(d=>`<div class="doc"><b>${hl(d.n)}</b><small>${esc(MF.find(m=>m[0]===d.m)[1])}${d.f?" / "+esc(d.f):""} · ${d.mb}MB</small><a href="${drive(d.id)}" target="_blank" rel="noopener">열기</a></div>`).join("")||`<div class="empty">없습니다.</div>`}
 
 /* ===== 통합 검색 ===== */
-const MODELS=[["","기종 전체"],["TK-IMS","티센 IMS (TAK·TAC50K·MHC-2·TK-50 계열)"],["TK-CPIK","티센 CPIK·CPI-W 인버터"],["TK-DY","동양 DY"],["TK-DOOR","티센 도어 (BG·K400·DCU)"],
+const MODELS=[["","기종 전체"],["TK-IMS","TK TAK (TAC50K·MHC-2·TK-50 계열)"],["TK-CPIK","티센 CPIK·CPI-W 인버터"],["TK-DY","동양 DY"],["TK-DOOR","티센 도어 (BG·K400·DCU)"],
 ["ST1","현대 ST1 (STVF1)"],["ST2","현대 ST2 (STVF2)"],["ST3","현대 ST3"],["ST5","현대 ST5·LXVF (STVF5·SSVF5·LXVF)"],["ST7","현대 ST7"],["WB","현대 WB (WBVF·WBSS·WBHS)"],["GT","현대 GT (GTLX·GTSS)"],["HD-INV","현대 인버터 (700G·60VF)"],["HD-DOOR","현대 도어 (MS400·HHT-2000)"],
 ["SIGMA","오티스 시그마"],["ACD","오티스 ACD (ACD3·4·5)"],["DI","오티스 DI"],["MVP","MVP"],["SICON","중소 삼일 SICON"],["AS380","중소 AS380 (STEP·NV)"],["DAESUNG","중소 대성 DS-VFC·KJ-D100"],["SMALL","중소기업 기타 (도어·ARD·비상통화)"],["NETIS","누리앤지 NETIS"],["SCHINDLER","쉰들러"],["MITSU","미쓰비시"]];
 const MALIAS=[[/(^|[^a-z])(st-?1|stvf-?1)(?!\d)/,"ST1"],[/(^|[^a-z])(st-?2|stvf-?2)(?!\d)/,"ST2"],[/(^|[^a-z])(st-?3|stvf-?3)(?!\d)/,"ST3"],[/(^|[^a-z])(st-?5|stvf-?5|ssvf-?5)(?!\d)/,"ST5"],[/(^|[^a-z])(st-?7|stvf-?7|ssvf-?7)(?!\d)/,"ST7"],[/lxvf|럭셀|luxel/,"ST5"],[/(^|[^a-z])(wb|wbvf|wbss|wbhs)/,"WB"],[/gtlx|gtss|(^|[^a-z])gt(?![a-z])/,"GT"],
@@ -1190,7 +1196,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.13";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.14";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -1794,7 +1800,7 @@ function prdOpen(key){const [d,pp]=String(key).split("|");const p=+pp;loadPages(
 function prdGo(i){const L=prdOpen.L||[];if(!L.length)return;i=Math.max(0,Math.min(L.length-1,i));prdGo.i=i;const x=L[i],d=prdOpen.d,k=d+"|"+x.p;
   $("#prd_sel").value=i;$("#prd_prev").disabled=i===0;$("#prd_next").disabled=i===L.length-1;
   const dv=typeof DVIDX!=="undefined"&&DVIDX&&DVIDX[k];
-  $("#prd_body").innerHTML=`<div class="prdp">${x.p}쪽</div><div class="prdtx">${prdPrep(x.t)}</div>${dv?`<button class="btn pri" type="button" data-dv="${esc(k)}">이 쪽 도면 그림 보기</button>`:""}<p class="small prdsrc">AI가 원문을 읽고 다시 정리한 내용입니다. 수치·단자 번호는 현장에서 한 번 더 확인하세요. 새 정리본이 들어오면 자동으로 바뀝니다.</p>`;
+  $("#prd_body").innerHTML=`<div class="prdp">${x.p}쪽</div><div class="prdtx">${prdPrep(x.t)}</div>${mimgHtml(k)}${dv?`<button class="btn pri" type="button" data-dv="${esc(k)}">이 쪽 도면 그림 보기</button>`:""}<p class="small prdsrc">AI가 원문을 읽고 다시 정리한 내용입니다. 수치·단자 번호는 현장에서 한 번 더 확인하세요. 새 정리본이 들어오면 자동으로 바뀝니다.</p>`;
   $("#prd_body").scrollTop=0}
 function prdClose(){$("#prd").hidden=true;document.body.style.overflow=""}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prd]");if(b){e.preventDefault();prdOpen(b.dataset.prd)}});
@@ -2197,7 +2203,7 @@ async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);
 function openLibDoc(id){ldoc=id;const d=DOCBY[id];if(!d)return;libIdx();document.querySelectorAll(".ldoc").forEach(b=>b.setAttribute("aria-current",b.dataset.ldoc===id));
   const ps=(PBY&&PBY[id])||[];const nv=DVBY&&DVBY[id]||0;
   const rows=ps.slice(0,400).map(p=>{const key=id+"|"+p.p,has=DVIDX&&DVIDX[key];const t=p.t.replace(/\s*\|?\s*도면 표기:.*$/s,"").trim();const sn=t.slice(0,90)||(has?"(글자 위치 표시 가능)":"");
-    return `<details class="lrow"><summary><span class="pp">${p.p}쪽</span><span class="sn">${esc(sn)}</span>${has?`<button type="button" class="dvgo" data-lbdv="${esc(key)}">도면 보기</button>`:"<span></span>"}</summary><div class="ptext">${esc(p.t)}</div></details>`}).join("");
+    return `<details class="lrow"><summary><span class="pp">${p.p}쪽</span><span class="sn">${(MIMG&&MIMG[key])?"[그림] ":""}${esc(sn)}</span>${has?`<button type="button" class="dvgo" data-lbdv="${esc(key)}">도면 보기</button>`:"<span></span>"}</summary><div class="ptext">${esc(p.t)}</div>${mimgHtml(key)}</details>`}).join("");
   $("#lpg").innerHTML=`<div class="lhead"><span class="ptag ${d.k==="도면"?"dw":d.k==="에러집"?"er":"mn"}">${esc(d.k)}</span><a class="btn" href="${drive(id)}" target="_blank" rel="noopener">원문 PDF 열기</a>${d.g.map(g=>`<span class="pill">${esc(mlabel(g).replace(/ \(.*\)/,""))}</span>`).join("")}</div><h3>${esc(d.n)}</h3><p class="small">${ps.length?`${ps.length}쪽${nv?` · 이 중 ${nv}쪽은 앱에서 도면 보기(글자·라인 표시)`:""}`:"아직 쪽 내용을 읽는 중인 문서입니다. 원문 PDF로 보세요."}</p>${rows}`;
   if(innerWidth<=820)$("#lpg").scrollIntoView({block:"start",behavior:"smooth"})}
 $("#lmk").addEventListener("click",e=>{const b=e.target.closest("[data-lmk]");if(!b)return;lmk=b.dataset.lmk;st.set("ef_lmk",lmk);lmd="";renderLib()});
@@ -2507,7 +2513,7 @@ function famHas(c,k){if(k==="ST123")return cardModels(c).some(x=>x==="ST1"||x===
 
 
 /* v11.12: TK 표기·TAK·에스컬레이터 분류 */
-{SHORT["TK-IMS"]="TAK";
+{SHORT["TK-IMS"]="IMS";
  const _rl3=renderLib;renderLib=function(){(DOCS||[]).forEach(d=>{if(d.g&&d.g.includes("TK-CL")){d.m="esc";d.g=d.g.map(x=>x==="TK-CL"?"ESC-TK":x)}});return _rl3.apply(this,arguments)};
  const tkTxt=root=>{if(!root)return;root.querySelectorAll("[data-mk]").forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3);if(t&&/티센크루프\(동양\)/.test(t.nodeValue))t.nodeValue="TK"})};
  const _rm4=renderMfr;renderMfr=function(){_rm4.apply(this,arguments);tkTxt($("#mk"))};
@@ -2521,6 +2527,11 @@ function famHas(c,k){if(k==="ST123")return cardModels(c).some(x=>x==="ST1"||x===
    if(/(^|[^A-Za-z])ARD/.test(n)){d.m="ard";d.g=["AR:"+(/성암/.test(n)?"성암 ARD-022·030·050":"기타 ARD")];return}
    const c=CLT.find(x=>x[0].test(n));if(c&&!/결선도|도면/.test(d.k||"")){d.m="call";d.g=["CL:"+c[1]];return}
    const r=DRT.find(x=>x[0].test(n));if(r&&(/도어|door|DCU|dhr|s200|k300|BHC|ACE|LEX|KLD|K400|BG2/i.test(n))){d.m="door";d.g=["DR:"+r[1]];return}});return _rl4.apply(this,arguments)};}
+
+
+/* v11.14: 매뉴얼 사진·그림(기판·툴·제어반 등)을 해당 쪽 설명 아래에 넣기 */
+var MIMG=null;fetch("data/mimg.json?v="+(typeof APP_VER!=="undefined"?APP_VER:"")).then(r=>r.ok?r.json():{}).then(j=>{MIMG=j||{}}).catch(()=>{MIMG={}});
+function mimgHtml(k){const L=MIMG&&MIMG[k];if(!L||!L.length)return"";return `<div class="mimgs">${L.map(f=>`<a href="data/mimg/${esc(f)}" target="_blank" rel="noopener"><img loading="lazy" src="data/mimg/${esc(f)}" alt="매뉴얼 그림"></a>`).join("")}</div>`}
 
 }
 </script>
