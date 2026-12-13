@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v10.9</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.0</b> <span style="white-space:nowrap">2026.12.13 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -715,6 +715,55 @@ body.hcenter .mbtn::after{animation-duration:2.2s}
 .intro.ei-out{transition:opacity .45s ease;opacity:0}
 .intro.ei-hit .ei-ib{animation:iib .35s ease-out}
 @keyframes iib{0%{transform:scale(1.12)}100%{transform:none}}
+
+/* ===== v11.0 인트로: 실제 승장버튼 + 도트 인디케이터 63층 → 1층 ===== */
+.ei2{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;cursor:pointer;touch-action:none;background:#0f0d0c}
+.ei2-wall{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 42%,rgba(255,236,210,.10),transparent 70%),repeating-linear-gradient(90deg,#1c1916 0 1px,#171513 1px 90px),linear-gradient(#1b1815,#0d0b0a)}
+.ei2-plate{position:relative;width:min(64vw,230px);padding:26px 22px 22px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.04) 1px 2px),linear-gradient(100deg,#8d9195,#d9dcde 30%,#b3b7ba 55%,#e4e6e7 70%,#8f9397);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.25),0 30px 60px rgba(0,0,0,.6),0 0 0 1px #5d6164}
+.ei2-plate .sc{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f5f6,#7d8185 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.ei2-plate .sc::after{content:"";position:absolute;left:1.5px;right:1.5px;top:4px;height:1px;background:rgba(0,0,0,.45);transform:rotate(35deg)}
+.sc.s1{left:9px;top:9px}.sc.s2{right:9px;top:9px}.sc.s3{left:9px;bottom:9px}.sc.s4{right:9px;bottom:9px}
+.ei2-ind{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;background:linear-gradient(#050505,#120d0c);box-shadow:inset 0 2px 8px rgba(0,0,0,.9),inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.5)}
+.ei2-dg{display:flex;gap:6px;filter:blur(var(--b,0px))}
+.dm{display:grid;grid-template-columns:repeat(5,7px);grid-auto-rows:7px;gap:2px}
+.dm i{width:7px;height:7px;border-radius:50%;background:#2a0f0a}
+.dm i.on{background:#ff4a24;box-shadow:0 0 4px #ff3a14,0 0 10px rgba(255,60,20,.55)}
+.ei2-arw .dm{grid-template-columns:repeat(5,5px);grid-auto-rows:5px;gap:1.5px}.ei2-arw .dm i{width:5px;height:5px}
+.ei2-arw{opacity:.35}
+.ei2-go .ei2-arw{opacity:1;animation:ei2arw .5s ease-in-out infinite}
+@keyframes ei2arw{0%{transform:translateY(-3px);opacity:.4}60%{transform:translateY(3px);opacity:1}100%{transform:translateY(5px);opacity:.2}}
+.ei2-dg.tick .ei2-d{animation:ei2tk .12s ease-out}
+@keyframes ei2tk{from{transform:translateY(-6px);opacity:.4}to{transform:none;opacity:1}}
+.ei2-cap{min-height:18px;font:700 13px "Noto Sans KR",system-ui;color:#3b3f42;letter-spacing:.08em;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.ei2-bt{position:relative;width:62px;height:62px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#f4f5f6,#a9adb1 72%);box-shadow:inset 0 0 0 3px #7c8084,inset 0 0 0 6px #c9ccce,0 3px 6px rgba(0,0,0,.35)}
+.ei2-bt span{display:grid;place-items:center;position:absolute;inset:10px;border-radius:50%;font:900 18px/1 system-ui;color:#5b5f62;background:radial-gradient(circle at 45% 35%,#e9ebec,#b8bcbf);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.ei2-bt.up{opacity:.9}
+.ei2-bt.dn{animation:ei2pls 1.6s ease-in-out infinite}
+@keyframes ei2pls{0%,100%{box-shadow:inset 0 0 0 3px #7c8084,inset 0 0 0 6px #c9ccce,0 3px 6px rgba(0,0,0,.35),0 0 0 0 rgba(255,170,60,0)}50%{box-shadow:inset 0 0 0 3px #7c8084,inset 0 0 0 6px #c9ccce,0 3px 6px rgba(0,0,0,.35),0 0 0 8px rgba(255,170,60,.18)}}
+.ei2-go .ei2-bt.dn{animation:none;box-shadow:inset 0 0 0 3px #7c8084,inset 0 0 0 6px #ffb347,0 0 18px rgba(255,170,60,.8),0 3px 6px rgba(0,0,0,.35)}
+.ei2-go .ei2-bt.dn span{color:#fff;background:radial-gradient(circle at 45% 35%,#ffd38a,#ff9a2a);text-shadow:0 0 6px #fff}
+.ei2-tag{font:900 11px "Noto Sans KR";color:#5d6164;letter-spacing:.3em;margin-top:2px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.ei2-hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 54px);text-align:center;color:#a39588;font:600 14px "Noto Sans KR";letter-spacing:.06em;animation:ei2h 1.6s ease-in-out infinite}
+@keyframes ei2h{50%{opacity:.4}}
+.ei2-shake .ei2-plate{animation:ei2shk .07s linear infinite}
+@keyframes ei2shk{0%{transform:translate(0,0)}25%{transform:translate(var(--s),calc(var(--s)*-.5))}50%{transform:translate(calc(var(--s)*-.7),var(--s))}75%{transform:translate(calc(var(--s)*.4),calc(var(--s)*.7))}100%{transform:translate(0,0)}}
+.ei2-boom{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 18%,rgba(255,232,200,.85) 40%,rgba(255,255,255,0) 76%);opacity:0;pointer-events:none}
+.ei2-hit .ei2-boom{animation:ei2bm .6s ease-out forwards}
+@keyframes ei2bm{0%{opacity:1}100%{opacity:0}}
+.ei2-rg{position:absolute;left:50%;top:45%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid rgba(255,240,220,.9);opacity:0;pointer-events:none}
+.ei2-hit .ei2-rg{animation:ei2rg .8s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes ei2rg{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(14)}}
+.ei2-sm{position:absolute;left:50%;top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle,rgba(206,196,182,.95) 0,rgba(172,162,148,.8) 35%,rgba(150,141,128,0) 70%);filter:blur(12px);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.ei2-hit .ei2-sm{animation:ei2sm var(--d) cubic-bezier(.2,.7,.3,1) var(--dl) forwards}
+@keyframes ei2sm{0%{opacity:0;transform:translate(0,0) scale(.3)}18%{opacity:.95}60%{opacity:.75}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(2.6)}}
+.ei2-hit .ei2-plate{animation:ei2hp .4s ease-out}
+@keyframes ei2hp{0%{transform:translateY(10px) scale(1.04)}100%{transform:none}}
+.ei2-out{transition:opacity .6s ease;opacity:0}
+.ei2-hit .ei2-wall,.ei2-hit .ei2-plate,.ei2-hit .ei2-hint{transition:opacity .9s ease .35s;opacity:0}
+.ei2-hit{background:transparent;transition:background .9s ease .35s}
+/* 십자 메뉴: 두 가지만 (검색 · 현장 기록) + 가운데 처음으로 */
+.mveil .mgrid{grid-template-rows:1fr!important;aspect-ratio:3/1.3!important}
+.mveil .mgrid .mt.m1{grid-area:1/1!important}.mveil .mgrid .mt.mc{grid-area:1/2!important}.mveil .mgrid .mt.m2{grid-area:1/3!important}
 </style>
 
 <section class="band"><div class="wrap">
@@ -770,8 +819,6 @@ body.hcenter .mbtn::after{animation-duration:2.2s}
     <button type="button" class="mt m1" data-mv="ask"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14"/><path d="M20.5 20.5 16 16"/></svg></b><span>검색</span></button>
     <button type="button" class="mt m2" data-mv="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4z"/></svg></b><span>현장 기록</span></button>
     <button type="button" class="mt mc" data-mv="home"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg></b><span>처음으로</span></button>
-    <button type="button" class="mt m3" data-mv="user"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg></b><span>이용자·등급</span></button>
-    <button type="button" class="mt m4" data-mv="fb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></b><span>의견 보내기</span></button>
   </div><p class="mhint">빈 곳을 누르면 닫혀요</p></div>
   <button type="button" id="fbbtn" class="fbbtn" hidden>문제점·의견 보내기</button>
   <dialog id="fbdlg" class="fbdlg"><form method="dialog" id="fbform">
@@ -1092,7 +1139,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v10.9";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.0";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2219,7 +2266,7 @@ document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="u_name"&&e.k
   _show0(v);
   if(v==="note"){const nm=$("#n_name");if(nm)nm.value=uLabel();if(!can("note_w"))nSeg("r")}
   if(v==="rep"&&UME&&!REP.tech){REP.tech=UME.n;try{rSave();repRender()}catch(_){}}}}
-uApply();if(!UME)setTimeout(()=>uOpen(),400);
+uApply();
 
 /* ===== v10.3 진행률 게이지 ===== */
 (()=>{const box=$("#prog");if(!box)return;$("#pg_ver").textContent="베타 "+(typeof APP_VER!=="undefined"?APP_VER:"");
@@ -2263,29 +2310,56 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* ===== v10.9 첫 접속: 인디게이터 100층 → 1층 자유낙하 + 펑 + 연기 (2.5초), 이후엔 번쩍만 ===== */
 function ekIntro(done){const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const el=document.createElement("div");el.className="intro";el.setAttribute("aria-label","엘베콕 시작");
-  let sm="";for(let k=0;k<16;k++){const a=Math.random()*Math.PI*2,r=120+Math.random()*260;sm+=`<i class="ei-sm" style="--y:${(50+Math.random()*14-4).toFixed(0)}%;--s:${(140+Math.random()*180).toFixed(0)}px;--tx:${(Math.cos(a)*r).toFixed(0)}px;--ty:${(Math.sin(a)*r*.7-40).toFixed(0)}px;--d:${(.7+Math.random()*.35).toFixed(2)}s;--dl:${(Math.random()*.08).toFixed(2)}s"></i>`}
-  el.innerHTML=`<div class="ei-ib"><span class="ei-ar">▼</span><span class="ei-ghost">888</span><span class="ei-dg">100</span></div><i class="ei-boom"></i><i class="ei-rg"></i>${sm}<div class="ei-il">엘베콕 · 승강기 고장, 콕! 찾아드려요</div>`;
-  document.body.appendChild(el);const dg=el.querySelector(".ei-dg");let fin=false,raf=0;
-  const end=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);el.classList.add("ei-out");setTimeout(()=>{el.remove();done&&done()},460)};
-  el.addEventListener("click",end);
-  if(red){dg.textContent="1";setTimeout(end,600);return}
-  const T=1700,t0=performance.now();
-  const step=now=>{const t=Math.min(1,(now-t0)/T);const fl=Math.max(1,Math.round(100-99*Math.pow(t,2.4)));dg.textContent=fl;
-    const v=Math.pow(t,1.4);dg.style.filter=`blur(${(v*1.6).toFixed(2)}px)`;dg.style.transform=`translateY(${(v*3*Math.sin(now/18)).toFixed(1)}px)`;
-    el.style.setProperty("--s",(v*3.5).toFixed(1)+"px");if(t>.25)el.classList.add("ei-shake");
-    if(t<1){raf=requestAnimationFrame(step);return}
-    dg.textContent="1";dg.style.filter="";dg.style.transform="";el.style.setProperty("--s","9px");el.classList.add("ei-hit");try{navigator.vibrate&&navigator.vibrate([40,30,20])}catch(_){}
-    setTimeout(()=>{el.classList.remove("ei-shake")},260);setTimeout(end,2500-T-20)};
-  raf=requestAnimationFrame(step)}
+  /* 5x7 도트 글꼴 */
+  const F={"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11111","00010","00100","00010","00001","10001","01110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","11110","00001","00001","10001","01110"],"6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00010","01100"]," ":["00000","00000","00000","00000","00000","00000","00000"],"v":["00000","11111","01110","00100","00000","00000","00000"]};
+  const cell=ch=>{const g=F[ch]||F[" "];let h="";for(let y=0;y<7;y++)for(let x=0;x<5;x++)h+=`<i class="${g[y][x]==="1"?"on":""}"></i>`;return `<div class="dm">${h}</div>`};
+  const el=document.createElement("div");el.className="ei2";el.setAttribute("aria-label","엘베콕 시작");
+  let sm="";for(let k=0;k<24;k++){const sd=k%2?1:-1,r=160+Math.random()*320;sm+=`<i class="ei2-sm" style="--y:${(58+Math.random()*30).toFixed(0)}%;--s:${(170+Math.random()*230).toFixed(0)}px;--tx:${(sd*r).toFixed(0)}px;--ty:${(-40-Math.random()*160).toFixed(0)}px;--d:${(1.5+Math.random()*.6).toFixed(2)}s;--dl:${(Math.random()*.15).toFixed(2)}s"></i>`}
+  el.innerHTML=`<div class="ei2-wall"></div><div class="ei2-plate"><i class="sc s1"></i><i class="sc s2"></i><i class="sc s3"></i><i class="sc s4"></i>
+    <div class="ei2-ind"><div class="ei2-arw">${cell("v")}</div><div class="ei2-dg"><div class="ei2-d" id="ei2a">${cell("6")}</div><div class="ei2-d" id="ei2b">${cell("3")}</div></div></div>
+    <div class="ei2-cap" id="ei2cap">&nbsp;</div>
+    <button class="ei2-bt up" type="button" tabindex="-1" aria-hidden="true"><span>▲</span></button><button class="ei2-bt dn" type="button" aria-label="내려가기"><span>▼</span></button>
+    <div class="ei2-tag">엘베콕</div></div><div class="ei2-hint" id="ei2hint">▼ 버튼을 눌러 보세요</div>
+    <i class="ei2-boom"></i><i class="ei2-rg"></i>${sm}`;
+  document.body.appendChild(el);let fin=false,raf=0,started=false,AC=null;const T=[];
+  const end=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);T.forEach(clearTimeout);try{fallStop()}catch(_){}try{speechSynthesis.cancel()}catch(_){}el.classList.add("ei2-out");setTimeout(()=>{el.remove();done&&done()},500)};
+  const tone=(f,t0,d,type="sine",g=.18)=>{if(!AC)return;const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,AC.currentTime+t0);v.gain.linearRampToValueAtTime(g,AC.currentTime+t0+.01);v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+d);o.connect(v).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05)};
+  const noiseBuf=sec=>{const n=Math.floor(AC.sampleRate*sec),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
+  let FALL=null;
+  const fallStart=D=>{if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf(2);s.loop=true;const f=AC.createBiquadFilter();f.type="bandpass";f.Q.value=.9;f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(2600,t+D);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+D*.35);g.gain.exponentialRampToValueAtTime(.42,t+D);s.connect(f).connect(g).connect(AC.destination);s.start(t);
+    const o=AC.createOscillator(),og=AC.createGain();o.type="sine";o.frequency.setValueAtTime(980,t+D*.25);o.frequency.exponentialRampToValueAtTime(240,t+D);og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.03,t+D*.5);og.gain.exponentialRampToValueAtTime(.07,t+D);o.connect(og).connect(AC.destination);o.start(t);
+    const r=AC.createOscillator(),rg=AC.createGain();r.type="sawtooth";r.frequency.setValueAtTime(38,t);r.frequency.linearRampToValueAtTime(70,t+D);const rf=AC.createBiquadFilter();rf.type="lowpass";rf.frequency.value=180;rg.gain.setValueAtTime(.0001,t);rg.gain.exponentialRampToValueAtTime(.12,t+D);r.connect(rf).connect(rg).connect(AC.destination);r.start(t);
+    FALL=[s,o,r,g,og,rg]};
+  const fallStop=()=>{if(!FALL||!AC)return;const t=AC.currentTime;[FALL[3],FALL[4],FALL[5]].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value||.1,t);g.gain.exponentialRampToValueAtTime(.0001,t+.06)});[FALL[0],FALL[1],FALL[2]].forEach(n=>{try{n.stop(t+.08)}catch(_){}});FALL=null};
+  const thud=()=>{if(!AC)return;const t=AC.currentTime;
+    const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(32,t+1.1);g.gain.setValueAtTime(.95,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.6);
+    const s=AC.createBufferSource();s.buffer=noiseBuf(1.2);const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(120,t+1);const ng=AC.createGain();ng.gain.setValueAtTime(.8,t);ng.gain.exponentialRampToValueAtTime(.0001,t+1.1);s.connect(f).connect(ng).connect(AC.destination);s.start(t);
+    const s2=AC.createBufferSource();s2.buffer=noiseBuf(2.2);const f2=AC.createBiquadFilter();f2.type="bandpass";f2.frequency.value=700;f2.Q.value=.5;const g2=AC.createGain();g2.gain.setValueAtTime(.0001,t+.15);g2.gain.exponentialRampToValueAtTime(.09,t+.5);g2.gain.exponentialRampToValueAtTime(.0001,t+2.1);s2.connect(f2).connect(g2).connect(AC.destination);s2.start(t+.15)};
+  const setNum=n=>{const t=String(n).padStart(2," ");$("#ei2a").outerHTML=cell(t[0]).replace('class="dm"','class="ei2-d dm" id="ei2a"');$("#ei2b").outerHTML=cell(t[1]).replace('class="dm"','class="ei2-d dm" id="ei2b"')};
+  const go=()=>{if(started)return;started=true;el.classList.add("ei2-go");$("#ei2hint").textContent="";
+    try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(_){AC=null}
+    tone(1318.5,0,.9,"sine",.16);tone(1046.5,.28,1.2,"sine",.14);
+    T.push(setTimeout(()=>{$("#ei2cap").textContent="내려갑니다";try{const u=new SpeechSynthesisUtterance("내려갑니다");u.lang="ko-KR";u.rate=1;u.pitch=1.05;speechSynthesis.speak(u)}catch(_){}},450));
+    if(red){T.push(setTimeout(()=>{setNum(1);el.classList.add("ei2-hit");T.push(setTimeout(end,900))},1400));return}
+    const D=3900,S=1200;T.push(setTimeout(()=>{const t0=performance.now();let last=63;fallStart(D/1000);
+      const step=now=>{const t=Math.min(1,(now-t0)/D);const fl=Math.max(1,Math.round(63-62*Math.pow(t,2.7)));
+        if(fl!==last){last=fl;setNum(fl);const dg=el.querySelector(".ei2-dg");dg.classList.remove("tick");void dg.offsetWidth;dg.classList.add("tick");if(t<.55&&AC)tone(2400,0,.03,"square",.015)}
+        const v=Math.pow(t,1.6);el.style.setProperty("--s",(v*4).toFixed(2)+"px");el.style.setProperty("--b",(v*1.4).toFixed(2)+"px");if(t>.3)el.classList.add("ei2-shake");
+        if(t<1){raf=requestAnimationFrame(step);return}
+        setNum(1);el.style.setProperty("--b","0px");el.style.setProperty("--s","10px");fallStop();el.classList.add("ei2-hit");thud();try{navigator.vibrate&&navigator.vibrate([60,40,30])}catch(_){}
+        T.push(setTimeout(()=>{el.classList.remove("ei2-shake");$("#ei2cap").textContent="1층입니다"},320));T.push(setTimeout(end,1350))};
+      raf=requestAnimationFrame(step)},S))};
+  el.querySelector(".ei2-bt.dn").addEventListener("click",e=>{e.stopPropagation();go()});
+  el.addEventListener("click",()=>{started?end():go()});
+  T.push(setTimeout(go,3000))}
 {const MB=$("#mbtn");
  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#mbtn")&&document.body.classList.contains("hcenter")){e.stopImmediatePropagation();e.preventDefault();document.body.classList.remove("hcenter");setTimeout(()=>MB.click(),420)}},true);
  new MutationObserver(()=>{if(!$("#mveil").classList.contains("on")&&window._curV==="home")document.body.classList.add("hcenter")}).observe($("#mveil"),{attributes:true,attributeFilter:["class"]});
  const _show5=show;show=function(v){_show5(v);document.body.classList.toggle("hcenter",(window._curV||v)==="home"&&!$("#mveil").classList.contains("on"))}}
 
 {let first=true;try{first=localStorage.getItem("ef_intro")!=="1"}catch(_){first=false}
- if(first){try{localStorage.setItem("ef_intro","1")}catch(_){}show("home");ekIntro(()=>{})}
- else{show("home");setTimeout(()=>ekBoom(innerWidth/2,innerHeight*.6),80)}}
+ if(first){try{localStorage.setItem("ef_intro","1")}catch(_){}show("home");ekIntro(()=>{setTimeout(()=>{const m=$("#mbtn");if(m)m.click()},120);setTimeout(()=>{let np=false;try{np=localStorage.getItem("ef_nopick")==="1"}catch(_){}if(!np)uOpen()},2300)})}
+ else{show("home");setTimeout(()=>ekBoom(innerWidth/2,innerHeight*.6),80);setTimeout(()=>{let np=false;try{np=localStorage.getItem("ef_nopick")==="1"}catch(_){}if(np)return;const m=$("#mbtn");if(m)m.click();setTimeout(uOpen,2000)},500)}}
 
 }
 </script>
