@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.55</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.56</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -966,6 +966,7 @@ body.inview .vtitle .vtic .vtn{position:absolute!important;display:block!importa
 @media(max-width:640px){#f1{flex-wrap:wrap!important}#f1 #q{flex:1 1 100%!important;min-width:0;width:100%}#f1>button{flex:1 1 auto}}
 .itw>.item>.code{width:auto!important;min-width:44px;padding-inline:7px!important;white-space:nowrap;overflow:visible!important}.itw>.item{column-gap:8px!important}
 html.phon,html.phon body,html:has(.phed),html:has(.phed) body{overscroll-behavior:none!important}.phed,.phed canvas{overscroll-behavior:contain;touch-action:none}.phed2{touch-action:pan-y}.phed2 canvas{touch-action:none!important}
+html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{overscroll-behavior-y:none!important}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1347,7 +1348,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.55";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.56";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -3283,6 +3284,14 @@ window.rgPrefix=q=>q;window.rgMatch=()=>true;
  let y0=0;document.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});
  document.addEventListener("touchmove",e=>{if(!on())return;const sc=e.target.closest&&e.target.closest(".phed2");const top=!sc||sc.scrollTop<=0;if(top&&e.touches[0].clientY>y0&&(document.scrollingElement.scrollTop<=0))e.preventDefault()},{passive:false});
  window.addEventListener("beforeunload",e=>{if(on()){e.preventDefault();e.returnValue="편집 중인 사진이 사라집니다."}})}
+
+/* v11.56: 사진편집 중 문서 스크롤을 1px 아래에 고정 — 크롬·삼성인터넷·카톡 인앱 모두 당겨서 새로고침이 안 걸리게 */
+{const on=()=>document.documentElement.classList.contains("phon");const se=()=>document.scrollingElement||document.documentElement;
+ const keep=()=>{if(on()&&se().scrollTop<1)se().scrollTop=1};
+ new MutationObserver(()=>{if(on())requestAnimationFrame(keep)}).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+ window.addEventListener("scroll",keep,{passive:true});
+ document.addEventListener("touchstart",e=>{if(!on())return;keep();const sc=e.target.closest&&e.target.closest(".phed2");if(sc&&sc.scrollTop<=0&&sc.scrollHeight>sc.clientHeight+2)sc.scrollTop=1},{passive:true,capture:true});
+ document.addEventListener("touchmove",e=>{if(!on())return;const sc=e.target.closest&&e.target.closest(".phed2");if(!sc||sc.scrollHeight<=sc.clientHeight+1){if(e.cancelable)e.preventDefault()}},{passive:false,capture:true})}
 
 }
 </script>
