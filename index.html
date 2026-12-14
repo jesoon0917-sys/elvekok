@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.69</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.70</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1184,6 +1184,89 @@ html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{o
 #mkpad .kp[data-kp=fav2] b,#mkpad .kp[data-mv=fav2] b{background:color-mix(in srgb,#D99A00 12%,#fff)!important;box-shadow:none!important}
 #kpad .kp[data-kp=fav2],#kpad .kp[data-mv=fav2]{border-width:3px!important}
 #mkpad .kp[data-kp=fav2],#mkpad .kp[data-mv=fav2]{border-width:3px!important}
+
+/* v11.70 즐겨찾기 탐색기 */
+body.favmode #v-lib .pane>:not(.lgrid){display:none!important}
+body.favmode #v-lib .lgrid{display:block!important}
+body.favmode #v-lib .lgrid>div:first-child{display:none!important}
+body.favmode #lpg{max-height:none!important;overflow:visible!important;border:0!important;padding:0!important;background:none!important}
+body.favmode .vtitle i{background:#D99A00!important;color:#fff!important}
+.fxw{position:static!important;inset:auto!important;border:1px solid var(--line,#dfe3ea);border-radius:16px;background:var(--panel,#fff);overflow:hidden}
+.fxbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line,#dfe3ea);background:color-mix(in srgb,#D99A00 8%,var(--panel,#fff))}
+.fxpath{display:flex;align-items:center;gap:6px;flex:1 1 200px;font-size:15px;min-width:0}
+.fxpath input{flex:1;min-width:0;font-size:16px;padding:6px 8px;border:1.5px solid #D99A00;border-radius:8px}
+.fxcr{cursor:pointer;color:#9a6b00;font-weight:700}.fxsep{opacity:.5}
+.fxtools{display:flex;flex-wrap:wrap;gap:6px}.fxtools .btn{font-size:13px;padding:6px 10px;min-height:34px}
+.fxdelf{color:#c62828!important}
+.fxbody{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:360px}
+.fxtree{border-right:1px solid var(--line,#dfe3ea);padding:8px;display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--ink,#1d2330) 3%,var(--panel,#fff))}
+.fxf{display:flex;align-items:center;gap:6px;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:14px;user-select:none;border:1.5px solid transparent}
+.fxf:hover{background:color-mix(in srgb,#D99A00 10%,transparent)}
+.fxf.on{background:#FFF1C2;border-color:#D99A00;font-weight:700}
+.fxf .fxfn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxf .fxc,.fxmenu .fxc{position:static!important;font-style:normal;font-size:12px;opacity:.65;background:none!important;width:auto!important;height:auto!important}
+.fxf.fxover{background:#D99A00!important;color:#fff;border-color:#9a6b00;transform:scale(1.03)}
+.fxf.fxin{flex-wrap:wrap;cursor:default}.fxf.fxin input{flex:1;min-width:0;font-size:16px;padding:5px 6px;border:1.5px solid #D99A00;border-radius:6px}
+.fxnew{margin-top:6px;padding:8px;border:1.5px dashed #D99A00;border-radius:8px;background:none;color:#9a6b00;font-weight:700;cursor:pointer;font-size:14px}
+.fxh{cursor:grab;touch-action:none;opacity:.45;padding:4px 2px;font-size:15px;line-height:1;user-select:none}
+.fxh:hover{opacity:1}
+.fxmain{padding:10px 12px;min-width:0}
+.fxtop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fxq{flex:1 1 180px;min-width:0;font-size:16px;padding:8px 10px;border:1.5px solid var(--line,#ccd);border-radius:10px}
+.fxflt{display:flex;gap:6px;flex-wrap:wrap}.fxflt select{font-size:14px;padding:7px 8px;border-radius:10px;border:1.5px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;max-width:160px}
+.fxselbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0 8px;border-bottom:1px solid var(--line,#dfe3ea);margin-bottom:6px;font-size:14px}
+.fxselbar .btn{font-size:13px;padding:6px 10px;min-height:34px}.fxsp{flex:1}.fxn{opacity:.7}
+.fxall{display:flex;align-items:center;gap:5px;cursor:pointer}
+.fxmenu{position:absolute;right:0;top:100%;z-index:30;background:var(--panel,#fff);border:1.5px solid #D99A00;border-radius:12px;box-shadow:0 8px 24px #0003;padding:8px;display:flex;flex-direction:column;gap:3px;min-width:230px}
+.fxmenu[hidden]{display:none}
+.fxmenu b{font-size:13px;padding:2px 4px 6px}
+.fxmenu button[data-fxto]{text-align:left;padding:8px;border:0;border-radius:8px;background:none;font-size:14px;cursor:pointer;color:inherit}
+.fxmenu button[data-fxto]:hover{background:#FFF1C2}.fxmenu button i{font-style:normal;opacity:.6;font-size:12px}
+.fxmnew{display:flex;gap:6px;margin-top:4px}.fxmnew input{flex:1;min-width:0;font-size:16px;padding:6px;border:1.5px solid var(--line,#ccd);border-radius:8px}
+.fxit{display:flex;align-items:center;gap:6px;padding:6px 4px;border-radius:10px;border:1.5px solid transparent}
+.fxit:hover{background:color-mix(in srgb,var(--ink,#1d2330) 4%,transparent)}
+.fxit.sel{background:#FFF8E1;border-color:#F2C200}
+.fxck{display:flex;align-items:center;padding:4px}.fxck input,.fxall input{width:18px;height:18px;accent-color:#D99A00}
+.fxic{font-size:18px}
+.fxopen{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px;cursor:pointer;color:inherit;display:flex;flex-direction:column}
+.fxopen b{font-size:15px}.fxopen small{font-size:12.5px;opacity:.65}
+.fxsw{flex:1;min-width:0}.fxsw .fsec{margin:0}
+.fxtag{font-size:12px;white-space:nowrap;padding:3px 7px;border-radius:999px;background:#FFF1C2;color:#7a5600}
+.fxx{border:0;background:none;font-size:15px;opacity:.5;cursor:pointer;padding:6px;color:inherit}.fxx:hover{opacity:1;color:#c62828}
+.fxempty{padding:30px 10px;text-align:center;opacity:.7;line-height:1.7}
+.fxhelp{font-size:12.5px;opacity:.6;margin:10px 0 0}
+.fxghost{position:fixed;z-index:9999;pointer-events:none;background:#D99A00;color:#fff;font-weight:700;font-size:14px;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px #0004;white-space:nowrap}
+body.fxdragging,body.fxdragging *{cursor:grabbing!important;user-select:none!important}
+@media(max-width:700px){
+ .fxbody{grid-template-columns:minmax(0,1fr)}
+ .fxtree{border-right:0;border-bottom:1px solid var(--line,#dfe3ea);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .fxf{flex-direction:column;gap:2px;padding:8px 4px;text-align:center;position:relative;background:var(--panel,#fff);border-color:var(--line,#e3e6ec)}
+ .fxf .fxfi{font-size:26px}.fxf .fxfn{width:100%;font-size:13px}
+ .fxf .fxh{position:absolute;left:2px;top:2px;padding:4px}
+ .fxf.fxin{grid-column:1/-1;flex-direction:row}
+ .fxnew{margin:0;display:flex;align-items:center;justify-content:center}
+ .fxtag{display:none}
+}
+
+.nshare{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;padding:10px;border-radius:14px;background:#FFF8E1;border:1.5px solid #F2C200}
+.nshare>span{font-weight:800;font-size:14px;width:100%}
+.nshare button{flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;border-radius:12px;border:0;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:#F2A900}
+.nshare button[data-nsend=pdf]{background:#111}
+.nshare small{font-weight:500;font-size:12px;opacity:.85}
+.nshrow{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
+.nshb{font-size:13px;padding:6px 10px;border-radius:999px;border:1.5px solid #F2C200;background:#FFF8E1;color:#5a4300;font-weight:700;cursor:pointer}
+.nshdoc{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#111;padding:28px;font:16px/1.6 system-ui,sans-serif}
+.nshh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #F2A900;padding-bottom:8px;margin-bottom:10px}
+.nshh b{font-size:24px}.nshh span{color:#666}
+.nsht{font-size:20px;font-weight:800;margin-bottom:12px}
+.nshdoc table{width:100%;border-collapse:collapse}
+.nshdoc th{width:110px;text-align:left;vertical-align:top;background:#fafafa;padding:8px;border:1px solid #ddd;font-size:14px}
+.nshdoc td{padding:8px;border:1px solid #ddd}
+.nshimg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.nshimg img{width:100%;max-width:none;border-radius:6px;border:1px solid #ddd}
+.nshf{margin-top:14px;font-size:12px;color:#999;text-align:right}
+body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none}
+.fxvic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:30px;color:#D99A00;background:radial-gradient(circle,#FFF4CC 0 60%,#fff 61%) padding-box,linear-gradient(to top,#D99A00 0%,#D99A00 45%,#F6DE8A 75%,#fff 100%) border-box;border:4px solid transparent;box-shadow:0 4px 0 #F0D27A,0 8px 14px #D99A0033}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1565,7 +1648,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.69";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.70";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -3653,7 +3736,7 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
  /* 4) 내 즐겨찾기 보기 */
  let favOpen=false,fCat="",fMk="",fMd="";
  const goLib=then=>{if(window._curV!=="lib"){const b=document.querySelector('#kpad [data-kp="lib"]');if(b)b.click();else try{show("lib")}catch(e){}setTimeout(then,900)}else then()};
- function renderFav(){const box=$("#lpg");if(!box)return;favOpen=true;const grid=document.querySelector("#v-lib .lgrid");if(grid)grid.classList.add("lsrch");libIdx();const V=gV();
+ function renderFavOld(){const box=$("#lpg");if(!box)return;favOpen=true;const grid=document.querySelector("#v-lib .lgrid");if(grid)grid.classList.add("lsrch");libIdx();const V=gV();
   const all=V.it.map(x=>{const d=docOf(x.id);return Object.assign({},x,{m:x.m||(d&&d.m)||"",g:(x.g&&x.g.length?x.g:(d&&d.g)||[]),dn:x.dn||(d&&d.n)||""})});
   const inC=all.filter(x=>!fCat||x.cat===fCat);const mks=[...new Set(inC.map(x=>x.m).filter(Boolean))];if(fMk&&!mks.includes(fMk))fMk="";
   const inM=inC.filter(x=>!fMk||x.m===fMk);const mds=[...new Set(inM.flatMap(x=>x.g))];if(fMd&&!mds.includes(fMd))fMd="";
@@ -3697,14 +3780,78 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
   if(t.closest(".fhtoggle")){const a=document.querySelector("#lpg .fslist"),b=document.querySelector("#lpg .foldlist");if(a&&b){const on=!b.hidden;b.hidden=on;a.hidden=!on;document.querySelector("#lpg .fhq").hidden=!on;t.closest(".fhtoggle").textContent=on?"쪽 묶음 보기":"항목별 목차 보기"}return}
  },true);
  window.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="fpin"){e.preventDefault();const v=e.target.value;if(v.trim())putIn(v)}if(e.key==="Escape"&&pick)closePick();if((e.key==="Enter"||e.key===" ")&&e.target.classList&&(e.target.classList.contains("fst"))){e.preventDefault();e.target.click()}},true);
+ /* v11.70: 즐겨찾기 전용 화면 — 파일탐색기처럼 폴더(카테고리) 관리 */
+ let fxSel=new Set(),fxQ="",fxNew=false,fxRen=false;
+ const fxSet=on=>{document.body.classList.toggle("favmode",on);{const v=$("#vtitle");if(v&&!v.querySelector(".fxvic")){const t=$("#vt_t");if(t)t.insertAdjacentHTML("beforebegin",'<span class="fxvic" aria-hidden="true">★</span>')}}const tn=$("#vt_n"),tt=$("#vt_t");if(on&&tn&&tt){tn.textContent="★";tt.textContent="즐겨찾기"}};
+ const _shFx=show;show=function(v){if(document.body.classList.contains("favmode")){fxSet(false);favOpen=false;const tt=$("#vt_t");if(tt&&tt.textContent==="즐겨찾기"&&v==="lib"){$("#vt_n").textContent="7";tt.textContent="매뉴얼·도면"}}return _shFx.apply(this,arguments)};
+ const fxLeave=()=>{fxSet(false);favOpen=false;const tn=$("#vt_n"),tt=$("#vt_t");if(tn&&tt){tn.textContent="7";tt.textContent="매뉴얼·도면"}};
+ function renderFav(){const box=$("#lpg");if(!box)return;favOpen=true;fxSet(true);libIdx();const V=gV();
+  const all=V.it.map(x=>{const d=docOf(x.id);return Object.assign({},x,{m:x.m||(d&&d.m)||"",g:(x.g&&x.g.length?x.g:(d&&d.g)||[]),dn:x.dn||(d&&d.n)||""})});
+  if(fCat&&!V.cats.includes(fCat))fCat="";
+  const inC=all.filter(x=>!fCat||x.cat===fCat);const mks=[...new Set(inC.map(x=>x.m).filter(Boolean))];if(fMk&&!mks.includes(fMk))fMk="";
+  const inM=inC.filter(x=>!fMk||x.m===fMk);const mds=[...new Set(inM.flatMap(x=>x.g))];if(fMd&&!mds.includes(fMd))fMd="";
+  const qw=fxQ.toLowerCase().split(/\s+/).filter(Boolean);
+  const L=inM.filter(x=>!fMd||x.g.includes(fMd)).filter(x=>!qw.length||qw.every(w=>((x.n||"")+" "+(x.dn||"")+" "+x.cat).toLowerCase().includes(w))).sort((a,b)=>V.cats.indexOf(a.cat)-V.cats.indexOf(b.cat)||b.t-a.t);
+  const ks=new Set(L.map(x=>x.k));fxSel=new Set([...fxSel].filter(k=>ks.has(k)));
+  const cnt=c=>all.filter(x=>x.cat===c).length;const ci=V.cats.indexOf(fCat);
+  const tree=`<div class="fxf${!fCat?" on":""}" role="button" tabindex="0" data-fxcat="" data-fxdrop=""><span class="fxfi">🗂</span><span class="fxfn">전체</span><em class="fxc">${all.length}</em></div>`+V.cats.map(c=>`<div class="fxf${fCat===c?" on":""}" role="button" tabindex="0" data-fxcat="${esc(c)}" data-fxdrop="${esc(c)}"><span class="fxh" data-fxfdrag="${esc(c)}" title="끌어서 순서 바꾸기">⠿</span><span class="fxfi">${fCat===c?"📂":"📁"}</span><span class="fxfn">${esc(c)}</span><em class="fxc">${cnt(c)}</em></div>`).join("")+(fxNew?`<div class="fxf fxin"><span class="fxfi">📁</span><input type="text" id="fxnewin" maxlength="30" placeholder="새 폴더 이름"><button type="button" class="btn pri" data-fxnewok="1">만들기</button></div>`:`<button type="button" class="fxnew" data-fxnew="1">＋ 새 폴더</button>`);
+  const crumb=fxRen&&fCat?`<input type="text" id="fxrenin" maxlength="30" value="${esc(fCat)}"><button type="button" class="btn pri" data-fxrenok="1">저장</button><button type="button" class="btn" data-fxrenx="1">취소</button>`:`<span role="button" tabindex="0" class="fxcr" data-fxcat="">★ 즐겨찾기</span>${fCat?` <span class="fxsep">›</span> <b>📂 ${esc(fCat)}</b>`:""}`;
+  const ftools=fCat&&!fxRen?`<div class="fxtools"><button type="button" class="btn" data-fxren="1">✎ 이름 바꾸기</button><button type="button" class="btn" data-fxup="1" ${ci>0?"":"disabled"}>▲ 위로</button><button type="button" class="btn" data-fxdn="1" ${ci<V.cats.length-1?"":"disabled"}>▼ 아래로</button><button type="button" class="btn fxdelf" data-fxdelf="1">🗑 폴더 삭제</button></div>`:"";
+  const chips=(mks.length>1||mds.length>1)?`<div class="fxflt">${mks.length>1?`<select data-fxmk aria-label="제조사"><option value="">제조사 전체</option>${mks.map(m=>`<option value="${esc(m)}" ${fMk===m?"selected":""}>${esc(MKN[m]||m)}</option>`).join("")}</select>`:""}${mds.length>1?`<select data-fxmd aria-label="기종"><option value="">기종 전체</option>${mds.map(g=>`<option value="${esc(g)}" ${fMd===g?"selected":""}>${esc(ml(g))}</option>`).join("")}</select>`:""}</div>`:"";
+  const row=x=>{const ck=`<label class="fxck" title="선택"><input type="checkbox" data-fxsel="${esc(x.k)}" ${fxSel.has(x.k)?"checked":""}></label><span class="fxh" data-fxdrag="${esc(x.k)}" title="끌어서 폴더에 놓기">⠿</span>`;
+   const tail=`${fCat?"":`<span class="fxtag">📁 ${esc(x.cat)}</span>`}<button type="button" class="fxx" data-fxdel="${esc(x.k)}" title="즐겨찾기에서 빼기">✕</button>`;
+   if(x.ty==="doc")return `<div class="fxit${fxSel.has(x.k)?" sel":""}" data-k="${esc(x.k)}">${ck}<span class="fxic">📄</span><button type="button" class="fxopen" data-fxopen="${esc(x.id)}"><b>${esc(x.dn||x.n)}</b><small>문서 · ${esc(MKN[x.m]||"")}${x.g.length?" · "+esc(x.g.slice(0,3).map(ml).join(", ")):""}</small></button>${tail}</div>`;
+   const g={a:x.a,b:x.b,n:x.n,sub:[x.n]};return `<div class="fxit fxsec${fxSel.has(x.k)?" sel":""}" data-k="${esc(x.k)}">${ck}<span class="fxic">🔖</span><div class="fxsw">${secCard(x.id,g,1)}</div>${tail}</div>`};
+  const n=fxSel.size;
+  box.innerHTML=`<div class="fxw"><div class="fxbar"><div class="fxpath">${crumb}</div>${ftools}</div>
+  <div class="fxbody"><nav class="fxtree" aria-label="즐겨찾기 폴더">${tree}</nav>
+  <div class="fxmain"><div class="fxtop"><input type="search" class="fxq" placeholder="즐겨찾기 안에서 찾기" value="${esc(fxQ)}">${chips}</div>
+  <div class="fxselbar"><label class="fxall"><input type="checkbox" data-fxall="1" ${L.length&&n===L.length?"checked":""} ${L.length?"":"disabled"}> 전체 선택</label><span class="fxn">${n?n+"개 선택":L.length+"개"}</span><span class="fxsp"></span><button type="button" class="btn" data-fxmv="1" ${n?"":"disabled"}>📁 폴더로 옮기기</button><button type="button" class="btn" data-fxrm="1" ${n?"":"disabled"}>✕ 빼기</button>
+   <div class="fxmenu" hidden><b>어느 폴더로 옮길까요?</b>${V.cats.map(c=>`<button type="button" data-fxto="${esc(c)}" ${c===fCat?"disabled":""}>📁 ${esc(c)} <em class="fxc">${cnt(c)}</em></button>`).join("")}<div class="fxmnew"><input type="text" id="fxmvnew" maxlength="30" placeholder="＋ 새 폴더 만들어 옮기기"><button type="button" class="btn pri" data-fxtonew="1">옮기기</button></div></div></div>
+  <div class="fxlist">${L.length?L.map(row).join(""):`<div class="fxempty">${all.length?(qw.length?"찾는 즐겨찾기가 없어요.":"이 폴더는 비어 있어요. 다른 폴더의 항목을 ⠿로 끌어 놓거나, 선택 후 [📁 폴더로 옮기기]를 누르세요."):"아직 즐겨찾기가 없어요.<br>매뉴얼·도면 목록이나 문서 안 항목의 ☆을 누르면 원하는 폴더에 담깁니다."}</div>`}</div>
+  <p class="fxhelp">⠿를 끌어 왼쪽 폴더에 놓으면 옮겨져요. 폴더의 ⠿를 끌면 순서가 바뀌어요.</p></div></div></div>`;
+  if(fxNew)setTimeout(()=>{const i=$("#fxnewin");if(i)i.focus()},30);if(fxRen)setTimeout(()=>{const i=$("#fxrenin");if(i){i.focus();i.select()}},30)}
+ const fxMove=(keys,cat)=>{const V=gV();cat=String(cat||"").trim().slice(0,30);if(!cat||!keys.length)return;if(!V.cats.includes(cat))V.cats.push(cat);let c=0;V.it.forEach(x=>{if(keys.includes(x.k)&&x.cat!==cat){x.cat=cat;c++}});sV(V);fxSel.clear();renderFav();toast(c?`📁 '${cat}'로 ${c}개 옮겼어요`:"이미 그 폴더에 있어요")};
+ const fxAddCat=v=>{const V=gV();v=String(v||"").trim().slice(0,30);if(!v)return false;if(V.cats.includes(v)){toast("같은 이름의 폴더가 있어요");return false}V.cats.push(v);sV(V);toast(`📁 '${v}' 폴더를 만들었어요`);return true};
+ window.addEventListener("click",e=>{if(!document.body.classList.contains("favmode"))return;const t=e.target;if(!t.closest||!t.closest("#lpg .fxw"))return;
+  const h=k=>t.closest(k);let el;
+  if(h("[data-fxdrag],[data-fxfdrag]")){e.preventDefault();return}
+  if(el=h("[data-fxsel]")){e.stopPropagation();const k=el.dataset.fxsel;if(el.checked)fxSel.add(k);else fxSel.delete(k);renderFav();return}
+  if(h(".fxck")){e.stopPropagation();return}
+  if(el=h("[data-fxall]")){fxSel=el.checked?new Set([...document.querySelectorAll("#lpg .fxit")].map(r=>r.dataset.k)):new Set();renderFav();return}
+  if(el=h("[data-fxcat]")){fCat=el.dataset.fxcat;fMk="";fMd="";fxSel.clear();fxRen=false;renderFav();return}
+  if(h("[data-fxnew]")){fxNew=true;renderFav();return}
+  if(h("[data-fxnewok]")){if(fxAddCat(($("#fxnewin")||{}).value)){fxNew=false;renderFav()}return}
+  if(h("[data-fxren]")){fxRen=true;renderFav();return}
+  if(h("[data-fxrenx]")){fxRen=false;renderFav();return}
+  if(h("[data-fxrenok]")){const V=gV(),old=fCat,nv=(($("#fxrenin")||{}).value||"").trim().slice(0,30);if(nv&&nv!==old){if(V.cats.includes(nv)){toast("같은 이름의 폴더가 있어요");return}V.cats=V.cats.map(x=>x===old?nv:x);V.it.forEach(x=>{if(x.cat===old)x.cat=nv});sV(V);fCat=nv;toast("이름을 바꿨어요")}fxRen=false;renderFav();return}
+  if(el=h("[data-fxup],[data-fxdn]")){const V=gV(),i=V.cats.indexOf(fCat),j=el.dataset.fxup?i-1:i+1;if(i<0||j<0||j>=V.cats.length)return;[V.cats[i],V.cats[j]]=[V.cats[j],V.cats[i]];sV(V);renderFav();return}
+  if(el=h("[data-fxdelf]")){if(el.dataset.ok!=="1"){el.dataset.ok="1";el.textContent="한 번 더 누르면 삭제";setTimeout(()=>{if(el.isConnected){el.dataset.ok="";el.textContent="🗑 폴더 삭제"}},2500);return}const V=gV(),c=fCat;V.cats=V.cats.filter(x=>x!==c);if(!V.cats.length)V.cats=["기본"];const to=V.cats.includes("기본")?"기본":V.cats[0];V.it.forEach(x=>{if(x.cat===c)x.cat=to});sV(V);fCat="";toast(`폴더를 지웠어요 (안에 있던 것은 '${to}'로)`);renderFav();return}
+  if(h("[data-fxmv]")){const m=document.querySelector("#lpg .fxmenu");if(m)m.hidden=!m.hidden;return}
+  if(el=h("[data-fxto]")){fxMove([...fxSel],el.dataset.fxto);return}
+  if(h("[data-fxtonew]")){const v=(($("#fxmvnew")||{}).value||"").trim();if(!v){$("#fxmvnew").focus();return}fxMove([...fxSel],v);return}
+  if(el=h("[data-fxrm]")){if(el.dataset.ok!=="1"){el.dataset.ok="1";el.textContent=`${fxSel.size}개를 정말 뺄까요?`;setTimeout(()=>{if(el.isConnected){el.dataset.ok="";el.textContent="✕ 빼기"}},2500);return}const V=gV();V.it=V.it.filter(x=>!fxSel.has(x.k));sV(V);fxSel.forEach(k=>syncStars(k,false));toast(`${fxSel.size}개를 뺐어요`);fxSel.clear();renderFav();return}
+  if(el=h("[data-fxdel]")){e.preventDefault();e.stopPropagation();const V=gV();V.it=V.it.filter(y=>y.k!==el.dataset.fxdel);sV(V);syncStars(el.dataset.fxdel,false);renderFav();toast("뺐어요");return}
+  if(el=h("[data-fxopen]")){const id=el.dataset.fxopen;fxLeave();try{libGo(id,1)}catch(_){openLibDoc(id)}return}
+ },true);
+ document.addEventListener("change",e=>{const t=e.target;if(!document.body.classList.contains("favmode")||!t.closest||!t.closest("#lpg .fxw"))return;if(t.matches("[data-fxmk]")){fMk=t.value;fMd="";renderFav()}if(t.matches("[data-fxmd]")){fMd=t.value;renderFav()}});
+ document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("fxq")&&document.body.classList.contains("favmode")){fxQ=t.value;const pos=t.selectionStart;renderFav();const i=document.querySelector("#lpg .fxq");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}}});
+ window.addEventListener("keydown",e=>{if(e.key!=="Enter"||!document.body.classList.contains("favmode"))return;const id=e.target.id;const m={fxnewin:"[data-fxnewok]",fxrenin:"[data-fxrenok]",fxmvnew:"[data-fxtonew]"}[id];if(m){e.preventDefault();const b=document.querySelector("#lpg "+m);if(b)b.click()}else if(e.target.classList&&e.target.classList.contains("fxf")){e.preventDefault();e.target.click()}if(e.key==="Escape"){fxNew=false;fxRen=false;renderFav()}},true);
+ /* 끌어서 옮기기 (손가락·마우스 모두) */
+ {let dg=null;const clean=()=>{if(!dg)return;if(dg.gh)dg.gh.remove();document.querySelectorAll(".fxover").forEach(x=>x.classList.remove("fxover"));document.body.classList.remove("fxdragging");dg=null};
+  window.addEventListener("pointerdown",e=>{const hd=e.target.closest&&e.target.closest("#lpg .fxw [data-fxdrag],#lpg .fxw [data-fxfdrag]");if(!hd)return;e.preventDefault();dg={x:e.clientX,y:e.clientY,on:false,item:hd.dataset.fxdrag,fold:hd.dataset.fxfdrag,tg:null};try{hd.setPointerCapture(e.pointerId)}catch(_){}},true);
+  window.addEventListener("pointermove",e=>{if(!dg)return;if(!dg.on){if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<6)return;dg.on=true;document.body.classList.add("fxdragging");const g=document.createElement("div");g.className="fxghost";if(dg.item){const ks=fxSel.has(dg.item)?[...fxSel]:[dg.item];dg.keys=ks;const it=gV().it.find(x=>x.k===dg.item);g.textContent=(ks.length>1?`📄 ${ks.length}개`:"📄 "+((it&&(it.dn||it.n))||"항목")).slice(0,40)}else g.textContent="📁 "+dg.fold;document.body.appendChild(g);dg.gh=g}
+   e.preventDefault();dg.gh.style.left=e.clientX+12+"px";dg.gh.style.top=e.clientY+12+"px";const el=document.elementFromPoint(e.clientX,e.clientY);const tg=el&&el.closest&&el.closest("#lpg [data-fxdrop]");document.querySelectorAll(".fxover").forEach(x=>{if(x!==tg)x.classList.remove("fxover")});if(tg&&!(dg.item&&tg.dataset.fxdrop==="")&&tg.dataset.fxdrop!==dg.fold)tg.classList.add("fxover");dg.tg=tg&&tg.classList.contains("fxover")?tg:null},{capture:true,passive:false});
+  const up=()=>{if(!dg)return;const d=dg;clean();if(!d.on||!d.tg)return;const to=d.tg.dataset.fxdrop;if(d.item){fxMove(d.keys,to);return}const V=gV(),i=V.cats.indexOf(d.fold);if(i<0)return;V.cats.splice(i,1);const j=to===""?0:V.cats.indexOf(to);V.cats.splice(j<0?V.cats.length:j,0,d.fold);sV(V);renderFav();toast(`📁 '${d.fold}' 순서를 바꿨어요`)};
+  window.addEventListener("pointerup",up,true);window.addEventListener("pointercancel",clean,true)}
  /* 다른 문서·검색으로 바뀌면 즐겨찾기 화면 표시 해제 */
- document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-ldoc],[data-lmk],[data-lmd],[data-lkd]"))favOpen=false},true);
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-ldoc],[data-lmk],[data-lmd],[data-lkd]")){favOpen=false;if(document.body.classList.contains("favmode"))fxLeave()}},true);
  /* 빠른 찾기 칸 옆 ★ 버튼 */
  document.querySelectorAll(".qfind .qfrow").forEach(r=>{if(!r.querySelector(".qffav"))r.insertAdjacentHTML("beforeend",`<button type="button" class="qffav" title="내 즐겨찾기">★</button>`)});
  if(window._curV==="lib")loadHeads()}
 
 /* v11.66: 매뉴얼 읽기 쉽게 — 문서 열면 왼쪽 목록 좁게·오른쪽 넓게, 줄 간격, 데이터 값 강조, 표 자동 변환 */
-{const IV="r2";const img2=f=>`<a class="fimgA" href="data/mimg/${esc(f)}?${IV}" target="_blank" rel="noopener"><img loading="lazy" src="data/mimg/${esc(f)}?${IV}" alt="매뉴얼 그림"></a>`;
+{const IV="r3";const img2=f=>`<a class="fimgA" href="data/mimg/${esc(f)}?${IV}" target="_blank" rel="noopener"><img loading="lazy" src="data/mimg/${esc(f)}?${IV}" alt="매뉴얼 그림"></a>`;
  const U="(?:V|VAC|VDC|Vac|Vdc|mV|kV|A|mA|Hz|kHz|kW|W|VA|kVA|Ω|ohm|mm|cm|m|m\\/s|mm\\/s|m\\/min|rpm|ms|sec|s|초|분|%|℃|°C|°|kg|N|μF|uF|pF|bit|bps|층)";
  const RX=[
   [new RegExp("(\\d+(?:\\.\\d+)?(?:\\s?[~\\-]\\s?\\d+(?:\\.\\d+)?)?)\\s?("+U+")(?![A-Za-z가-힣])","g"),'<span class="dv">$1$2</span>'],
@@ -3812,6 +3959,42 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
  window.addEventListener("input",e=>{if(e.target===hq)hq.dataset.nav=""},true);
  /* 통합검색 결과 위에도 문서 바로가기 목록 */
  const qa=document.querySelector('#qfind_home');}
+
+/* v11.70: 현장 기록도 이미지·PDF로 보내기 */
+{const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",JPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+ const bar=$("#n_save")&&$("#n_save").closest(".nbtns");
+ if(bar&&!$("#nshare"))bar.insertAdjacentHTML("afterend",`<div class="nshare" id="nshare"><span>보내기</span><button type="button" data-nsend="img">🖼 이미지로 보내기<small>카카오톡·문자</small></button><button type="button" data-nsend="pdf">📄 PDF로 보내기<small>메일·파일 첨부</small></button></div>`);
+ const fv=id=>{const e=$("#"+id);return e?e.value.trim():""};
+ const fromForm=()=>({mdl:fv("n_mdl"),name:fv("n_name"),code:fv("n_code"),sym:fv("n_sym"),cause:fv("n_cause"),fix:fv("n_fix"),tip:fv("n_tip"),site:(typeof REP!=="undefined"&&REP.site)||"",elvNo:(typeof REP!=="undefined"&&REP.elvNo)||"",at:Date.now(),imgs:(typeof nFiles!=="undefined"?nFiles:[]).filter(f=>f&&/^image\//.test(f.type)).map(f=>URL.createObjectURL(f))});
+ const fromNote=n=>({mdl:(()=>{try{return nMdlLabel(n.mdl)}catch(_){return n.mdl||""}})(),name:n.gname||(typeof nNames!=="undefined"&&nNames[n.by])||"",code:n.code||"",sym:n.sym||"",cause:n.cause||"",fix:n.fix||"",tip:n.tip||"",site:n.site||"",elvNo:n.elvNo||"",at:n.at||Date.now(),imgs:(n.photos||[]).map(id=>{try{return phSrc(id)}catch(_){return ""}}).filter(Boolean)});
+ const dt=t=>{const d=new Date(t);return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+ const nl=s=>esc(s).replace(/\n/g,"<br>");
+ const build=o=>{const w=document.createElement("div");w.className="nshdoc";const row=(k,v)=>v?`<tr><th>${k}</th><td>${nl(v)}</td></tr>`:"";
+  w.innerHTML=`<div class="nshh"><b>현장 기록</b><span>${dt(o.at)}</span></div><div class="nsht">${esc(o.sym||o.code||"현장 기록")}</div>
+  <table>${row("현장",o.site)}${row("승강기",o.elvNo)}${row("기종",o.mdl)}${row("에러코드",o.code)}${row("증상",o.sym)}${row("원인",o.cause)}${row("조치 방법",o.fix)}${row("팁·주의",o.tip)}${row("작성",o.name)}</table>
+  ${o.imgs.length?`<div class="nshimg">${o.imgs.map(u=>`<img src="${esc(u)}" crossorigin="anonymous" alt="">`).join("")}</div>`:""}<div class="nshf">엘베콕 · 현장 기록</div>`;
+  document.body.appendChild(w);return w};
+ const waitImgs=w=>Promise.all([...w.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,6000)})));
+ const st=t=>{const e=$("#n_stat");if(e)e.textContent=t};
+ const save=files=>files.forEach((f,k)=>setTimeout(()=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.rel="noopener";document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},30000)},k*400));
+ async function go(kind,o){if(!o.sym&&!o.code&&!o.fix&&!o.cause){st("보낼 내용이 없어요. 증상·원인·조치 중 하나는 적어 주세요.");return}
+  st(kind==="pdf"?"PDF 만드는 중…":"이미지 만드는 중…");let w;
+  try{if(!window.html2canvas)await loadLib(H2C);if(kind==="pdf"&&!window.jspdf)await loadLib(JPDF);
+   w=build(o);await waitImgs(w);const cv=await html2canvas(w,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+   const base=`현장기록_${(o.site||o.mdl||"현장").replace(/[^0-9A-Za-z가-힣]+/g,"").slice(0,20)}_${dt(o.at).replace(/[^0-9]/g,"")}`;let files=[];
+   if(kind==="pdf"){const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});const W=210,Hh=297,m=10,iw=W-2*m,ih=cv.height*iw/cv.width,pageH=Hh-2*m;let y=0,first=true;
+    while(y<ih){const sh=Math.min(pageH,ih-y);const c2=document.createElement("canvas");c2.width=cv.width;c2.height=Math.round(sh*cv.width/iw);c2.getContext("2d").drawImage(cv,0,Math.round(y*cv.width/iw),cv.width,c2.height,0,0,cv.width,c2.height);if(!first)pdf.addPage();pdf.addImage(c2.toDataURL("image/jpeg",.9),"JPEG",m,m,iw,sh);first=false;y+=sh}
+    files=[new File([pdf.output("blob")],base+".pdf",{type:"application/pdf"})]}
+   else{const parts=[];if(cv.height<=cv.width*2.2)parts.push(cv);else{const n=Math.ceil(cv.height/(cv.width*1.6)),ph=Math.ceil(cv.height/n);for(let k=0;k<n;k++){const c2=document.createElement("canvas");c2.width=cv.width;c2.height=Math.min(ph,cv.height-k*ph);const g=c2.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c2.width,c2.height);g.drawImage(cv,0,k*ph,cv.width,c2.height,0,0,cv.width,c2.height);g.fillStyle="rgba(0,0,0,.45)";g.font="bold 22px sans-serif";g.textAlign="right";g.fillText(`${k+1}/${n}`,c2.width-16,c2.height-14);parts.push(c2)}}
+    for(let k=0;k<parts.length;k++){const bl=await new Promise(r=>parts[k].toBlob(r,"image/jpeg",.9));files.push(new File([bl],base+(parts.length>1?`_${k+1}`:"")+".jpg",{type:"image/jpeg"}))}}
+   if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"현장 기록",text:(o.site?o.site+" ":"")+"현장 기록"});st("공유 창을 열었어요. 카카오톡·문자·메일을 고르면 됩니다.")}catch(e){if(e.name==="AbortError")st("보내기를 취소했어요.");else{save(files);st("공유가 안 돼 파일로 저장했어요.")}}}
+   else{save(files);st(kind==="pdf"?"PDF를 저장했어요. 메일이나 카카오톡 PC에 첨부하면 됩니다.":`사진 ${files.length}장을 저장했어요. 카카오톡 PC나 문자에 붙이면 됩니다.`)}
+  }catch(e){st("만들기 실패: "+(e.message||e))}finally{if(w)w.remove()}}
+ const _nc=noteCard;noteCard=function(n){return _nc.apply(this,arguments).replace(/<div class="meta">/,`<div class="nshrow"><button type="button" class="nshb" data-nshare="${esc(n.id)}|img">🖼 이미지로 보내기</button><button type="button" class="nshb" data-nshare="${esc(n.id)}|pdf">📄 PDF</button></div><div class="meta">`)};
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nsend],[data-nshare]");if(!b)return;e.preventDefault();
+  if(b.dataset.nsend){go(b.dataset.nsend,fromForm());return}
+  const [id,k]=b.dataset.nshare.split("|");const n=(typeof NOTES!=="undefined"?NOTES:[]).find(x=>String(x.id)===id);if(!n)return;go(k,fromNote(n))});
+ try{if(window._curV==="note")renderNotes()}catch(_){}}
 
 }
 </script>
