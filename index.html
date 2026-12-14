@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.78</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.79</b> <span style="white-space:nowrap">2026.12.14 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1301,6 +1301,19 @@ body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none
 .ekpres b{color:#FDE68A;font-weight:800}.ekpres i{font-style:normal;opacity:.5}
 .ekdot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e44}
 @media(max-width:420px){.ekpres{font-size:11.5px;padding:5px 9px}}
+
+/* v11.79 도면 보기 */
+#dvsc{touch-action:pan-x pan-y}
+.dvfull #dvemres,.dvfull #dvempg,.dvfull #dvhitnav{display:none!important}
+#dvhl .hl.hc0{border-color:#e8251a!important;background:rgba(232,37,26,.28)!important}
+#dvhl .hl.hc1{border-color:#d9a400!important;background:rgba(255,214,0,.5)!important}
+#dvhl .hl.hc2{border-color:#2563eb!important;background:rgba(37,99,235,.28)!important}
+#dvhl .hl.cur.hc0{outline-color:rgba(232,37,26,.85)}#dvhl .hl.cur.hc1{outline-color:rgba(217,164,0,.9)}#dvhl .hl.cur.hc2{outline-color:rgba(37,99,235,.85)}
+.dvcleg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.dvcleg span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff;border:1.5px solid currentColor}
+.dvcleg span i{width:10px;height:10px;border-radius:3px;background:currentColor}
+.dvcleg span b{font-weight:800}
+.dvcleg .hc0{color:#e8251a}.dvcleg .hc1{color:#b98a00}.dvcleg .hc2{color:#2563eb}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1682,7 +1695,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.78";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.79";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4171,7 +4184,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  const search=q=>{if(!EM)return;q=q.trim();EM.q=q;EM.hits=[];EM.hi=0;if(!q){showRes();return goPage(EM.keys[0])}
   const C=codes(q),T=TOP.filter(([re])=>re.test(q));
   if(C.length&&!(T.length&&C.every(c=>/^[A-Z]+$/.test(c)))){EM.mode="code";EM.toks=C;const R=C.map(t=>tokRx(t));
-   EM.hits=EM.keys.map(k=>{const ws=wordsOf(k);return[k,ws.filter(w=>R.some(r=>r.test(w))).length,R.every(r=>ws.some(w=>r.test(w)))]}).filter(x=>x[1]&&x[2]).map(x=>x[0])}
+   EM.hits=EM.keys.map(k=>{const ws=wordsOf(k);return[k,ws.filter(w=>R.some(r=>r.test(w))).length,R.filter(r=>ws.some(w=>r.test(w))).length]}).filter(x=>x[1]&&(R.length>1?x[2]>0:x[2]===R.length)).sort((a,b)=>b[2]-a[2]||pageNo(a[0])-pageNo(b[0])).map(x=>x[0])}
   else{EM.mode="topic";const kw=T.length?T.flatMap(x=>x[1]):q.toUpperCase().split(/\s+/).filter(w=>w.length>=2);EM.toks=kw.map(w=>w.toUpperCase());
    const sc=EM.keys.map(k=>{const t=title(k).toUpperCase(),d=((DVIDX[k]&&DVIDX[k].t)||"").toUpperCase(),[id,p]=k.split("|");const pt=(((PBY&&PBY[id])||[]).find(x=>x.p===+p)||{}).t||"";let v=0;for(const w of EM.toks){if(t.includes(w))v+=10;if(d.includes(w))v+=2;if(pt.toUpperCase().includes(w))v+=1}return[k,v]}).filter(x=>x[1]>0);
    const top=Math.max(0,...sc.map(x=>x[1]));EM.hits=sc.filter(x=>x[1]>=Math.max(2,top*0.4)).sort((a,b)=>b[1]-a[1]||pageNo(a[0])-pageNo(b[0])).map(x=>x[0])}
@@ -4220,6 +4233,37 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  document.addEventListener("submit",e=>{if((e.target.id==="dvemf"||e.target.id==="dvform")&&$("#dvemq")&&($("#dvemq").value.trim()||$("#dvq").value.trim()))setTimeout(enter,60)});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&isFull()){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
  {const P=$("#lpg");if(P)new MutationObserver(()=>{if(isFull()&&!document.querySelector("#lpg #dvph"))leave()}).observe(P,{childList:true})}}
+/* v11.79: 도면 보기 — 두 손가락 확대는 도면만, 크게 보기에서 목록줄 숨김, 검색 지우면 원래대로, 검색어별 색(1번 빨강·2번 노랑·3번부터 파랑) */
+{const W=$("#dvwrap"),SC=$("#dvsc");const COLS=["#e8251a","#f5c400","#2563eb"];
+ /* 1) 크게 보기일 때 앱 전체 확대 막기 */
+ const vp=document.querySelector('meta[name="viewport"]'),vp0=vp?vp.getAttribute("content"):"";
+ const lockZoom=on=>{if(!vp)return;vp.setAttribute("content",on?"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover":vp0)};
+ if(W)new MutationObserver(()=>lockZoom(W.classList.contains("dvfull"))).observe(W,{attributes:true,attributeFilter:["class"]});
+ /* 2) 도면 칸 안에서 두 손가락 확대·축소 (도면만) */
+ if(SC){let P=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  SC.addEventListener("touchstart",e=>{if(e.touches.length!==2)return;e.preventDefault();const r=SC.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+   P={d0:dist(e.touches),z0:dvZ,fx:(SC.scrollLeft+mx)/SC.scrollWidth,fy:(SC.scrollTop+my)/SC.scrollHeight,mx,my}},{passive:false});
+  SC.addEventListener("touchmove",e=>{if(!P||e.touches.length!==2)return;e.preventDefault();const z=Math.min(6,Math.max(1,P.z0*dist(e.touches)/P.d0));if(Math.abs(z-dvZ)<0.01)return;dvZ=z;dvApplyZ();
+   SC.scrollLeft=P.fx*SC.scrollWidth-P.mx;SC.scrollTop=P.fy*SC.scrollHeight-P.my},{passive:false});
+  const end=e=>{if(P&&e.touches.length<2){P=null;try{dvTrace()}catch(_){}}};SC.addEventListener("touchend",end);SC.addEventListener("touchcancel",end);
+  /* 트랙패드·Ctrl+휠 확대도 도면만 */
+  SC.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();try{dvZoom(e.deltaY<0?1.12:1/1.12)}catch(_){}},{passive:false})}
+ /* 3) 검색칸을 다 지우면 원래 화면으로 */
+ let clrT=0;document.addEventListener("input",e=>{const i=e.target;if(i.id!=="dvemq"&&i.id!=="dvq")return;clearTimeout(clrT);if(i.value.trim())return;
+  clrT=setTimeout(()=>{if(i.value.trim())return;const o=$(i.id==="dvemq"?"#dvq":"#dvemq");if(o)o.value="";const f=$("#dvemf");if(f){try{f.requestSubmit()}catch(_){f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}}
+   if(W&&W.classList.contains("dvfull")){const b=$("#dvfs");if(b)b.click()}},350)});
+ /* 4) 검색어별 색: 띄어쓰기로 나눈 1번째 빨강, 2번째 노랑, 3번째부터 파랑 */
+ const toksNow=()=>($("#dvq").value||"").trim().split(/\s+/).filter(Boolean);
+ const colorize=()=>{const T=toksNow();const R=T.map(t=>{try{return tokRx(t)}catch(_){return new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i")}});
+  const idxOf=txt=>{const n=normW(String(txt).split("(")[0])||normW(String(txt));for(let i=0;i<R.length;i++)if(R[i].test(n))return i;return 0};
+  dvHitsList.forEach(h=>{const ci=Math.min(2,idxOf(h.w[0]));h.k="__c"+ci});
+  document.querySelectorAll("#dvhl .hl").forEach(el=>{const h=dvHitsList[+el.dataset.i];if(!h)return;el.classList.remove("hc0","hc1","hc2");el.classList.add("hc"+h.k.slice(3))});
+  const lg=$("#dvleg");if(lg&&T.length>1){lg.insertAdjacentHTML("afterbegin",`<div class="dvcleg">${T.map((t,i)=>`<span class="hc${Math.min(2,i)}"><i></i>${esc(t)} <b>${dvHitsList.filter(h=>h.k==="__c"+Math.min(2,i)).length}</b></span>`).join("")}</div>`)}};
+ {const _m=dvMark;dvMark=function(){const r=_m.apply(this,arguments);try{colorize()}catch(e){}return r}}
+ {const _h=hitCol;hitCol=k=>/^__c\d$/.test(k)?COLS[+k[3]]:_h(k)}
+ /* 여러 검색어: 하나라도 있는 쪽을 모두, 많이 맞는 쪽부터 — 표시 위해 회로도 검색 결과 보정 */
+ window._ekMultiTok=true}
+
 }
 </script>
 
