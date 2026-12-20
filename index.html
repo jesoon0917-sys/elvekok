@@ -1444,6 +1444,7 @@ body.pgvon{overflow:hidden}
 .ektgh{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd6fe;border-radius:10px;padding:7px 10px;margin:0 0 5px;cursor:pointer}.ektgh b{margin-left:4px}.ektgh small{display:block;color:#6d28d9;margin-top:2px}
 .ektgcl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ektgh4{margin:12px 0 6px;color:#5b21b6}
 #pgv .ektg{margin:0 0 10px}
+.ektgo{background:#fff;border-style:dashed}.ektgo .ektgt{padding-right:10px;color:#6d28d9;font-weight:600}
 </style>
 
 <section class="band"><div class="wrap">
@@ -4467,37 +4468,42 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  {const _m=dvMark;dvMark=function(){const r=_m.apply(this,arguments);try{colorize()}catch(e){}return r}}
  {const _h=hitCol;hitCol=k=>/^__c\d$/.test(k)?COLS[+k[3]]:_h(k)}
  /* 여러 검색어: 하나라도 있는 쪽을 모두, 많이 맞는 쪽부터 — 표시 위해 회로도 검색 결과 보정 */
- /* v11.94: 이용자 검색 태그 — 쪽마다 #층고측정 같은 태그를 달고, 자료실 검색·빠른 찾기에서 바로 찾기 (내 기기에 저장) */
+ /* v11.94: 이용자 검색 태그 — 쪽마다 #층고측정 같은 태그를 달고, 자료실 검색·빠른 찾기에서 바로 찾기 (내 기기 + Apps Script에 태그 기능이 들어가면 동료 태그도 함께) */
  {const TK=()=>"ek_tags:"+(UME&&UME.n?UME.n:"guest");
   const gT=()=>{try{return JSON.parse(localStorage.getItem(TK())||"{}")||{}}catch(_){return{}}};const sT=o=>{try{localStorage.setItem(TK(),JSON.stringify(o))}catch(_){}};
+  let SH=[],shOk=false;const me=()=>UME&&UME.n?UME.n:"손님";
+  const loadSh=async()=>{try{if(typeof GAS_URL==="undefined"||!GAS_URL)return;const j=await (await fetch(GAS_URL+"?list=tags")).json();if(j&&j.ok&&Array.isArray(j.tags)){SH=j.tags.filter(x=>x&&x.k&&x.t);shOk=true;document.querySelectorAll(".ektg").forEach(b=>b.querySelector(".ektgs").innerHTML=chips(b.dataset.tgk))}}catch(_){}};setTimeout(loadSh,4000);
+  const push=o=>{if(typeof gasPost==="function"&&typeof GAS_URL!=="undefined"&&GAS_URL)gasPost(Object.assign({type:"tag",by:me()},o)).then(()=>{if(!shOk)loadSh()}).catch(()=>{})};
+  const oth=k=>{const mine=(gT()[k]||[]).map(t=>tn(t)),seen=new Set(mine),out=[];SH.forEach(x=>{if(x.k!==k||x.by===me())return;const T=tn(x.t);if(seen.has(T))return;seen.add(T);out.push(x)});return out};
+  const merged=()=>{const o=JSON.parse(JSON.stringify(gT()));SH.forEach(x=>{const L=o[x.k]||(o[x.k]=[]);if(!L.some(y=>tn(y)===tn(x.t)))L.push(x.t)});return o};
   const tn=t=>String(t||"").toLowerCase().replace(/[\s#_\-·.,()\[\]]+/g,"");
   const parse=s=>{const a=String(s||"").split(/[#,\n]/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);const out=[];a.forEach(x=>{x=x.slice(0,30);if(!out.some(y=>tn(y)===tn(x))&&tn(x))out.push(x)});return out};
-  const chips=k=>{const L=gT()[k]||[];return L.map(t=>`<span class="ektgc"><button type="button" class="ektgt" data-tgq="${esc(t)}" title="이 태그 단 쪽 모두 보기">#${esc(t)}</button><button type="button" class="ektgx" data-tgdel="${esc(t)}" aria-label="태그 #${esc(t)} 지우기">✕</button></span>`).join("")};
+  const chips=k=>{const L=gT()[k]||[];return L.map(t=>`<span class="ektgc"><button type="button" class="ektgt" data-tgq="${esc(t)}" title="이 태그 단 쪽 모두 보기">#${esc(t)}</button><button type="button" class="ektgx" data-tgdel="${esc(t)}" aria-label="태그 #${esc(t)} 지우기">✕</button></span>`).join("")+oth(k).map(x=>`<span class="ektgc ektgo" title="${esc((x.by||"동료")+" 님이 단 태그")}"><button type="button" class="ektgt" data-tgq="${esc(x.t)}">#${esc(x.t)}</button></span>`).join("")};
   const bar=k=>`<div class="ektg" data-tgk="${esc(k)}"><span class="ektgl">🏷</span><span class="ektgs">${chips(k)}</span><button type="button" class="ektgadd">＋ 태그</button><form class="ektgf" hidden><input type="text" maxlength="120" placeholder="예: #층고측정 #현대비통 #전화번호 변경법" aria-label="검색 태그 입력"><button type="submit" class="btn pri">저장</button><button type="button" class="btn ektgno">취소</button></form></div>`;
   const repaint=k=>document.querySelectorAll(".ektg").forEach(b=>{if(b.dataset.tgk===k)b.querySelector(".ektgs").innerHTML=chips(k)});
-  const add=(k,s)=>{const n=parse(s);if(!n.length)return 0;const o=gT();const L=o[k]||[];n.forEach(t=>{if(!L.some(y=>tn(y)===tn(t)))L.push(t)});o[k]=L;sT(o);repaint(k);return n.length};
-  const del=(k,t)=>{const o=gT();o[k]=(o[k]||[]).filter(y=>y!==t);if(!o[k].length)delete o[k];sT(o);repaint(k)};
+  const add=(k,s)=>{const n=parse(s);if(!n.length)return 0;const o=gT();const L=o[k]||[];n.forEach(t=>{if(!L.some(y=>tn(y)===tn(t)))L.push(t)});o[k]=L;sT(o);repaint(k);push({act:"add",k,tags:n});return n.length};
+  const del=(k,t)=>{const o=gT();o[k]=(o[k]||[]).filter(y=>y!==t);if(!o[k].length)delete o[k];sT(o);repaint(k);SH=SH.filter(x=>!(x.k===k&&x.t===t&&x.by===me()));push({act:"del",k,t})};
   /* 찾기: 검색어가 태그에 들어 있거나, 태그가 검색어에 들어 있으면 */
-  const find=q=>{const Q=tn(q);if(Q.length<2)return[];const o=gT(),R=[];for(const k in o){const[id,p]=k.split("|");if(!DOCBY[id])continue;const hit=o[k].filter(t=>{const T=tn(t);return T.includes(Q)||(T.length>=2&&Q.includes(T))});if(hit.length)R.push({id,p:+p,k,tags:hit})}return R.sort((a,b)=>b.tags.length-a.tags.length||a.id.localeCompare(b.id)||a.p-b.p)};
-  const all=()=>{const o=gT(),m={};for(const k in o){if(!DOCBY[k.split("|")[0]])continue;o[k].forEach(t=>{const T=tn(t);(m[T]||(m[T]={t,ks:[]})).ks.push(k)})}return Object.values(m).sort((a,b)=>a.t.localeCompare(b.t,"ko"))};
+  const find=q=>{const Q=tn(q);if(Q.length<2)return[];const o=merged(),R=[];for(const k in o){const[id,p]=k.split("|");if(!DOCBY[id])continue;const hit=o[k].filter(t=>{const T=tn(t);return T.includes(Q)||(T.length>=2&&Q.includes(T))});if(hit.length)R.push({id,p:+p,k,tags:hit})}return R.sort((a,b)=>b.tags.length-a.tags.length||a.id.localeCompare(b.id)||a.p-b.p)};
+  const all=()=>{const o=merged(),m={};for(const k in o){if(!DOCBY[k.split("|")[0]])continue;o[k].forEach(t=>{const T=tn(t);(m[T]||(m[T]={t,ks:[]})).ks.push(k)})}return Object.values(m).sort((a,b)=>a.t.localeCompare(b.t,"ko"))};
   const hitBtn=h=>{const d=DOCBY[h.id];return `<button type="button" class="ektgh" data-tggo="${esc(h.k)}"><span class="ptag ${d.k==="도면"?"dw":d.k==="에러집"?"er":"mn"}">${esc(d.k==="도면"?"회로도":d.k)}</span><b>${esc(d.n)} · ${h.p}쪽</b><small>${h.tags.map(t=>"#"+esc(t)).join(" ")}</small></button>`};
   const go=async k=>{const[id,p]=k.split("|");try{await loadPages();libIdx()}catch(_){}document.querySelectorAll(".qflist").forEach(l=>{l.hidden=true});if(window._ekPgView)window._ekPgView(id,+p)};
   /* 태그 모아 보기 (자료실 오른쪽) */
-  const showTags=sel=>{libIdx();const A=all();const grid=document.querySelector("#v-lib .lgrid");if(grid)grid.classList.add("lsrch");const o=gT();
+  const showTags=sel=>{libIdx();const A=all();const grid=document.querySelector("#v-lib .lgrid");if(grid)grid.classList.add("lsrch");const o=merged();
    const one=sel?A.find(x=>tn(x.t)===tn(sel)):null;const list=one?[one]:A;
-   $("#lpg").innerHTML=`<div class="lhead"><b>🏷 ${esc(UME&&UME.n?UME.n+"님":"내")} 태그 ${A.length}개</b>${one?` <button type="button" class="btn ektgall">태그 전체 보기</button>`:""}</div><p class="small">쪽을 펼쳐 '＋ 태그'로 단 태그입니다. 이 기기에만 저장돼요. 태그를 누르면 그 쪽이 크게 열립니다.</p>`+(A.length?`<div class="ektgcl">${A.map(x=>`<button type="button" class="chip" data-tgq="${esc(x.t)}" aria-pressed="${!!one&&x===one}">#${esc(x.t)} <i>${x.ks.length}</i></button>`).join("")}</div>`+list.map(x=>`<h4 class="ektgh4">#${esc(x.t)}</h4><div class="ektghs">${x.ks.map(k=>{const[id,p]=k.split("|");return hitBtn({id,p:+p,k,tags:o[k]||[]})}).join("")}</div>`).join(""):'<div class="small">아직 없습니다. 매뉴얼 쪽을 펼치고 \'＋ 태그\'를 눌러 보세요.</div>');
+   $("#lpg").innerHTML=`<div class="lhead"><b>🏷 태그 ${A.length}개</b>${one?` <button type="button" class="btn ektgall">태그 전체 보기</button>`:""}</div><p class="small">쪽을 펼쳐 '＋ 태그'로 단 태그입니다. ${shOk?"보라 테두리는 내 태그, 흰 바탕은 동료가 단 태그예요.":"지금은 이 기기에만 저장돼요."} 쪽을 누르면 그 쪽이 크게 열립니다.</p>`+(A.length?`<div class="ektgcl">${A.map(x=>`<button type="button" class="chip" data-tgq="${esc(x.t)}" aria-pressed="${!!one&&x===one}">#${esc(x.t)} <i>${x.ks.length}</i></button>`).join("")}</div>`+list.map(x=>`<h4 class="ektgh4">#${esc(x.t)}</h4><div class="ektghs">${x.ks.map(k=>{const[id,p]=k.split("|");return hitBtn({id,p:+p,k,tags:o[k]||[]})}).join("")}</div>`).join(""):'<div class="small">아직 없습니다. 매뉴얼 쪽을 펼치고 \'＋ 태그\'를 눌러 보세요.</div>');
    $("#lpg").scrollIntoView({block:"start",behavior:"smooth"})};
   const goTag=t=>{const v=window._curV;if(v!=="lib"){const b=document.querySelector('#kpad [data-kp="lib"]');if(b)b.click();else try{show("lib")}catch(_){}setTimeout(()=>showTags(t),900)}else showTags(t)};
   /* 쪽 화면에 태그 줄 붙이기 */
   const deck=()=>{document.querySelectorAll(".sbody .spg:not([data-tg])").forEach(g=>{const b=g.closest(".sbody"),h=g.querySelector(".spgh"),n=parseInt((h||{}).textContent,10);g.dataset.tg=1;if(b&&n&&h)h.insertAdjacentHTML("afterend",bar(b.dataset.sid+"|"+n))});
    document.querySelectorAll("#lpg details.lrow[open] .ptext:not([data-tg])").forEach(t=>{const r=t.closest("details.lrow"),n=parseInt((r.querySelector(".pp")||{}).textContent,10);t.dataset.tg=1;if(n&&ldoc)t.insertAdjacentHTML("afterbegin",bar(ldoc+"|"+n))});
    const w=document.getElementById("pgv");if(w){const bd=w.querySelector(".pgvbd .ptext:not([data-tg])"),pt=w.querySelector(".pgvt span"),pdf=w.querySelector(".pgvpdf"),ls=w.querySelector(".pgvls");if(bd&&pt&&ls&&ls.dataset.id){bd.dataset.tg=1;bd.insertAdjacentHTML("afterbegin",bar(ls.dataset.id+"|"+parseInt(pt.textContent,10)))}}
-   const lh=document.querySelector("#lpg .lhead");if(lh&&!lh.querySelector(".ektgmine")&&lh.querySelector(".favgo"))lh.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 내 태그</button>`);
-   const hb=document.querySelector("#lhits .lhits .lhh");if(hb&&!hb.querySelector(".ektgmine")&&hb.querySelector(".favgo"))hb.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 내 태그</button>`);
-   document.querySelectorAll(".qflist:not([hidden])").forEach(L=>{if(L.querySelector(".ektgq"))return;const box=L.closest(".qfind"),i=box&&box.querySelector(".qfin");const H=i?find(i.value):[];if(H.length)L.insertAdjacentHTML("afterbegin",`<div class="ektgq"><p class="small">🏷 내 태그에서 ${H.length}곳</p>${H.slice(0,6).map(hitBtn).join("")}</div>`)})};
+   const lh=document.querySelector("#lpg .lhead");if(lh&&!lh.querySelector(".ektgmine")&&lh.querySelector(".favgo"))lh.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 태그 모음</button>`);
+   const hb=document.querySelector("#lhits .lhits .lhh");if(hb&&!hb.querySelector(".ektgmine")&&hb.querySelector(".favgo"))hb.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 태그 모음</button>`);
+   document.querySelectorAll(".qflist:not([hidden])").forEach(L=>{if(L.querySelector(".ektgq"))return;const box=L.closest(".qfind"),i=box&&box.querySelector(".qfin");const H=i?find(i.value):[];if(H.length)L.insertAdjacentHTML("afterbegin",`<div class="ektgq"><p class="small">🏷 태그로 찾은 쪽 ${H.length}곳</p>${H.slice(0,6).map(hitBtn).join("")}</div>`)})};
   let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{deck()}catch(_){}})}).observe(document.body,{childList:true,subtree:true});
   /* 자료실 검색 결과 맨 위에 태그로 찾은 쪽 */
-  const _rlT=renderLib;renderLib=async function(){const r=await _rlT.apply(this,arguments);try{const H=find(($("#lq")||{}).value||""),L=$("#lhits");if(L&&H.length){L.insertAdjacentHTML("afterbegin",`<div class="ektgq ektgtop"><p class="lhh"><b>🏷 내 태그에서 찾은 쪽 ${H.length}곳</b> <span class="small">— 누르면 그 쪽이 크게 열립니다</span></p>${H.slice(0,12).map(hitBtn).join("")}</div>`);const g=document.querySelector("#v-lib .lgrid");if(g)g.classList.add("lsrch")}}catch(_){}return r};
+  const _rlT=renderLib;renderLib=async function(){const r=await _rlT.apply(this,arguments);try{const H=find(($("#lq")||{}).value||""),L=$("#lhits");if(L&&H.length){L.insertAdjacentHTML("afterbegin",`<div class="ektgq ektgtop"><p class="lhh"><b>🏷 태그로 찾은 쪽 ${H.length}곳</b> <span class="small">— 누르면 그 쪽이 크게 열립니다</span></p>${H.slice(0,12).map(hitBtn).join("")}</div>`);const g=document.querySelector("#v-lib .lgrid");if(g)g.classList.add("lsrch")}}catch(_){}return r};
   document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
    const B=t.closest(".ektg");
    if(t.closest(".ektgadd")&&B){e.preventDefault();e.stopPropagation();const f=B.querySelector(".ektgf");f.hidden=false;t.closest(".ektgadd").hidden=true;const i=f.querySelector("input");i.value="";i.focus();return}
@@ -4510,7 +4516,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   },true);
   document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest(".ektgf");if(!f)return;e.preventDefault();e.stopPropagation();const B=f.closest(".ektg"),i=f.querySelector("input");const n=add(B.dataset.tgk,i.value);if(n||!i.value.trim()){f.hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
   window.addEventListener("keydown",e=>{if(e.key==="Escape"&&e.target.closest&&e.target.closest(".ektgf")){e.stopPropagation();e.stopImmediatePropagation();const B=e.target.closest(".ektg");B.querySelector(".ektgf").hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
-  window._ekTags={find,add,del,all,gT}}
+  window._ekTags={find,add,del,all,gT,loadSh,sh:()=>SH}}
  window._ekMultiTok=true}
 
 /* v11.84: 쪽 펼치면 이전에 펼친 쪽 자동 접기 + 쪽 크게 보기(이전·다음 쪽 넘기기) */
@@ -4630,7 +4636,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 {
  const UPD={v:"v11.94",d:"2026.12.20",groups:[
   ["new","새로 추가",[
-   ["매뉴얼에 내 검색 태그 달기 (🏷)","매뉴얼 쪽을 펼치면 쪽 번호 아래 '＋ 태그' 버튼이 있습니다. #층고측정 #현대비통 #전화번호 변경법 처럼 한 번에 여러 개 넣을 수 있고, 자료실 검색 칸이나 빠른 찾기에 태그 글자를 넣으면 '🏷 내 태그에서 찾은 쪽'이 맨 위에 뜹니다. 누르면 그 쪽이 크게 열립니다. '🏷 내 태그' 버튼으로 모아 보기. 태그는 이 기기에만 저장됩니다."],
+   ["매뉴얼에 내 검색 태그 달기 (🏷)","매뉴얼 쪽을 펼치면 쪽 번호 아래 '＋ 태그' 버튼이 있습니다. #층고측정 #현대비통 #전화번호 변경법 처럼 한 번에 여러 개 넣을 수 있고, 자료실 검색 칸이나 빠른 찾기에 태그 글자를 넣으면 '🏷 내 태그에서 찾은 쪽'이 맨 위에 뜹니다. 누르면 그 쪽이 크게 열립니다. '🏷 태그 모음' 버튼으로 모아 보기. 지금은 이 기기에 저장되고, 서버 준비가 끝나면 동료가 단 태그도 함께 검색됩니다."],
    ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
    ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
    ["자료실 화면 정리표처럼","자료실 위쪽을 정리표와 같은 모양으로 바꿨습니다. 맨 위 자료 종류(전체·회로도·도면·매뉴얼·에러집), 그 아래 한 줄에 제조사·기종 고르기와 검색 칸이 있습니다. 기종은 '기종 전체'로 그 제조사 자료를 한꺼번에 볼 수도 있습니다. 오티스 ACD는 아래에 ACD3·4·5·공통 버튼이 그대로 나옵니다."],
