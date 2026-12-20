@@ -13,7 +13,7 @@
 .glph{margin:8px 0;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden;min-height:20px}.glph img{display:block;width:100%;max-height:260px;object-fit:contain;background:#f8fafc}.glph .glno{display:none;padding:6px 8px;color:#64748b;font-size:13px}.glph.none img{display:none}.glph.none .glno{display:block}
 .glbtn{display:flex;gap:6px;flex-wrap:wrap}.dvglb{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
 .dvglhint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:121;max-width:min(680px,94vw);background:#1e293b;color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dvglhint[hidden]{display:none}.dvglhint .btn{flex:none}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.93</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.94</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1434,6 +1434,16 @@ body.pgvon{overflow:hidden}
 #pgv .pgvside{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:88px;border:0;border-radius:10px;background:rgba(15,23,42,.45);color:#fff;font-size:40px;line-height:1;cursor:pointer}#pgv .pgvside:disabled{opacity:.15}
 #pgv .pgvl{left:6px}#pgv .pgvr{right:6px}
 @media(max-width:640px){#pgv .pgvbd{padding:10px 10px 70px}#pgv .pgvside{top:auto;bottom:10px;transform:none;height:52px;width:52px}#pgv .pgvhd .pgvprev,#pgv .pgvhd .pgvnext,#pgv .pgvpdf{display:none}}
+/* v11.94 이용자 검색 태그 */
+.ektg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;font-size:14px}.ektgl{font-size:15px}.ektgs{display:contents}
+.ektgc{display:inline-flex;align-items:center;background:#ede9fe;border:1px solid #c4b5fd;border-radius:999px;overflow:hidden}
+.ektgt{background:none;border:0;color:#5b21b6;font-weight:700;padding:3px 4px 3px 10px;cursor:pointer;font-size:14px}.ektgx{background:none;border:0;color:#7c3aed;padding:3px 8px 3px 4px;cursor:pointer;font-size:12px;opacity:.7}.ektgx:hover{opacity:1}
+.ektgadd{background:#fff;border:1px dashed #a78bfa;color:#6d28d9;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.ektgf{display:flex;gap:6px;flex:1 1 100%;min-width:0}.ektgf[hidden]{display:none}.ektgf input{flex:1;min-width:0;font-size:16px;padding:6px 10px;border:2px solid #a78bfa;border-radius:10px}
+.ektgq{margin:0 0 10px;padding:8px;border:2px solid #c4b5fd;border-radius:12px;background:#faf5ff}.ektgq p{margin:0 0 6px}
+.ektgh{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd6fe;border-radius:10px;padding:7px 10px;margin:0 0 5px;cursor:pointer}.ektgh b{margin-left:4px}.ektgh small{display:block;color:#6d28d9;margin-top:2px}
+.ektgcl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ektgh4{margin:12px 0 6px;color:#5b21b6}
+#pgv .ektg{margin:0 0 10px}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1815,7 +1825,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.93";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.94";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4457,6 +4467,50 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  {const _m=dvMark;dvMark=function(){const r=_m.apply(this,arguments);try{colorize()}catch(e){}return r}}
  {const _h=hitCol;hitCol=k=>/^__c\d$/.test(k)?COLS[+k[3]]:_h(k)}
  /* 여러 검색어: 하나라도 있는 쪽을 모두, 많이 맞는 쪽부터 — 표시 위해 회로도 검색 결과 보정 */
+ /* v11.94: 이용자 검색 태그 — 쪽마다 #층고측정 같은 태그를 달고, 자료실 검색·빠른 찾기에서 바로 찾기 (내 기기에 저장) */
+ {const TK=()=>"ek_tags:"+(UME&&UME.n?UME.n:"guest");
+  const gT=()=>{try{return JSON.parse(localStorage.getItem(TK())||"{}")||{}}catch(_){return{}}};const sT=o=>{try{localStorage.setItem(TK(),JSON.stringify(o))}catch(_){}};
+  const tn=t=>String(t||"").toLowerCase().replace(/[\s#_\-·.,()\[\]]+/g,"");
+  const parse=s=>{const a=String(s||"").split(/[#,\n]/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);const out=[];a.forEach(x=>{x=x.slice(0,30);if(!out.some(y=>tn(y)===tn(x))&&tn(x))out.push(x)});return out};
+  const chips=k=>{const L=gT()[k]||[];return L.map(t=>`<span class="ektgc"><button type="button" class="ektgt" data-tgq="${esc(t)}" title="이 태그 단 쪽 모두 보기">#${esc(t)}</button><button type="button" class="ektgx" data-tgdel="${esc(t)}" aria-label="태그 #${esc(t)} 지우기">✕</button></span>`).join("")};
+  const bar=k=>`<div class="ektg" data-tgk="${esc(k)}"><span class="ektgl">🏷</span><span class="ektgs">${chips(k)}</span><button type="button" class="ektgadd">＋ 태그</button><form class="ektgf" hidden><input type="text" maxlength="120" placeholder="예: #층고측정 #현대비통 #전화번호 변경법" aria-label="검색 태그 입력"><button type="submit" class="btn pri">저장</button><button type="button" class="btn ektgno">취소</button></form></div>`;
+  const repaint=k=>document.querySelectorAll(".ektg").forEach(b=>{if(b.dataset.tgk===k)b.querySelector(".ektgs").innerHTML=chips(k)});
+  const add=(k,s)=>{const n=parse(s);if(!n.length)return 0;const o=gT();const L=o[k]||[];n.forEach(t=>{if(!L.some(y=>tn(y)===tn(t)))L.push(t)});o[k]=L;sT(o);repaint(k);return n.length};
+  const del=(k,t)=>{const o=gT();o[k]=(o[k]||[]).filter(y=>y!==t);if(!o[k].length)delete o[k];sT(o);repaint(k)};
+  /* 찾기: 검색어가 태그에 들어 있거나, 태그가 검색어에 들어 있으면 */
+  const find=q=>{const Q=tn(q);if(Q.length<2)return[];const o=gT(),R=[];for(const k in o){const[id,p]=k.split("|");if(!DOCBY[id])continue;const hit=o[k].filter(t=>{const T=tn(t);return T.includes(Q)||(T.length>=2&&Q.includes(T))});if(hit.length)R.push({id,p:+p,k,tags:hit})}return R.sort((a,b)=>b.tags.length-a.tags.length||a.id.localeCompare(b.id)||a.p-b.p)};
+  const all=()=>{const o=gT(),m={};for(const k in o){if(!DOCBY[k.split("|")[0]])continue;o[k].forEach(t=>{const T=tn(t);(m[T]||(m[T]={t,ks:[]})).ks.push(k)})}return Object.values(m).sort((a,b)=>a.t.localeCompare(b.t,"ko"))};
+  const hitBtn=h=>{const d=DOCBY[h.id];return `<button type="button" class="ektgh" data-tggo="${esc(h.k)}"><span class="ptag ${d.k==="도면"?"dw":d.k==="에러집"?"er":"mn"}">${esc(d.k==="도면"?"회로도":d.k)}</span><b>${esc(d.n)} · ${h.p}쪽</b><small>${h.tags.map(t=>"#"+esc(t)).join(" ")}</small></button>`};
+  const go=async k=>{const[id,p]=k.split("|");try{await loadPages();libIdx()}catch(_){}document.querySelectorAll(".qflist").forEach(l=>{l.hidden=true});if(window._ekPgView)window._ekPgView(id,+p)};
+  /* 태그 모아 보기 (자료실 오른쪽) */
+  const showTags=sel=>{libIdx();const A=all();const grid=document.querySelector("#v-lib .lgrid");if(grid)grid.classList.add("lsrch");const o=gT();
+   const one=sel?A.find(x=>tn(x.t)===tn(sel)):null;const list=one?[one]:A;
+   $("#lpg").innerHTML=`<div class="lhead"><b>🏷 ${esc(UME&&UME.n?UME.n+"님":"내")} 태그 ${A.length}개</b>${one?` <button type="button" class="btn ektgall">태그 전체 보기</button>`:""}</div><p class="small">쪽을 펼쳐 '＋ 태그'로 단 태그입니다. 이 기기에만 저장돼요. 태그를 누르면 그 쪽이 크게 열립니다.</p>`+(A.length?`<div class="ektgcl">${A.map(x=>`<button type="button" class="chip" data-tgq="${esc(x.t)}" aria-pressed="${!!one&&x===one}">#${esc(x.t)} <i>${x.ks.length}</i></button>`).join("")}</div>`+list.map(x=>`<h4 class="ektgh4">#${esc(x.t)}</h4><div class="ektghs">${x.ks.map(k=>{const[id,p]=k.split("|");return hitBtn({id,p:+p,k,tags:o[k]||[]})}).join("")}</div>`).join(""):'<div class="small">아직 없습니다. 매뉴얼 쪽을 펼치고 \'＋ 태그\'를 눌러 보세요.</div>');
+   $("#lpg").scrollIntoView({block:"start",behavior:"smooth"})};
+  const goTag=t=>{const v=window._curV;if(v!=="lib"){const b=document.querySelector('#kpad [data-kp="lib"]');if(b)b.click();else try{show("lib")}catch(_){}setTimeout(()=>showTags(t),900)}else showTags(t)};
+  /* 쪽 화면에 태그 줄 붙이기 */
+  const deck=()=>{document.querySelectorAll(".sbody .spg:not([data-tg])").forEach(g=>{const b=g.closest(".sbody"),h=g.querySelector(".spgh"),n=parseInt((h||{}).textContent,10);g.dataset.tg=1;if(b&&n&&h)h.insertAdjacentHTML("afterend",bar(b.dataset.sid+"|"+n))});
+   document.querySelectorAll("#lpg details.lrow[open] .ptext:not([data-tg])").forEach(t=>{const r=t.closest("details.lrow"),n=parseInt((r.querySelector(".pp")||{}).textContent,10);t.dataset.tg=1;if(n&&ldoc)t.insertAdjacentHTML("afterbegin",bar(ldoc+"|"+n))});
+   const w=document.getElementById("pgv");if(w){const bd=w.querySelector(".pgvbd .ptext:not([data-tg])"),pt=w.querySelector(".pgvt span"),pdf=w.querySelector(".pgvpdf"),ls=w.querySelector(".pgvls");if(bd&&pt&&ls&&ls.dataset.id){bd.dataset.tg=1;bd.insertAdjacentHTML("afterbegin",bar(ls.dataset.id+"|"+parseInt(pt.textContent,10)))}}
+   const lh=document.querySelector("#lpg .lhead");if(lh&&!lh.querySelector(".ektgmine")&&lh.querySelector(".favgo"))lh.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 내 태그</button>`);
+   const hb=document.querySelector("#lhits .lhits .lhh");if(hb&&!hb.querySelector(".ektgmine")&&hb.querySelector(".favgo"))hb.querySelector(".favgo").insertAdjacentHTML("afterend",` <button type="button" class="btn ektgmine">🏷 내 태그</button>`);
+   document.querySelectorAll(".qflist:not([hidden])").forEach(L=>{if(L.querySelector(".ektgq"))return;const box=L.closest(".qfind"),i=box&&box.querySelector(".qfin");const H=i?find(i.value):[];if(H.length)L.insertAdjacentHTML("afterbegin",`<div class="ektgq"><p class="small">🏷 내 태그에서 ${H.length}곳</p>${H.slice(0,6).map(hitBtn).join("")}</div>`)})};
+  let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{deck()}catch(_){}})}).observe(document.body,{childList:true,subtree:true});
+  /* 자료실 검색 결과 맨 위에 태그로 찾은 쪽 */
+  const _rlT=renderLib;renderLib=async function(){const r=await _rlT.apply(this,arguments);try{const H=find(($("#lq")||{}).value||""),L=$("#lhits");if(L&&H.length){L.insertAdjacentHTML("afterbegin",`<div class="ektgq ektgtop"><p class="lhh"><b>🏷 내 태그에서 찾은 쪽 ${H.length}곳</b> <span class="small">— 누르면 그 쪽이 크게 열립니다</span></p>${H.slice(0,12).map(hitBtn).join("")}</div>`);const g=document.querySelector("#v-lib .lgrid");if(g)g.classList.add("lsrch")}}catch(_){}return r};
+  document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+   const B=t.closest(".ektg");
+   if(t.closest(".ektgadd")&&B){e.preventDefault();e.stopPropagation();const f=B.querySelector(".ektgf");f.hidden=false;t.closest(".ektgadd").hidden=true;const i=f.querySelector("input");i.value="";i.focus();return}
+   if(t.closest(".ektgno")&&B){e.preventDefault();e.stopPropagation();B.querySelector(".ektgf").hidden=true;B.querySelector(".ektgadd").hidden=false;return}
+   const x=t.closest("[data-tgdel]");if(x&&B){e.preventDefault();e.stopPropagation();del(B.dataset.tgk,x.dataset.tgdel);return}
+   const q=t.closest("[data-tgq]");if(q){e.preventDefault();e.stopPropagation();const w=document.getElementById("pgv");if(w&&q.closest("#pgv")){const c=w.querySelector(".pgvx");if(c)c.click()}goTag(q.dataset.tgq);return}
+   const g=t.closest("[data-tggo]");if(g){e.preventDefault();e.stopPropagation();go(g.dataset.tggo);return}
+   if(t.closest(".ektgmine")){e.preventDefault();e.stopPropagation();showTags();return}
+   if(t.closest(".ektgall")){e.preventDefault();showTags();return}
+  },true);
+  document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest(".ektgf");if(!f)return;e.preventDefault();e.stopPropagation();const B=f.closest(".ektg"),i=f.querySelector("input");const n=add(B.dataset.tgk,i.value);if(n||!i.value.trim()){f.hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
+  window.addEventListener("keydown",e=>{if(e.key==="Escape"&&e.target.closest&&e.target.closest(".ektgf")){e.stopPropagation();e.stopImmediatePropagation();const B=e.target.closest(".ektg");B.querySelector(".ektgf").hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
+  window._ekTags={find,add,del,all,gT}}
  window._ekMultiTok=true}
 
 /* v11.84: 쪽 펼치면 이전에 펼친 쪽 자동 접기 + 쪽 크게 보기(이전·다음 쪽 넘기기) */
@@ -4574,8 +4628,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.93",d:"2026.12.20",groups:[
+ const UPD={v:"v11.94",d:"2026.12.20",groups:[
   ["new","새로 추가",[
+   ["매뉴얼에 내 검색 태그 달기 (🏷)","매뉴얼 쪽을 펼치면 쪽 번호 아래 '＋ 태그' 버튼이 있습니다. #층고측정 #현대비통 #전화번호 변경법 처럼 한 번에 여러 개 넣을 수 있고, 자료실 검색 칸이나 빠른 찾기에 태그 글자를 넣으면 '🏷 내 태그에서 찾은 쪽'이 맨 위에 뜹니다. 누르면 그 쪽이 크게 열립니다. '🏷 내 태그' 버튼으로 모아 보기. 태그는 이 기기에만 저장됩니다."],
    ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
    ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
    ["자료실 화면 정리표처럼","자료실 위쪽을 정리표와 같은 모양으로 바꿨습니다. 맨 위 자료 종류(전체·회로도·도면·매뉴얼·에러집), 그 아래 한 줄에 제조사·기종 고르기와 검색 칸이 있습니다. 기종은 '기종 전체'로 그 제조사 자료를 한꺼번에 볼 수도 있습니다. 오티스 ACD는 아래에 ACD3·4·5·공통 버튼이 그대로 나옵니다."],
