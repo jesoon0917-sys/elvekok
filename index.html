@@ -13,7 +13,7 @@
 .glph{margin:8px 0;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden;min-height:20px}.glph img{display:block;width:100%;max-height:260px;object-fit:contain;background:#f8fafc}.glph .glno{display:none;padding:6px 8px;color:#64748b;font-size:13px}.glph.none img{display:none}.glph.none .glno{display:block}
 .glbtn{display:flex;gap:6px;flex-wrap:wrap}.dvglb{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
 .dvglhint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:121;max-width:min(680px,94vw);background:#1e293b;color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dvglhint[hidden]{display:none}.dvglhint .btn{flex:none}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.89</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.90</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1378,13 +1378,22 @@ body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none
 /* v11.83 하위 메뉴(구일 › AS380) */
 #lmd .lsub{flex-basis:100%;display:flex;align-items:center;gap:6px;margin:2px 0 0 10px;padding-left:10px;border-left:3px solid #2563eb}
 #lmd .lsub span{font-size:13px;font-weight:700;color:var(--mute,#5c6470)}
+/* v11.89 크게 보기 쪽 목록 */
+#pgv .pgvmain{flex:1;min-height:0;display:flex;position:relative}
+#pgv .pgvls{width:260px;flex:none;overflow:auto;border-right:1px solid #e2e8f0;background:#f8fafc;padding:6px;-webkit-overflow-scrolling:touch}
+#pgv .pgvli{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 8px;font:inherit;font-size:13px;line-height:1.35;color:#334155;cursor:pointer}
+#pgv .pgvli b{flex:none;min-width:40px;color:#dc2626}#pgv .pgvli span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#pgv .pgvli:hover{background:#e2e8f0}#pgv .pgvli.on{background:#dbeafe;font-weight:700}
+#pgv .pgvlst.on{background:#dbeafe}
+@media(min-width:641px){#pgv.lson .pgvl{left:266px}}
+@media(max-width:640px){#pgv .pgvls{position:absolute;inset:0 auto 0 0;width:min(86vw,320px);z-index:3;box-shadow:4px 0 16px rgba(0,0,0,.18)}#pgv .pgvlst{font-size:0;padding:6px 10px}#pgv .pgvlst::before{content:"☰";font-size:18px}}
 /* v11.84 쪽 크게 보기 */
 .pgvbtn{font-size:13px;padding:3px 10px;margin-left:6px}.pgvbar{display:flex;justify-content:flex-end;margin:0 0 6px}
 .fimgA,.mimgs a,.creal img{cursor:zoom-in}
 body.pgvon{overflow:hidden}
 #pgv{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column}
 #pgv .pgvhd{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #e2e8f0;background:#f8fafc}
-#pgv .pgvt{flex:1;min-width:0;text-align:center;line-height:1.3}#pgv .pgvt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pgv .pgvt span{font-size:18px;font-weight:800;color:#dc2626}#pgv .pgvt small{font-size:12px;color:#64748b;font-weight:600}
+#pgv .pgvnav{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px}#pgv .pgvt{flex:0 1 auto;min-width:0;max-width:420px;text-align:center;line-height:1.3}#pgv .pgvt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pgv .pgvt span{font-size:18px;font-weight:800;color:#dc2626}#pgv .pgvt small{font-size:12px;color:#64748b;font-weight:600}
 #pgv .pgvhd .btn{white-space:nowrap}#pgv .pgvhd .btn:disabled{opacity:.35}
 #pgv .pgvbd{flex:1;overflow:auto;padding:14px 56px 40px;-webkit-overflow-scrolling:touch}
 #pgv .pgvbd .ptext{max-width:1100px;margin:0 auto;font-size:17px}
@@ -1773,7 +1782,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.89";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.90";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4431,13 +4440,17 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   w.querySelector(".pgvt").innerHTML=`<b>${esc(d.n||"")}</b><span>${p.p}쪽 <small>(${i+1} / ${ps.length})</small></span>`;
   const pv=w.querySelector(".pgvprev"),nx=w.querySelector(".pgvnext");pv.disabled=i<=0;nx.disabled=i>=ps.length-1;
   const pdf=w.querySelector(".pgvpdf");try{pdf.href=drive(V.id)+"#page="+p.p;pdf.hidden=false}catch(_){pdf.hidden=true}
-  const b=w.querySelector(".pgvbd");let h="";try{h=fmtDoc(p.t,key)}catch(_){h=esc(p.t||"")}b.innerHTML=`<div class="ptext">${h}</div>`;b.scrollTop=0};
+  lsPaint(w,ps,p.p);const b=w.querySelector(".pgvbd");let h="";try{h=fmtDoc(p.t,key)}catch(_){h=esc(p.t||"")}b.innerHTML=`<div class="ptext">${h}</div>`;b.scrollTop=0};
+ const lsPaint=(w,ps,cur)=>{const L=w.querySelector(".pgvls");if(!L)return;if(L.dataset.id!==V.id){L.dataset.id=V.id;L.innerHTML=ps.map(p=>{const t=String(p.t||"").replace(/\s*\|?\s*도면 표기:.*$/s,"").replace(/\[키워드:[^\]]*\]/g,"").replace(/^[■\s]+/,"").trim().slice(0,60);const im=typeof MIMG!=="undefined"&&MIMG&&MIMG[V.id+"|"+p.p];return `<button type="button" class="pgvli" data-pgvp="${p.p}"><b>${p.p}쪽</b><span>${im?"[그림] ":""}${esc(t)}</span></button>`}).join("")}
+  L.querySelectorAll(".pgvli").forEach(b=>{const on=+b.dataset.pgvp===cur;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(!L.hidden){const c=L.querySelector(".pgvli.on");if(c){const r=c.getBoundingClientRect(),q=L.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)L.scrollTop+=r.top-q.top-q.height/2+r.height/2}}};
+ const lsSet=(w,on)=>{const L=w.querySelector(".pgvls"),b=w.querySelector(".pgvlst");if(!L||!b)return;L.hidden=!on;w.classList.toggle("lson",on);b.setAttribute("aria-expanded",on);b.classList.toggle("on",on);b.textContent=on?"☰ 쪽 목록 접기":"☰ 쪽 목록";try{localStorage.setItem("ek_pgvls",on?"1":"")}catch(_){}if(on){const ps=pages(V.id);lsPaint(w,ps,V.p)}};
  const go=k=>{if(!V)return;const ps=pages(V.id),i=ps.findIndex(p=>p.p===V.p),j=i+k;if(j<0||j>=ps.length)return;V.p=ps[j].p;render()};
  const close=()=>{const w=document.getElementById("pgv");if(w)w.remove();document.body.classList.remove("pgvon");V=null};
  const open=(id,p)=>{if(!pages(id).length)return;close();V={id,p};const w=document.createElement("div");w.id="pgv";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","쪽 크게 보기");
-  w.innerHTML=`<div class="pgvhd"><button type="button" class="btn pgvprev" aria-label="이전 쪽">◀ 이전 쪽</button><div class="pgvt"></div><button type="button" class="btn pgvnext" aria-label="다음 쪽">다음 쪽 ▶</button><a class="btn pgvpdf" target="_blank" rel="noopener">원문</a><button type="button" class="btn pgvx" aria-label="닫기">✕</button></div><div class="pgvbd"></div><button type="button" class="pgvside pgvl pgvprev" aria-label="이전 쪽">‹</button><button type="button" class="pgvside pgvr pgvnext" aria-label="다음 쪽">›</button>`;
-  document.body.appendChild(w);document.body.classList.add("pgvon");render();
-  w.addEventListener("click",e=>{const t=e.target;if(t.closest(".pgvx")){close();return}if(t.closest(".pgvprev")){go(-1);return}if(t.closest(".pgvnext")){go(1);return}});
+  w.innerHTML=`<div class="pgvhd"><button type="button" class="btn pgvlst" aria-expanded="false" aria-controls="pgvls">☰ 쪽 목록</button><div class="pgvnav"><button type="button" class="btn pgvprev" aria-label="이전 쪽">◀ 이전 쪽</button><div class="pgvt"></div><button type="button" class="btn pgvnext" aria-label="다음 쪽">다음 쪽 ▶</button></div><a class="btn pgvpdf" target="_blank" rel="noopener">원문</a><button type="button" class="btn pgvx" aria-label="닫기">✕</button></div><div class="pgvmain"><nav class="pgvls" id="pgvls" aria-label="쪽 목록" hidden></nav><div class="pgvbd"></div></div><button type="button" class="pgvside pgvl pgvprev" aria-label="이전 쪽">‹</button><button type="button" class="pgvside pgvr pgvnext" aria-label="다음 쪽">›</button>`;
+  document.body.appendChild(w);document.body.classList.add("pgvon");render();let ls0="";try{ls0=localStorage.getItem("ek_pgvls")||""}catch(_){}if(ls0&&innerWidth>640)lsSet(w,true);
+  w.addEventListener("click",e=>{const t=e.target;if(t.closest(".pgvx")){close();return}if(t.closest(".pgvlst")){lsSet(w,w.querySelector(".pgvls").hidden);return}const li=t.closest("[data-pgvp]");if(li){V.p=+li.dataset.pgvp;render();if(innerWidth<=640)lsSet(w,false);return}if(t.closest(".pgvprev")){go(-1);return}if(t.closest(".pgvnext")){go(1);return}});
   let sx=0,sy=0,n=0;const bd=w.querySelector(".pgvbd");
   bd.addEventListener("touchstart",e=>{n=e.touches.length;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   bd.addEventListener("touchend",e=>{if(n!==1||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)go(dx<0?1:-1)},{passive:true});
@@ -4523,10 +4536,11 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.89",d:"2026.12.20",groups:[
+ const UPD={v:"v11.90",d:"2026.12.20",groups:[
   ["new","새로 추가",[
    ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
    ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
+   ["크게 보기 쪽 목록","쪽 크게 보기 창 왼쪽 위 ☰ 쪽 목록을 누르면 접혀 있던 쪽 목록이 열리고, 누르면 그 쪽으로 바로 갑니다. 이전·다음 쪽 버튼은 가운데 쪽 번호 옆으로 모았습니다."],
    ["ACD3·ACD4·ACD5 나눠 보기","오티스 › ACD를 누르면 아래에 ACD3·ACD4·ACD5·공통 버튼이 나와 세대별 자료만 골라 봅니다. 파일 이름에 세대가 없는 자료(아나운시에이터, RBI 조정 등)는 공통에 모았습니다."],
    ["ACD5 회로도 3종","오티스 › ACD › 회로도·도면에 ACD5 LC(안전DC30V), ACD5MR, ACD5MRL 배선도를 추가했습니다. 기존 'Acd5 도면'은 원본이 기호표·I/O표·사양표 3쪽뿐인 자료입니다."],
    ["쪽 크게 보기","매뉴얼 쪽마다 ⛶ 크게 보기 버튼(또는 그림 누르기)으로 화면 가득 보고, ◀ ▶ 버튼·좌우 밀기·키보드 방향키로 이전·다음 쪽을 넘깁니다."],
