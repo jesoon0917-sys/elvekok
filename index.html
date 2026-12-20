@@ -19,7 +19,7 @@
 .dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
 .gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
 .glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.97</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.98</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1460,6 +1460,12 @@ body.pgvon{overflow:hidden}
 .ektgcl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ektgh4{margin:12px 0 6px;color:#5b21b6}
 #pgv .ektg{margin:0 0 10px}
 .ektgo{background:#fff;border-style:dashed}.ektgo .ektgt{padding-right:10px;color:#6d28d9;font-weight:600}
+/* v11.98 도면 쪽은 그림 먼저 */
+.dvfig{display:block;width:100%;margin:6px 0 4px;padding:0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:zoom-in;overflow:hidden;min-height:120px;position:relative}
+.dvfig img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
+.dvfig .dvfw{display:block;padding:40px 10px;text-align:center;color:#64748b;font-size:14px}
+.dvfig .dvfh{position:absolute;right:8px;bottom:8px;background:rgba(29,78,216,.92);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px}
+details.ptfold{margin:6px 0}details.ptfold>summary{cursor:pointer;font-size:14px;color:#475569;padding:6px 2px;list-style:revert}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1841,7 +1847,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.97";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.98";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4567,6 +4573,16 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest(".ektgf");if(!f)return;e.preventDefault();e.stopPropagation();const B=f.closest(".ektg"),i=f.querySelector("input");const n=add(B.dataset.tgk,i.value);if(n||!i.value.trim()){f.hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
   window.addEventListener("keydown",e=>{if(e.key==="Escape"&&e.target.closest&&e.target.closest(".ektgf")){e.stopPropagation();e.stopImmediatePropagation();const B=e.target.closest(".ektg");B.querySelector(".ektgf").hidden=true;B.querySelector(".ektgadd").hidden=false}},true);
   window._ekTags={find,add,del,all,gT,loadSh,sh:()=>SH}}
+ /* v11.98: 도면 쪽은 펼치면 도면 그림 먼저, 글 요약은 접어 둠 */
+ {const IO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);load(e.target)}}),{rootMargin:"300px"}):null;
+  async function load(b){if(b.dataset.ld)return;b.dataset.ld=1;try{await loadDV();const v=DVIDX&&DVIDX[b.dataset.lbdv];if(!v)throw 0;const u=await dvImgSep(v);b.innerHTML=`<img alt="도면 ${esc(b.dataset.lbdv.split("|")[1])}쪽" src="${u}"><span class="dvfh">⛶ 누르면 도면 보기</span>`}catch(_){b.innerHTML=`<span class="dvfw">도면 그림을 못 불러왔습니다. [도면 보기]를 눌러 보세요.</span>`}}
+  function fix(h){if(h.dataset.dvf)return;const bt=h.querySelector(":scope>.spgh [data-lbdv], :scope>summary [data-lbdv]"),pt=h.querySelector(":scope>.ptext");if(!bt||!pt)return;h.dataset.dvf=1;const key=bt.dataset.lbdv,doc=DOCBY[key.split("|")[0]];
+   const f=document.createElement("button");f.type="button";f.className="dvfig";f.dataset.lbdv=key;f.title="도면 크게 보기(확대·글자 찾기)";f.innerHTML=`<span class="dvfw">도면 그림 불러오는 중…</span>`;pt.before(f);
+   if(doc&&doc.k==="도면"){const d=document.createElement("details");d.className="ptfold";d.innerHTML=`<summary>글 요약 보기 (도면에서 읽은 글자)</summary>`;pt.before(d);d.appendChild(pt)}
+   if(IO)IO.observe(f);else load(f)}
+  const scan=r=>{if(!r.querySelectorAll)return;if(r.matches&&r.matches(".spg,details.lrow"))fix(r);r.querySelectorAll(".spg,details.lrow").forEach(fix)};
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(document.body,{childList:true,subtree:true});scan(document.body);
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dvfig");if(!b||b.closest("#lpg"))return;e.preventDefault();e.stopPropagation();openDV(b.dataset.lbdv,null,true)},true)}
  window._ekMultiTok=true}
 
 /* v11.84: 쪽 펼치면 이전에 펼친 쪽 자동 접기 + 쪽 크게 보기(이전·다음 쪽 넘기기) */
@@ -4718,8 +4734,10 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.97",d:"2026.12.21",groups:[
+ const UPD={v:"v11.98",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["도면 쪽은 그림부터","자료실에서 회로도·도면 쪽을 펼치면 글 요약 대신 도면 그림이 먼저 크게 나옵니다. 그림을 누르면 도면 보기(확대·글자 찾기)로 열리고, 글 요약은 아래 '글 요약 보기'를 눌러야 펼쳐집니다."],
+   ["뒤집힌 도면 바로 세움","거꾸로 서거나 옆으로 누워 있던 도면 77쪽(tk-evo1 회로도 10쪽, DI-2 도면 28쪽, HYVF 전기도면 15쪽 등)을 바로 세우고 글자 위치도 다시 읽었습니다. 도면 찾기·글자 누르면 설명이 그 쪽에서도 맞게 됩니다."],
    ["도면 쪽 그림 목록","도면 보기 아래에 쪽마다 작은 그림이 한 줄로 나옵니다. 마우스로 끌거나 손가락으로 밀어서 넘기고(마우스 휠도 됨), 그림을 누르면 그 쪽으로 바로 갑니다. 지금 보는 쪽은 주황 테두리. 🖼 목록 버튼으로 숨기기·보이기. 모든 도면에 적용."],
    ["용어 사진 올리기","설명 창의 📷 사진 올리기로 현장 부품 사진을 올릴 수 있습니다. 대표님 승인 후 모든 사람에게 보입니다."],
    ["도면 글자 누르면 설명","도면 그림 위의 1KS·1LS·2LS·MLS·CSTP·ESCP·GOVT·UFL 같은 약어와 103A·106 같은 선번호에 파란(선번호는 주황) 점선이 생깁니다. 글자를 누르면 그 자리에서 뜻·위치·사진(준비 중)이 뜨고, 📖 자세히로 전체 설명을 봅니다."],
