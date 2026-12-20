@@ -13,7 +13,13 @@
 .glph{margin:8px 0;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden;min-height:20px}.glph img{display:block;width:100%;max-height:260px;object-fit:contain;background:#f8fafc}.glph .glno{display:none;padding:6px 8px;color:#64748b;font-size:13px}.glph.none img{display:none}.glph.none .glno{display:block}
 .glbtn{display:flex;gap:6px;flex-wrap:wrap}.dvglb{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
 .dvglhint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:121;max-width:min(680px,94vw);background:#1e293b;color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dvglhint[hidden]{display:none}.dvglhint .btn{flex:none}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.94</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+/* v11.95 도면 글자 누르면 설명 */
+.dvglhs{position:absolute;inset:0;pointer-events:none;z-index:3}.glhs{position:absolute;pointer-events:auto;padding:0;margin:0;border:0;border-bottom:2px dashed rgba(37,99,235,.85);background:rgba(37,99,235,.10);border-radius:3px;cursor:help;box-sizing:border-box}
+.glhs.wire{border-bottom-color:rgba(217,119,6,.85);background:rgba(245,158,11,.10)}.glhs:hover,.glhs.on{background:rgba(37,99,235,.28);outline:2px solid #2563eb}.glhs.wire:hover,.glhs.wire.on{background:rgba(245,158,11,.3);outline-color:#d97706}
+.dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
+.gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
+.glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.95</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1826,7 +1832,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.94";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.95";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2421,7 +2427,7 @@ window._ekOpenDV=(...a)=>openDV(...a);
  function found(){const ws=words(),mk=docMk(),hit=new Map(),wires=new Set();
   for(const w of ws){for(const t0 of toks(w[0])){const t=wn(t0);if(isWire(t))wires.add(t);for(const g of GL){if(!fit(g,mk))continue;if(g.k.includes(t)){const h=hit.get(g.id)||{g,at:[],w:t};if(h.at.length<3&&g.c!=="도면 읽는 법"){const b=between(ws,w);if(b&&!h.at.some(x=>x[0]===b[0]&&x[1]===b[1])){if(!h.at.length)h.w=t;h.at.push(b)}}hit.set(g.id,h)}}}}
   return {hit:[...hit.values()],wires:[...wires].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b)),mk}}
- const ph=g=>`<div class="glph" data-glph="${esc(g.id)}"><img alt="${esc(g.n)} 사진" loading="lazy" src="data/gloss/${esc(g.id)}.jpg"><span class="glno">📷 사진 준비 중</span></div>`;
+ const ph=(g,t)=>{let loc="";try{loc=(JSON.parse(localStorage.getItem("ek_glup")||"{}")[g.id])||""}catch(e){}return `<div class="glph" data-glph="${esc(g.id)}"><img alt="${esc(g.n)} 사진" loading="lazy" src="data/gloss/${esc(g.id)}.jpg"${loc?` data-loc="1"`:""}><span class="glno">📷 사진 준비 중</span></div><div class="glup"><button type="button" class="btn" data-glup="${esc(g.id)}" data-glupt="${esc(t||g.k[0]||"")}">📷 사진 올리기</button><span class="glupst small">${loc?"이 기기에서 올린 사진은 승인 대기 중":"현장 사진을 올려 주시면 승인 후 모두에게 보입니다"}</span></div>`};
  const card=(g,h)=>`<details class="glc" id="gl_${esc(g.id)}"${h?" open":""}><summary><b>${esc(g.n)}</b> <span class="glmk ${g.mk}">${MK[g.mk]||""}</span><small>${esc(g.s)}</small></summary><div class="glb">
   ${h&&h.at.length?`<div class="glat"><b>이 도면에서 위치</b> ${h.at.map(b=>`<span class="glnode">${esc(b[0])}</span> ─[<b>${esc(h.w)}</b>]─ <span class="glnode">${esc(b[1])}</span>`).join(" · ")}<small>글자 위치로 찾은 앞뒤 선번호(참고용). 이 두 번호 사이를 재면 이 스위치만 확인됩니다.</small></div>`:""}
   ${g.w?`<p><b>어디에</b> ${esc(g.w)}</p>`:""}${g.o?`<p><b>끊기면</b> ${esc(g.o)}</p>`:""}${g.m?`<p><b>점검</b> ${esc(g.m)}</p>`:""}${g.t?`<p class="tipl"><b>TIP</b> ${esc(g.t)}</p>`:""}
@@ -2447,7 +2453,7 @@ window._ekOpenDV=(...a)=>openDV(...a);
    h+=`<div class="glsec"><b>그 밖의 용어</b> <small>${rest.length}개</small></div>`+rest.map(g=>card(g,null)).join("")}
   $("#dvglbody").innerHTML=h;p.hidden=false;if(focus){const e=document.getElementById("gl_"+focus);if(e){e.open=true;e.scrollIntoView({block:"start"})}}}
  window._ekGloss=render;
- document.addEventListener("error",e=>{const t=e.target;if(t&&t.matches&&t.matches(".glph img"))t.parentNode.classList.add("none")},true);
+ document.addEventListener("error",e=>{const t=e.target;if(!(t&&t.matches&&t.matches(".glph img")))return;const id=t.parentNode.dataset.glph;let loc="";try{loc=(JSON.parse(localStorage.getItem("ek_glup")||"{}")[id])||""}catch(x){}if(loc&&!t.dataset.used){t.dataset.used="1";t.src=loc;t.parentNode.classList.add("mine");return}t.parentNode.classList.add("none")},true);
  const find=t=>{const f=$("#dvemf"),i=$("#dvemq");if(f&&i&&f.offsetParent){i.value=t;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}else{const g=$("#dvform"),j=$("#dvq");if(g&&j){j.value=t;g.requestSubmit?g.requestSubmit():g.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}}};
  document.addEventListener("click",e=>{const b=e.target.closest("#dvgl");if(b){const p=panel();if(!p.hidden){p.hidden=true;return}$("#dvglq").value="";render();return}
   if(e.target.closest("#dvglx")){panel().hidden=true;return}
@@ -2463,6 +2469,40 @@ window._ekOpenDV=(...a)=>openDV(...a);
   hb.innerHTML=`<span><b>${esc(g.n)}</b> — ${esc(g.s)}</span><button type="button" class="btn pri" data-glopen="${esc(g.id)}">자세히</button><button type="button" class="btn x" aria-label="닫기">✕</button>`;hb.hidden=false},true);
  /* 쪽이 바뀌면 열린 패널 새로 고침 */
  {const t=$("#dvt");if(t)new MutationObserver(()=>{const p=$("#dvglp");if(p&&!p.hidden&&!($("#dvglq").value||"").trim()){clearTimeout(render.m);render.m=setTimeout(()=>render(),400)}}).observe(t,{childList:true,characterData:true,subtree:true})}
+ /* v11.95: 도면 위 글자(1KS·MLS·CSTP·103A…)를 바로 누르면 그 자리에서 간략 설명 + 사진 */
+ const hsEntry=(t,mk)=>GL.find(g=>g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t))||(isWire(t)?GL.find(g=>g.id==="wire"):null);
+ async function hsRender(){const box=$("#dvin");if(!box||!dvCur)return;await loadGL();let L=$("#dvglhs");if(!L){box.insertAdjacentHTML("beforeend",`<div id="dvglhs" class="dvglhs"></div>`);L=$("#dvglhs")}
+  const mk=docMk(),out=[];for(const w of words()){let g=null,tk="";for(const t0 of toks(w[0])){const t=wn(t0);g=hsEntry(t,mk);if(g){tk=t;break}}if(!g)continue;const [,x,y,ww,hh]=w;
+   out.push(`<button type="button" class="glhs${g.id==="wire"?" wire":""}" data-hs="${esc(g.id)}" data-hst="${esc(tk)}" style="left:${x/10-0.3}%;top:${y/10-0.35}%;width:${ww/10+0.6}%;height:${hh/10+0.7}%" title="${esc(tk)} — 눌러서 설명 보기" aria-label="${esc(tk)} 설명"></button>`)}
+  L.innerHTML=out.join("");hsPop(null)}
+ function hsPop(b){let p=$("#dvglpop");if(!b){if(p)p.hidden=true;return}const g=GL.find(x=>x.id===b.dataset.hs);if(!g)return;const t=b.dataset.hst;
+  if(!p){document.body.insertAdjacentHTML("beforeend",`<div id="dvglpop" class="dvglpop" role="dialog" aria-label="용어 설명" hidden></div>`);p=$("#dvglpop")}
+  let at="";if(g.id!=="wire"){try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);const bt=w&&between(ws,w);if(bt)at=`<div class="glat"><span class="glnode">${esc(bt[0])}</span> ─[<b>${esc(t)}</b>]─ <span class="glnode">${esc(bt[1])}</span><small>이 두 선번호 사이가 이 스위치(글자 위치로 찾은 참고값)</small></div>`}catch(e){}}
+  const wireTxt=g.id==="wire"?`<p><b>${esc(t)}</b>번 선입니다. 같은 ${esc(t)} 표시가 있는 곳은 모두 전기적으로 같은 점이에요. 스위치를 하나 지날 때마다 번호가 바뀝니다.</p>`:"";
+  p.innerHTML=`<div class="gphd"><b>${g.id==="wire"?"선번호 "+esc(t):esc(g.n)}</b> <span class="glmk ${g.mk}">${MK[g.mk]||""}</span><button type="button" class="btn gpx" aria-label="닫기">✕</button></div>
+   <div class="gpbd">${wireTxt}<p>${esc(g.s)}</p>${at}${g.w?`<p><b>어디에</b> ${esc(g.w)}</p>`:""}${g.o?`<p><b>끊기면</b> ${esc(g.o)}</p>`:""}${ph(g,t)}
+   <div class="glbtn"><button type="button" class="btn pri" data-glopen="${esc(g.id)}">📖 자세히</button><button type="button" class="btn" data-glfind="${esc(t)}">같은 글자 모두 표시</button></div></div>`;
+  p.hidden=false;const r=b.getBoundingClientRect(),pw=Math.min(360,innerWidth-16);p.style.width=pw+"px";const ph2=p.offsetHeight;
+  let l=r.right+8;if(l+pw>innerWidth-8)l=r.left-pw-8;if(l<8)l=Math.max(8,Math.min(innerWidth-pw-8,r.left));let tp=r.top;if(tp+ph2>innerHeight-8)tp=innerHeight-ph2-8;if(tp<8)tp=8;
+  if(innerWidth<600){l=8;tp=Math.max(8,innerHeight-ph2-8)}p.style.left=l+"px";p.style.top=tp+"px";p.style.maxHeight=Math.max(220,innerHeight-tp-8)+"px"}
+ document.addEventListener("click",e=>{const b=e.target.closest(".glhs");if(b){e.preventDefault();e.stopPropagation();document.querySelectorAll(".glhs.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");hsPop(b);return}
+  if(e.target.closest("#dvglpop [data-glopen]")){const id=e.target.closest("[data-glopen]").dataset.glopen;hsPop(null);panel();$("#dvglq").value="";render(id);return}
+  if(e.target.closest("#dvglpop .gpx")||(!e.target.closest("#dvglpop")&&$("#dvglpop")&&!$("#dvglpop").hidden)){hsPop(null);document.querySelectorAll(".glhs.on").forEach(x=>x.classList.remove("on"))}},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hsPop(null)});
+ /* v11.95: 용어 사진 올리기 — 앱에서 올리면 Apps Script '용어사진' 대기함(드라이브 폴더+시트)에 쌓이고, 대표 승인 후 저장소 data/gloss/<id>.jpg 로 영구 반영 */
+ const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("img"))};im.src=u});
+ const upLocal=(id,d)=>{try{const o=JSON.parse(localStorage.getItem("ek_glup")||"{}");if(d)o[id]=d;return o[id]||""}catch(e){return ""}};
+ async function upPick(btn){const id=btn.dataset.glup,t=btn.dataset.glupt||"";const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+  inp.addEventListener("change",async()=>{const f=inp.files&&inp.files[0];if(!f)return;const st=btn.parentNode.querySelector(".glupst");const say=s=>{if(st)st.textContent=s};
+   try{say("사진 줄이는 중…");const d=await shrink(f);if(d.length>2600000)throw new Error("too_big");say("올리는 중…");const me=(typeof meGet==="function"&&meGet())||{};
+    await gasPost({type:"glossphoto",id,t,img:d,by:[me.corp,me.name].filter(Boolean).join(" ")||"손님",pg:dvCur?dvCur.key:""});
+    try{localStorage.setItem("ek_glup",JSON.stringify(Object.assign(JSON.parse(localStorage.getItem("ek_glup")||"{}"),{[id]:d})))}catch(e){}
+    document.querySelectorAll(`.glph[data-glph="${id}"]`).forEach(b=>{b.classList.remove("none");const im=b.querySelector("img");if(im&&im.naturalWidth===0){im.src=d;b.classList.add("mine")}});
+    say("✔ 올렸습니다. 대표님 승인 후 모든 사람에게 보입니다 (지금은 이 기기에서만 미리 보임).")}
+   catch(e){say(/unknown|bad_type|type/i.test(String(e.message))?"아직 사진 받는 곳(Apps Script)이 준비 전입니다. 대표님께 알려 주세요.":String(e.message)==="too_big"?"사진이 너무 큽니다. 다른 사진으로 해 주세요.":"올리지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.")}});
+  inp.click()}
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-glup]");if(b){e.preventDefault();e.stopPropagation();upPick(b)}},true);
+ {const n=$("#dvn");if(n)new MutationObserver(()=>{clearTimeout(hsRender.t);hsRender.t=setTimeout(hsRender,150)}).observe(n,{childList:true,characterData:true,subtree:true})}
 }
 
 function dvWords(){const all=DVDOC[dvCur.s.split("_")[0]]||{};return all[dvCur.s]||[]}
@@ -4634,8 +4674,10 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.94",d:"2026.12.20",groups:[
+ const UPD={v:"v11.95",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["용어 사진 올리기","설명 창의 📷 사진 올리기로 현장 부품 사진을 올릴 수 있습니다. 대표님 승인 후 모든 사람에게 보입니다."],
+   ["도면 글자 누르면 설명","도면 그림 위의 1KS·1LS·2LS·MLS·CSTP·ESCP·GOVT·UFL 같은 약어와 103A·106 같은 선번호에 파란(선번호는 주황) 점선이 생깁니다. 글자를 누르면 그 자리에서 뜻·위치·사진(준비 중)이 뜨고, 📖 자세히로 전체 설명을 봅니다."],
    ["매뉴얼에 내 검색 태그 달기 (🏷)","매뉴얼 쪽을 펼치면 쪽 번호 아래 '＋ 태그' 버튼이 있습니다. #층고측정 #현대비통 #전화번호 변경법 처럼 한 번에 여러 개 넣을 수 있고, 자료실 검색 칸이나 빠른 찾기에 태그 글자를 넣으면 '🏷 내 태그에서 찾은 쪽'이 맨 위에 뜹니다. 누르면 그 쪽이 크게 열립니다. '🏷 태그 모음' 버튼으로 모아 보기. 지금은 이 기기에 저장되고, 서버 준비가 끝나면 동료가 단 태그도 함께 검색됩니다."],
    ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
    ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
