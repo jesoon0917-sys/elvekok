@@ -1,4 +1,19 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.83</b> <span style="white-space:nowrap">2026.12.17 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}/* v11.84 도면 용어 */
+.dvglp{position:fixed;top:64px;right:8px;bottom:8px;width:min(440px,94vw);z-index:120;background:#fff;border:2px solid #6366f1;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;color:#0f172a}
+.dvglp[hidden]{display:none}.glhd{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#eef2ff}.glhd b{font-size:16px}
+#dvglq{margin:6px 10px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}#dvglbody{overflow:auto;padding:0 10px 14px;-webkit-overflow-scrolling:touch}
+.glc{border:1px solid #e2e8f0;border-radius:10px;margin:6px 0;background:#fff}.glc>summary{cursor:pointer;padding:8px 10px;list-style:none}.glc>summary::-webkit-details-marker{display:none}
+.glc>summary small{display:block;color:#475569;margin-top:2px;line-height:1.45}.glb{padding:0 10px 10px;line-height:1.6;font-size:14.5px}.glb p{margin:6px 0}
+.glguide{border-color:#f59e0b;background:#fffbeb}.glwarn{background:#fee2e2;border-radius:8px;padding:6px 8px;color:#991b1b}
+.glmk{font-size:11px;border-radius:6px;padding:1px 6px;background:#e2e8f0;color:#334155;vertical-align:middle}.glmk.tk{background:#dbeafe;color:#1e40af}.glmk.hd{background:#dcfce7;color:#166534}.glmk.ot{background:#fce7f3;color:#9d174d}
+.glsec{margin:12px 0 4px;padding-top:8px;border-top:2px dashed #e2e8f0}.glsec small{color:#64748b}
+.glnode{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-weight:700;background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:0 6px;margin:2px}.glbt{cursor:pointer;font-size:14px}
+.glflow{display:inline-block;margin:4px 0;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.glat{background:#eff6ff;border-radius:8px;padding:6px 8px;margin:6px 0}.glat small{display:block;color:#475569}
+.glph{margin:8px 0;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden;min-height:20px}.glph img{display:block;width:100%;max-height:260px;object-fit:contain;background:#f8fafc}.glph .glno{display:none;padding:6px 8px;color:#64748b;font-size:13px}.glph.none img{display:none}.glph.none .glno{display:block}
+.glbtn{display:flex;gap:6px;flex-wrap:wrap}.dvglb{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
+.dvglhint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:121;max-width:min(680px,94vw);background:#1e293b;color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dvglhint[hidden]{display:none}.dvglhint .btn{flex:none}
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.84</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1528,7 +1543,7 @@ body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none
     <div class="dvctl">
       <button class="btn" type="button" id="dvprev" aria-label="이전 위치">◀</button><span id="dvn" class="small"></span><button class="btn" type="button" id="dvnext" aria-label="다음 위치">▶</button>
       <button class="btn" type="button" id="dvzo" aria-label="축소">−</button><span id="dvz" class="small">100%</span><button class="btn" type="button" id="dvzi" aria-label="확대">+</button>
-      <label class="dvtog"><input type="checkbox" id="dvline" checked> 라인 그리기 <span class="small">(참고용)</span> <span id="dvlinen" class="small"></span></label><a class="btn" id="dvlink" target="_blank" rel="noopener">원문</a><button class="btn pri" type="button" id="dvclose">닫기</button>
+      <label class="dvtog"><input type="checkbox" id="dvline" checked> 라인 그리기 <span class="small">(참고용)</span> <span id="dvlinen" class="small"></span></label><button class="btn dvglb" type="button" id="dvgl" title="도면 용어·안전라인 쉽게 보기">📖 용어</button><a class="btn" id="dvlink" target="_blank" rel="noopener">원문</a><button class="btn pri" type="button" id="dvclose">닫기</button>
     </div>
     <form id="dvform" class="dvform"><input id="dvq" type="search" placeholder="표시할 글자 예: P110 CN8-1 T1-12" autocomplete="off"><button class="btn" type="submit">표시</button></form>
     <div id="dvleg"></div>
@@ -1744,7 +1759,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.83";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.84";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2319,6 +2334,70 @@ async function openDV(key,sig,clear){await loadDV();const v=DVIDX[key];if(!v)ret
   const ds=v.s.split("_")[0];if(!DVDOC[ds]){try{DVDOC[ds]=await (await fetch(`data/dvb/${ds}.json`)).json()}catch(e){DVDOC[ds]={}}}
   dvZ=innerWidth<700?2.2:1;dvApplyZ();dvMark()}
 window._ekOpenDV=(...a)=>openDV(...a);
+/* v11.84: 도면 용어 쉽게 보기 — 선번호·스위치 약어(1KS·MLS·ESCP·UFL…)·안전라인 초보자 설명, 이 쪽에 나온 말 자동 찾기, 사진 칸 */
+{let GL=null,glL=null;const MK={tk:"티센(TK)",hd:"현대",ot:"오티스",all:"공통"};
+ const loadGL=()=>GL?Promise.resolve(GL):(glL||(glL=fetch("data/gloss.json").then(r=>r.json()).then(j=>GL=j).catch(()=>GL=[])));
+ const nz=t=>String(t).toUpperCase().replace(/[()\[\]{}|;:'"`]/g," ").trim();
+ const toks=w=>{const u=String(w).toUpperCase();const out=new Set([u.replace(/[;:'"`|]/g,"")]);u.split(/[()\[\]{},\s]+/).forEach(x=>{x=x.replace(/[.;:'"`|]+$/,"");if(x)out.add(x)});const d=u.replace(/[.;:]+$/,"");out.add(d);return [...out]};
+ const isWire=t=>/^1\d{2}[A-Z]?$/.test(t)||/^1\d{2}\([A-Z]\)$/.test(t);
+ const wn=t=>/^T1\d{2}$/.test(t)?t.slice(1):t;
+ const isNode=t=>isWire(t)||/^CN[A-Z_]*\d*[A-Z]?\d*-\d{1,2}$/.test(t)||/^(WTB|TBM[A-D])-\d+$/.test(t);
+ const docMk=()=>{try{const d=DOCBY[dvCur.d];return d?d.m:""}catch(e){return ""}};
+ const words=()=>{try{const all=DVDOC[dvCur.s.split("_")[0]]||{};return all[dvCur.s]||[]}catch(e){return []}};
+ const fit=(g,mk)=>g.mk==="all"||!mk||mk==="etc"||g.mk===mk;
+ /* 스위치 글자 위치에서 위·아래(또는 왼쪽·오른쪽)에 가장 가까운 선번호/커넥터를 찾아 '103A ─[1KS]─ 104'처럼 보여 줌 (글자 위치로 추정, 참고용) */
+ function between(ws,w){const cx=w[1]+w[3]/2,cy=w[2]+w[4]/2;let up=null,dn=null,lf=null,rt=null;
+  for(const v of ws){const t=wn(String(v[0]).toUpperCase().replace(/[.,]+$/,"").replace(/~/g,"-"));if(!isNode(t))continue;const vx=v[1]+v[3]/2,vy=v[2]+v[4]/2,dx=vx-cx,dy=vy-cy,d=Math.hypot(dx,dy);if(d>90)continue;
+   if(Math.abs(dx)<35&&dy<-4){if(!up||d<up.d)up={t,d}}else if(Math.abs(dx)<35&&dy>4){if(!dn||d<dn.d)dn={t,d}}
+   else if(Math.abs(dy)<26&&dx<-4){if(!lf||d<lf.d)lf={t,d}}else if(Math.abs(dy)<26&&dx>4){if(!rt||d<rt.d)rt={t,d}}}
+  const ok=(x,y)=>x&&y&&x.t!==y.t&&((isWire(x.t)&&isWire(y.t))||x.t.replace(/-\d+$/,"")===y.t.replace(/-\d+$/,""));if(ok(up,dn))return [up.t,dn.t];if(ok(lf,rt))return [lf.t,rt.t];return null}
+ function found(){const ws=words(),mk=docMk(),hit=new Map(),wires=new Set();
+  for(const w of ws){for(const t0 of toks(w[0])){const t=wn(t0);if(isWire(t))wires.add(t);for(const g of GL){if(!fit(g,mk))continue;if(g.k.includes(t)){const h=hit.get(g.id)||{g,at:[],w:t};if(h.at.length<3&&g.c!=="도면 읽는 법"){const b=between(ws,w);if(b&&!h.at.some(x=>x[0]===b[0]&&x[1]===b[1])){if(!h.at.length)h.w=t;h.at.push(b)}}hit.set(g.id,h)}}}}
+  return {hit:[...hit.values()],wires:[...wires].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b)),mk}}
+ const ph=g=>`<div class="glph" data-glph="${esc(g.id)}"><img alt="${esc(g.n)} 사진" loading="lazy" src="data/gloss/${esc(g.id)}.jpg"><span class="glno">📷 사진 준비 중</span></div>`;
+ const card=(g,h)=>`<details class="glc" id="gl_${esc(g.id)}"${h?" open":""}><summary><b>${esc(g.n)}</b> <span class="glmk ${g.mk}">${MK[g.mk]||""}</span><small>${esc(g.s)}</small></summary><div class="glb">
+  ${h&&h.at.length?`<div class="glat"><b>이 도면에서 위치</b> ${h.at.map(b=>`<span class="glnode">${esc(b[0])}</span> ─[<b>${esc(h.w)}</b>]─ <span class="glnode">${esc(b[1])}</span>`).join(" · ")}<small>글자 위치로 찾은 앞뒤 선번호(참고용). 이 두 번호 사이를 재면 이 스위치만 확인됩니다.</small></div>`:""}
+  ${g.w?`<p><b>어디에</b> ${esc(g.w)}</p>`:""}${g.o?`<p><b>끊기면</b> ${esc(g.o)}</p>`:""}${g.m?`<p><b>점검</b> ${esc(g.m)}</p>`:""}${g.t?`<p class="tipl"><b>TIP</b> ${esc(g.t)}</p>`:""}
+  ${ph(g)}<div class="glbtn">${g.k[0]&&g.k[0][0]!=="#"?`<button type="button" class="btn" data-glfind="${esc(h?h.w:g.k[0])}">도면에서 표시</button>`:""}</div></div></details>`;
+ const GUIDE=`<details class="glc glguide" open><summary><b>🔰 안전라인, 이것만 알면 읽힙니다</b><small>처음 보는 분용 — 5분</small></summary><div class="glb">
+  <p><b>① 안전라인 = 스위치를 한 줄로 이은 전기 길</b><br>제어반에서 출발한 전기(보통 DC110V)가 정지 스위치·완충기·조속기·리미트·도어 스위치를 <b>차례로 하나씩</b> 지나갑니다. 전부 붙어(닫혀) 있어야 끝의 안전 릴레이(SA·SR·CC 등)가 붙고 운전이 됩니다. <b>하나라도 떨어지면 그 뒤로는 전기가 없어서</b> 바로 멈춥니다.</p>
+  <p><b>② 도면은 '선을 따라' 읽습니다</b><br>TK(티센) 도면은 세로줄을 <b>위→아래</b>, 현대 도면(COL.3A SAFETY)은 가로줄을 <b>왼쪽→오른쪽</b>으로 따라가면 전기가 흐르는 순서입니다.</p>
+  <p><b>③ 숫자 103 · 103A · 104 = 선번호</b><br>스위치 사이 전선의 이름입니다. 스위치를 하나 지날 때마다 번호가 바뀝니다.<br><span class="glflow"><span class="glnode">103</span>─[1KS2]─<span class="glnode">103A</span>─[1KS]─<span class="glnode">104</span>─[CPS]─…</span><br>그래서 "103A와 104 사이" = "1KS 스위치"입니다. 103<b>A</b>처럼 글자가 붙은 건 나중에 스위치가 끼어들면서 생긴 구간이에요. 현대는 번호 대신 <b>CN_S1-1 → ESCP → CN_S1-2</b>처럼 커넥터 핀으로 구간을 나눕니다.</p>
+  <p><b>④ 스위치 옆 1 · 2 = 스위치 단자 번호</b><br>1번으로 들어가 2번으로 나옵니다. 9-5, 11-3 같은 두 숫자는 릴레이 접점 한 쌍입니다.</p>
+  <p><b>⑤ 어디가 끊겼는지 찾는 법</b><br>멀티미터를 <b>DC 전압</b>에 놓고, <b>검정 리드는 공통(N110·0V)</b>에 고정. 빨강으로 선번호를 <b>순서대로</b> 찍습니다. 전압이 있다가 <b>처음 0V가 되는 번호</b>를 찾으면, 그 <b>바로 앞 스위치</b>가 열린 것입니다. 전원을 끈 상태라면 스위치 양쪽 단자 저항: 0Ω 정상, ∞(OL) 열림.</p>
+  <p><b>⑥ 자주 끊기는 순서 (경험상)</b><br>점검 뒤 복귀 안 한 정지 스위치(피트·카 상부·카 안) → 파이널 리미트(종단 이탈) → 완충기 복귀 불량 → 조속기·텐션 추 → 구출구 뚜껑 → 도어 스위치.</p>
+  <p class="glwarn">⚠ 안전 스위치를 점퍼로 건너뛰고 운전하지 마세요. 확인용으로 잠깐 썼다면 반드시 제거하고, 원인을 고친 뒤 정상 복귀를 확인하세요. 기종·현장마다 순서와 번호가 다르니 꼭 그 호기 도면으로 확인하세요.</p>
+ </div></details>`;
+ function panel(){let p=$("#dvglp");if(!p){document.body.insertAdjacentHTML("beforeend",`<aside id="dvglp" class="dvglp" hidden aria-label="도면 용어 설명"><div class="glhd"><b>📖 도면 용어 쉽게 보기</b><button type="button" class="btn" id="dvglx" aria-label="닫기">✕</button></div><input id="dvglq" type="search" placeholder="용어 찾기 — 예: 1KS · MLS · ESCP · 선번호" autocomplete="off"><div id="dvglbody"></div></aside>`);p=$("#dvglp")}return p}
+ async function render(focus){await loadGL();const p=panel(),q=($("#dvglq").value||"").trim().toUpperCase();let h="";
+  if(q){const L=GL.filter(g=>(g.n+" "+g.s+" "+g.k.join(" ")).toUpperCase().includes(q));h=L.length?L.map(g=>card(g,null)).join(""):`<div class="empty">'${esc(q)}' 설명이 아직 없습니다. 알려 주시면 추가할게요.</div>`}
+  else{const F=dvCur?found():{hit:[],wires:[],mk:""};
+   h+=GUIDE;
+   if(F.wires.length)h+=`<div class="glsec"><b>이 쪽의 선번호</b> <small>위 ③ 참고 · 누르면 도면에 표시</small><div>${F.wires.slice(0,40).map(t=>`<button type="button" class="glnode glbt" data-glfind="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+   const sw=F.hit.filter(x=>x.g.k[0][0]!=="#");
+   h+=`<div class="glsec"><b>이 쪽에 나온 말</b> <small>${sw.length?sw.length+"개 · "+(MK[F.mk]||"")+" 도면 기준":"이 쪽에서 아는 약어를 못 찾았습니다"}</small></div>`+sw.map(x=>card(x.g,x)).join("");
+   const rest=GL.filter(g=>!sw.some(x=>x.g.id===g.id)&&(g.k[0][0]==="#"||fit(g,F.mk)));
+   h+=`<div class="glsec"><b>그 밖의 용어</b> <small>${rest.length}개</small></div>`+rest.map(g=>card(g,null)).join("")}
+  $("#dvglbody").innerHTML=h;p.hidden=false;if(focus){const e=document.getElementById("gl_"+focus);if(e){e.open=true;e.scrollIntoView({block:"start"})}}}
+ window._ekGloss=render;
+ document.addEventListener("error",e=>{const t=e.target;if(t&&t.matches&&t.matches(".glph img"))t.parentNode.classList.add("none")},true);
+ const find=t=>{const f=$("#dvemf"),i=$("#dvemq");if(f&&i&&f.offsetParent){i.value=t;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}else{const g=$("#dvform"),j=$("#dvq");if(g&&j){j.value=t;g.requestSubmit?g.requestSubmit():g.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}}};
+ document.addEventListener("click",e=>{const b=e.target.closest("#dvgl");if(b){const p=panel();if(!p.hidden){p.hidden=true;return}$("#dvglq").value="";render();return}
+  if(e.target.closest("#dvglx")){panel().hidden=true;return}
+  const f=e.target.closest("[data-glfind]");if(f){find(f.dataset.glfind);return}
+  const hb=e.target.closest("#dvglhint [data-glopen]");if(hb){$("#dvglhint").hidden=true;panel();$("#dvglq").value="";render(hb.dataset.glopen);return}
+  if(e.target.closest("#dvglhint .x")){$("#dvglhint").hidden=true}});
+ document.addEventListener("input",e=>{if(e.target.id==="dvglq"){clearTimeout(render.t);render.t=setTimeout(()=>render(),200)}});
+ document.addEventListener("click",e=>{if(e.target.closest("#dvclose")){const p=$("#dvglp");if(p)p.hidden=true;const h=$("#dvglhint");if(h)h.hidden=true}});
+ /* 도면에서 찾기에 1KS·MLS 같은 약어를 넣으면 아래에 한 줄 설명 */
+ document.addEventListener("submit",async e=>{if(e.target.id!=="dvemf"&&e.target.id!=="dvform")return;const i=e.target.querySelector("input");const v=(i&&i.value||"").toUpperCase();if(!v.trim())return;await loadGL();const mk=dvCur?docMk():"";
+  const ts=v.split(/\s+/).flatMap(toks);let g=null;for(const t of ts){g=GL.find(x=>fit(x,mk)&&x.k.includes(t))||(isWire(t)?GL.find(x=>x.id==="wire"):null);if(g)break}
+  let hb=$("#dvglhint");if(!g){if(hb)hb.hidden=true;return}if(!hb){document.body.insertAdjacentHTML("beforeend",`<div id="dvglhint" class="dvglhint" hidden></div>`);hb=$("#dvglhint")}
+  hb.innerHTML=`<span><b>${esc(g.n)}</b> — ${esc(g.s)}</span><button type="button" class="btn pri" data-glopen="${esc(g.id)}">자세히</button><button type="button" class="btn x" aria-label="닫기">✕</button>`;hb.hidden=false},true);
+ /* 쪽이 바뀌면 열린 패널 새로 고침 */
+ {const t=$("#dvt");if(t)new MutationObserver(()=>{const p=$("#dvglp");if(p&&!p.hidden&&!($("#dvglq").value||"").trim()){clearTimeout(render.m);render.m=setTimeout(()=>render(),400)}}).observe(t,{childList:true,characterData:true,subtree:true})}
+}
+
 function dvWords(){const all=DVDOC[dvCur.s.split("_")[0]]||{};return all[dvCur.s]||[]}
 function dvMark(){const ws=dvWords(),sig=dvSig;let extra=[];const q=$("#dvq").value.trim();
   const sg=sigParse(q);const used=new Set(sg.flatMap(s=>s.raw));q.toUpperCase().split(/\s+/).filter(t=>t.length>=2&&!used.has(t)).forEach(t=>extra.push(tokRx(t)));
@@ -4390,8 +4469,10 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.83",d:"2026.12.16",groups:[
+ const UPD={v:"v11.84",d:"2026.12.20",groups:[
   ["new","새로 추가",[
+   ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
+   ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
    ["업데이트 소식 창","새 버전이 나오면 무엇이 추가·개선됐는지 이 창으로 알려 드립니다. 맨 위 노란 줄의 베타 배지를 누르면 언제든 다시 볼 수 있습니다."],
    ["자료실 → 정리표","클로드·제미나이·GPT가 원본 매뉴얼·도면을 보고 정리한 표를 한곳에서 찾습니다. 비상통화장치 증상 206줄, 비상통화장치 절차 637줄, 콘솔 경로 314줄, I/O 신호표 1,486줄, 도면 라인 순서 3,280줄."],
    ["비상통화장치 매뉴얼 23개","EP-300N·EP-101·ep320·E2P-100·KS1104/1204·CEN·우리컴미니·URICOM·KHAN·칸정보기술·LP폰·MINI-PBX·EDCU 등. 쪽마다 원본 그림을 붙이고, 그림 속 글자도 검색됩니다."],
