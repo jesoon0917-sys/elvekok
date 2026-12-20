@@ -13,7 +13,7 @@
 .glph{margin:8px 0;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden;min-height:20px}.glph img{display:block;width:100%;max-height:260px;object-fit:contain;background:#f8fafc}.glph .glno{display:none;padding:6px 8px;color:#64748b;font-size:13px}.glph.none img{display:none}.glph.none .glno{display:block}
 .glbtn{display:flex;gap:6px;flex-wrap:wrap}.dvglb{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
 .dvglhint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:121;max-width:min(680px,94vw);background:#1e293b;color:#fff;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dvglhint[hidden]{display:none}.dvglhint .btn{flex:none}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.90</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.91</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1130,7 +1130,28 @@ html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{o
 .carw{color:#0068FF;font-size:20px;font-weight:900}
 .carw2{color:#0068FF;font-weight:900;margin:0 3px}
 .cmock{border-radius:12px;font-family:ui-monospace,Consolas,monospace}
-.cmock.hht,.cmock.svt{background:linear-gradient(#4b5563,#1f2937);padding:10px;color:#e5e7eb;box-shadow:inset 0 2px 0 rgba(255,255,255,.15)}
+.cmock.hht{background:linear-gradient(#4b5563,#1f2937);padding:10px;color:#e5e7eb;box-shadow:inset 0 2px 0 rgba(255,255,255,.15)}
+.cmock.svt{font-family:Arial,system-ui,sans-serif;max-width:320px}
+.svb{background:linear-gradient(160deg,#2f5fe0,#1d3fb8 55%,#17349a);border-radius:16px 16px 22px 22px;padding:12px 12px 14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 10px rgba(15,23,42,.3)}
+.svbr{color:#dbe6ff;font-size:9px;font-weight:800;letter-spacing:2px;text-align:center;margin:-2px 0 6px;opacity:.85}
+.svscr{background:#13235e;border-radius:6px;padding:7px;box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.svlcd{background:linear-gradient(#5cf0a0,#36dc86);color:#06301a;border-radius:2px;padding:6px 8px;font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:700;font-size:15px;line-height:1.35;min-height:46px;white-space:pre;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 6px rgba(0,0,0,.18)}
+.svlcd div{min-height:20px}
+.svkp{display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr;gap:6px;margin-top:12px;background:linear-gradient(#b7bcc4,#9aa0a9);border:2px solid #6b7280;border-radius:6px;padding:8px 7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.svf,.svn{position:relative;border-radius:7px;box-shadow:0 2px 0 #4b5563,0 3px 3px rgba(0,0,0,.25);min-height:44px}
+.svf{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fbfbfb;color:#111;font-size:8.5px;font-weight:700;letter-spacing:-.2px;line-height:1.1}
+.svf small{font-size:9px;color:#475569}
+.svf.svsh{background:linear-gradient(#3b6cf0,#2449c9);color:#dbeafe;font-size:15px}
+.svn{display:grid;grid-template-rows:1fr 1fr;overflow:hidden;background:#2a4fd0}
+.svn b{display:grid;place-items:center;background:#fbfbfb;color:#111;font-size:13px;font-weight:700;line-height:1}
+.svn i{position:relative;display:grid;place-items:center;font-style:normal;color:#fff;font-size:7.5px;font-weight:700;line-height:1.05;text-align:center;padding:1px 2px;background:linear-gradient(#3561e6,#2347c4)}
+.svn i u{position:absolute;right:0;top:0;bottom:0;width:11px;display:grid;place-items:center;text-decoration:none;background:#1c3aa6;font-size:8px;border-left:1px solid rgba(255,255,255,.35)}
+.svn i:has(u){padding-right:12px}
+.svkp>[data-k="GO ON"] b,.svkp>[data-k="CLEAR"] b{font-size:8.5px}
+.svkp>[data-k="GO ON"] i,.svkp>[data-k="CLEAR"] i{font-size:8px}
+.svkp .hot{outline:2px solid #f59e0b;outline-offset:1px}.svn b.hot,.svn i.hot{outline:none;background:#fde68a;color:#111}.svn.hot{outline-color:#f59e0b}
+.svkp .on{outline:3px solid #ef4444!important;outline-offset:2px;animation:svp 1s ease-in-out infinite}@keyframes svp{50%{outline-color:#fca5a5}}
+.svcap{font-size:11px;color:#334155;margin-top:6px;line-height:1.4;font-family:system-ui}
 .hhtt{font-size:11px;font-weight:800;letter-spacing:.3px;margin-bottom:6px;color:#cbd5e1;font-family:system-ui}
 .lcd{background:#9bbc0f;color:#0f380f;border-radius:6px;padding:8px 10px;font-weight:800;font-size:14px;line-height:1.5;box-shadow:inset 0 0 0 3px #306230;min-height:52px}
 .lcd2{background:#a7f3d0;color:#064e3b;box-shadow:inset 0 0 0 3px #047857}
@@ -1782,7 +1803,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.90";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.91";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4125,19 +4146,21 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
    ims:[`노트북 · T.IMS`,`제어반 서비스 포트${P}${B}`,`노트북에서 T.IMS를 실행하고 연결(Connect)을 누른 뒤 아래 메뉴로 들어가세요.`],
    ht:[`노트북 · 하이퍼터미널`,`보드 시리얼 포트${P}${B||" (RS-232)"}`,`하이퍼터미널에서 COM 포트를 열고${bd?` 통신속도 <b class="cv">${E(bd)}</b>로`:" 매뉴얼의 통신속도로"} 연결한 뒤 명령을 입력하세요.`],
    gen:KEYPAD?[`보드 조작부`,`버튼·표시창${P}`,`보드의 버튼과 표시창으로 아래 단계를 진행하세요.`]:[`점검 도구`,`제어반 서비스 포트·키패드${P}`,`아래 단계대로 이동하세요.`]}[ty]};
- const how=(ty,k,x,i,P)=>(ty==="gen"&&KEYPAD&&k==="menu")?`MODE 버튼을 눌러 <b class="cv">${E(x)}</b>`:ty==="gen"&&k==="menu"?`<b class="cv">${E(x)}</b> 선택`:k==="sw"?`제어반 운전 스위치를 <b class="cv">${E(x)}</b> 위치로`:k==="chk"?`화면·동작 확인`:ty==="hht"?(i===0?`MENU 누른 뒤 ▲▼로 <b class="cv">${E(x)}</b> 찾아 ENT`:`▲▼로 <b class="cv">${E(x)}</b> 찾아 ENT`):ty==="svt"?(P[0]==="M"?(i===0?`<b class="cv">M</b> 키`:`숫자 <b class="cv">${E(x)}</b> 키`):`<b class="cv">${E(x)}</b> 화면까지 GO ON 으로 넘기고 ENTER`):ty==="ht"?`<b class="cv">${E(x)}</b> 입력 후 Enter`:`<b class="cv">${E(x)}</b> 메뉴 클릭`;
+ const how=(ty,k,x,i,P)=>(ty==="gen"&&KEYPAD&&k==="menu")?`MODE 버튼을 눌러 <b class="cv">${E(x)}</b>`:ty==="gen"&&k==="menu"?`<b class="cv">${E(x)}</b> 선택`:k==="sw"?`제어반 운전 스위치를 <b class="cv">${E(x)}</b> 위치로`:k==="chk"?`화면·동작 확인`:ty==="hht"?(i===0?`MENU 누른 뒤 ▲▼로 <b class="cv">${E(x)}</b> 찾아 ENT`:`▲▼로 <b class="cv">${E(x)}</b> 찾아 ENT`):ty==="svt"?(P[0]==="M"?(i===0?`<b class="cv">MODULE</b> 키 (M)`:`숫자 <b class="cv">${E(x)}</b> 키`):`<b class="cv">${E(x)}</b> 화면까지 GO ON 으로 넘기고 ⇧SHIFT + ENTER`):ty==="ht"?`<b class="cv">${E(x)}</b> 입력 후 Enter`:`<b class="cv">${E(x)}</b> 메뉴 클릭`;
  const swMock=x=>{const on=/^(INS|INSP|점검|MAN|수동|MAINT)/i.test(x)?0:/^(AUTO|자동|NOR|평상|정상)/i.test(x)?1:2;return `<div class="cswm"><div class="cswt">제어반 운전 스위치</div><div class="cswb">${["INS(점검)","NOR(자동)"].map((l,j)=>`<span class="${j===on?"on":""}">${l}</span>`).join("")}</div><div class="cswk ${on===1?"r":""}"></div></div>`};
  const screen=(ty,P,t,key,VS)=>{const IM=(key&&typeof MIMG!=="undefined"&&MIMG&&MIMG[key])||[];
   if(IM.length&&(ty==="ims"||ty==="gen"||ty==="ht")){const f=IM[0][0];return `<figure class="creal"><img src="data/mimg/${esc(f)}?r3" alt="이 쪽 매뉴얼 그림" loading="lazy"><figcaption>📷 이 쪽 매뉴얼 원본 그림</figcaption></figure>`}
   const menus=P.filter(x=>kindOf(x)==="menu");const last=menus[menus.length-1]||"";
   if(ty==="hht")return `<div class="cmock hht"><div class="hhtt">HHT 화면</div><div class="lcd" data-clcd><div>${E(menus[menus.length-2]||"MENU").slice(0,20)}</div><div>▶ ${E(last).slice(0,18)}</div></div><div class="keys">${["MENU","ESC","▲","▼","◀","▶","ENT"].map(k=>`<span class="${k==="ENT"||k==="▼"?"hot":""}">${k}</span>`).join("")}</div></div>`;
-  if(ty==="svt"){const ks=P[0]==="M"?P:[];return `<div class="cmock svt"><div class="hhtt">OTIS 서비스툴(SVT)</div><div class="lcd lcd2" data-clcd><div>${E(ks.length?"M-"+ks.slice(1).join("-"):menus[0]||"MENU").slice(0,20)}</div><div>${E(last).slice(0,20)}</div></div><div class="skp">${["M","1","2","3","4","5","6","7","8","9","*","0","#","GO ON","ENTER","CLEAR"].map(k=>`<span class="${ks.includes(k)||k==="ENTER"?"hot":""}">${k}</span>`).join("")}</div></div>`}
+  if(ty==="svt"){const ks=P[0]==="M"?P:[];const hot=new Set(ks.length?["MODULE",...ks.slice(1)]:["GO ON","SHIFT","ENTER"]);const fk=(k,l)=>`<span class="svf${k==="SHIFT"?" svsh":""}${hot.has(k)?" hot":""}" data-k="${k}">${l}</span>`;const nk=(k,a,b,c)=>`<span class="svn${hot.has(k)||hot.has(b)?" hot":""}" data-k="${k}"><b class="${hot.has(k)?"hot":""}">${k}</b><i class="${hot.has(b)?"hot":""}"${b?` data-k="${b}"`:""}>${a}${c?`<u>${c}</u>`:""}</i></span>`;
+   const l1=ks.length?"M-"+ks.slice(1).join("-"):(menus[0]||"1.GECB  2.Drive"),l2=ks.length?"":last;
+   return `<div class="cmock svt"><div class="svb"><div class="svbr">SERVICE TOOL</div><div class="svscr"><div class="svlcd" data-clcd><div>${E(l1).slice(0,16)}</div><div>${E(l2).slice(0,16)}</div></div></div><div class="svkp">${fk("MODULE","MODULE")+nk("7","DISP<br>STATE","","D")+nk("8","ENT<br>CALL","","E")+nk("9","TEST","","F")+fk("FUNCTION","FUNCTION<small>△</small>")+nk("4","DISP<br>IN","","A")+nk("5","SEL<br>OUT","","B")+nk("6","","","C")+fk("SET","SET<small>▽</small>")+nk("1","ON")+nk("2","UP")+nk("3","DOWN")+fk("SHIFT","⇧")+nk("0","OFF")+nk("GO ON","GO BACK","GO BACK")+nk("CLEAR","ENTER","ENTER")}</div></div><div class="svcap">실물 배치 그대로 · 파란 글씨(아래 칸)는 <b>⇧ SHIFT</b>를 먼저 누른 뒤 그 키</div></div>`}
   if(ty==="ht"){const C=cmds(t);return `<div class="cmock win ht"><div class="wt"><b>하이퍼터미널</b><span>─ □ ✕</span></div><div class="term">${(C.length?C:menus).map(c=>`<div><b>&gt;&gt;</b> ${E(c)}</div>`).join("")}<div><b>&gt;&gt;</b> <span class="cur">▌</span></div></div></div>`}
   return `<div class="cmock win pcw"><div class="wt"><b>${ty==="ims"?"T.IMS":"점검 화면"}</b> — 메뉴 위치 안내<span>─ □ ✕</span></div><div class="wb"><div class="tree">${menus.map((x,i)=>`<div data-ci="${P.indexOf(x)}" class="${i===menus.length-1?"sel":""}" style="padding-left:${6+i*12}px">${i?"└ ":"▸ "}${E(x)}</div>`).join("")||'<div class="sel">▸ 메인</div>'}</div><div class="pane2"><div class="ph">${E(last||"설정값")}</div>${VS.length?`<table class="cvt"><tr><th>항목</th><th>바꿀 값</th></tr>${VS.map(([k,v])=>`<tr><td>${E(k)}</td><td><b class="cv">${E(v)}</b></td></tr>`).join("")}</table>`:`<p class="cnov">이 메뉴에서 값을 확인하세요.</p>`}</div></div><div class="wfoot">${ty==="ims"?"메뉴 이름은 매뉴얼 표기 그대로 · 실제 창 모양은 버전마다 달라요":"메뉴 이름은 매뉴얼 표기 그대로"}</div></div>`};
  const guide=(ty,P,t,key)=>{P=clean(P);KEYPAD=/MODE\s?(버튼|키|button)|조작부|키패드|버튼으로/i.test(t);const VS=vals(t);const c=conn(ty,t);let n=1;
   const st=`<li class="cst c0"><i>${n++}</i><div><b>접속</b><span class="clink"><em>${E(c[0])}</em><s></s><em>${c[1]}</em></span><small>${c[2]}</small></div></li>`+
-   P.map((x,i)=>{if(P[0]==="M"&&ty==="svt"&&i===0)x="M";const k=kindOf(x);if(k==="todo")return `<li class="cst c-val" data-cs="${i}" tabindex="0"><i>${n++}</i><div><b>할 일</b><span>${E(x.replace(/^할 일:\s*/,""))}</span>${/(조정|설정|변경|입력)/.test(x)?`<small>${ty==="hht"?"값을 바꾼 뒤 ENT로 저장":ty==="svt"?"값 입력 후 ENTER로 저장":"값 입력 후 저장"} · 바꾸기 전 원래 값을 적어 두세요</small>`:"<small>화면에 나온 값을 확인하세요</small>"}</div></li>`;return `<li class="cst c-${k}" data-cs="${i}" tabindex="0"><i>${n++}</i><div><b>${k==="chk"?"확인":k==="sw"?"스위치":"이동"}</b><span>${k==="chk"?E(x):how(ty,k,x,i,P)}</span>${k==="chk"?"":`<small class="cfx">${E(x)}</small>`}${k==="sw"?swMock(x):""}</div></li>`}).join("")+
-   (VS.length?`<li class="cst c-val"><i>${n++}</i><div><b>값 변경</b><span>${VS.map(([k,v])=>`<b class="ck">${E(k)}</b> → <b class="cv">${E(v)}</b>`).join(" · ")}</span><small>${ty==="hht"?"값을 바꾼 뒤 ENT로 저장":ty==="svt"?"값 입력 후 ENTER로 저장":ty==="ims"?"값 입력 후 쓰기(Write)·저장":"값 입력 후 저장"} · 바꾸기 전 원래 값을 적어 두세요</small></div></li>`:"");
+   P.map((x,i)=>{if(P[0]==="M"&&ty==="svt"&&i===0)x="M";const k=kindOf(x);if(k==="todo")return `<li class="cst c-val" data-cs="${i}" tabindex="0"><i>${n++}</i><div><b>할 일</b><span>${E(x.replace(/^할 일:\s*/,""))}</span>${/(조정|설정|변경|입력)/.test(x)?`<small>${ty==="hht"?"값을 바꾼 뒤 ENT로 저장":ty==="svt"?"값 입력 후 ⇧SHIFT + ENTER로 저장":"값 입력 후 저장"} · 바꾸기 전 원래 값을 적어 두세요</small>`:"<small>화면에 나온 값을 확인하세요</small>"}</div></li>`;return `<li class="cst c-${k}" data-cs="${i}" tabindex="0"><i>${n++}</i><div><b>${k==="chk"?"확인":k==="sw"?"스위치":"이동"}</b><span>${k==="chk"?E(x):how(ty,k,x,i,P)}</span>${k==="chk"?"":`<small class="cfx">${E(x)}</small>`}${k==="sw"?swMock(x):""}</div></li>`}).join("")+
+   (VS.length?`<li class="cst c-val"><i>${n++}</i><div><b>값 변경</b><span>${VS.map(([k,v])=>`<b class="ck">${E(k)}</b> → <b class="cv">${E(v)}</b>`).join(" · ")}</span><small>${ty==="hht"?"값을 바꾼 뒤 ENT로 저장":ty==="svt"?"값 입력 후 ⇧SHIFT + ENTER로 저장":ty==="ims"?"값 입력 후 쓰기(Write)·저장":"값 입력 후 저장"} · 바꾸기 전 원래 값을 적어 두세요</small></div></li>`:"");
   return `<div class="cguide cg2"><div class="cgh">🧭 콘솔 따라하기 <small>${{hht:"HHT(현대)",svt:"OTIS 서비스툴",ims:"T.IMS(티센)",ht:"하이퍼터미널(CPIK·EDCU)",gen:"점검 도구"}[ty]}</small></div><div class="cgb">${screen(ty,P,t,key,VS)}<ol class="csteps">${st}</ol></div></div>`};
  const _f=fmtDoc;fmtDoc=function(t,key){let h=_f.apply(this,arguments);try{const P=paths(t);const id=String(key||"").split("|")[0];const d=(typeof DOCBY!=="undefined"&&DOCBY[id])||null;const ty=tool(d,String(t||""));
    const isDw=d&&d.k==="도면";const P2=P.filter(p=>p.filter(x=>/^[A-Z]{1,5}\d+[\-\d,()\/]*$|^\d+[\-\d]*$/.test(x)).length<p.length*0.5||p[0]==="M");
@@ -4228,7 +4251,9 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
 try{window._ekFmt=(t,k)=>fmtDoc(t,k)}catch(_){}
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".cg2 .cst[data-cs]");if(!c)return;const g=c.closest(".cg2");g.querySelectorAll(".cst.on").forEach(x=>x.classList.remove("on"));c.classList.add("on");const i=c.dataset.cs,fx=(c.querySelector(".cfx")||{}).textContent||"";
  const tr=g.querySelectorAll(".pcw .tree div[data-ci]");if(tr.length){tr.forEach(x=>x.classList.toggle("sel",x.dataset.ci===i))}
- const l=g.querySelector("[data-clcd]");if(l&&fx){const d=l.querySelectorAll("div");if(d[1])d[1].textContent="▶ "+fx.slice(0,18)}});
+ const l=g.querySelector("[data-clcd]");const sv=g.querySelector(".cmock.svt");if(sv){sv.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));const kk=fx==="M"?"MODULE":/^\d$/.test(fx)?fx:null;if(kk){const q=sv.querySelector(`.svkp>[data-k="${kk}"]`);if(q)q.classList.add("on")}else if(fx){["GO ON","ENTER","SHIFT"].forEach(k=>{const q=sv.querySelector(`[data-k="${k}"]`);if(q)q.classList.add("on")})}
+  if(l){const d=l.querySelectorAll("div");if(/^(M|\d)$/.test(fx)){const st=[...g.querySelectorAll(".cst[data-cs]")].filter(x=>+x.dataset.cs<=+i).map(x=>(x.querySelector(".cfx")||{}).textContent||"").filter(x=>/^\d$/.test(x));d[0].textContent="M"+(st.length?"-"+st.join("-"):"");if(d[1])d[1].textContent=""}else if(fx&&d[1])d[1].textContent=fx.slice(0,16)}}
+ else if(l&&fx){const d=l.querySelectorAll("div");if(d[1])d[1].textContent="▶ "+fx.slice(0,18)}});
 
 /* v11.72: 접속자 수 (지금 접속·오늘·누적) — 모든 화면 왼쪽 아래 */
 {let sid="";try{sid=sessionStorage.getItem("ek_sid")||"";if(!sid){sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);sessionStorage.setItem("ek_sid",sid)}}catch(_){sid="s"+Math.random().toString(36).slice(2)}
@@ -4536,10 +4561,11 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.90",d:"2026.12.20",groups:[
+ const UPD={v:"v11.91",d:"2026.12.20",groups:[
   ["new","새로 추가",[
    ["도면 용어 쉽게 보기 (📖 용어)","도면 화면 위 '📖 용어' 버튼을 누르면 103·103A 같은 선번호, 1KS·MLS·SOLS(TK), ESCP·BUF·GOVT·UFL(현대), PES·GTC·DW(오티스) 같은 약어를 초보자용으로 풀어 줍니다. 안전라인 읽는 법·끊긴 곳 찾는 법 안내와, 지금 보는 쪽에 나온 약어와 앞뒤 선번호(예: 103A ─[1KS]─ 104)를 자동으로 찾아 보여 줍니다."],
    ["찾기 한 줄 설명","도면에서 찾기에 1KS·ESCP 같은 약어를 넣으면 아래에 뜻이 한 줄로 뜨고, '자세히'를 누르면 설명이 열립니다."],
+   ["OTIS 서비스툴 실물 모양","콘솔 따라하기의 OTIS 서비스툴 그림을 매뉴얼 그림과 같은 실물 배치로 바꿨습니다. 파란 몸체·초록 화면, 왼쪽 MODULE·FUNCTION·SET·⇧SHIFT, 숫자키 아래 파란 칸(ON·UP·DOWN·GO BACK·ENTER 등). 단계를 누르면 눌러야 할 키가 빨갛게 깜빡입니다. ENTER는 ⇧SHIFT를 먼저 누른 뒤 CLEAR 키입니다."],
    ["크게 보기 쪽 목록","쪽 크게 보기 창 왼쪽 위 ☰ 쪽 목록을 누르면 접혀 있던 쪽 목록이 열리고, 누르면 그 쪽으로 바로 갑니다. 이전·다음 쪽 버튼은 가운데 쪽 번호 옆으로 모았습니다."],
    ["ACD3·ACD4·ACD5 나눠 보기","오티스 › ACD를 누르면 아래에 ACD3·ACD4·ACD5·공통 버튼이 나와 세대별 자료만 골라 봅니다. 파일 이름에 세대가 없는 자료(아나운시에이터, RBI 조정 등)는 공통에 모았습니다."],
    ["ACD5 회로도 3종","오티스 › ACD › 회로도·도면에 ACD5 LC(안전DC30V), ACD5MR, ACD5MRL 배선도를 추가했습니다. 기존 'Acd5 도면'은 원본이 기호표·I/O표·사양표 3쪽뿐인 자료입니다."],
