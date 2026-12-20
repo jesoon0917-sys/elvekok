@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.83</b> <span style="white-space:nowrap">2026.12.17 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2563eb"><title>엘베콕 — 승강기 고장, 콕! 찾아드려요</title><meta name="description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 승강기 현장 기사용 앱 (베타)"><meta property="og:type" content="website"><meta property="og:site_name" content="엘베콕"><meta property="og:title" content="엘베콕 — 승강기 고장, 콕! 찾아드려요"><meta property="og:description" content="에러코드·도면·매뉴얼·조정 방법을 기종별로 한 번에 찾는 현장 기사용 앱 (베타)"><meta property="og:image" content="https://jesoon0917-sys.github.io/elvekok/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jesoon0917-sys.github.io/elvekok/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0}</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.84</b> <span style="white-space:nowrap">2026.12.20 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1363,6 +1363,20 @@ body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none
 /* v11.83 하위 메뉴(구일 › AS380) */
 #lmd .lsub{flex-basis:100%;display:flex;align-items:center;gap:6px;margin:2px 0 0 10px;padding-left:10px;border-left:3px solid #2563eb}
 #lmd .lsub span{font-size:13px;font-weight:700;color:var(--mute,#5c6470)}
+/* v11.84 쪽 크게 보기 */
+.pgvbtn{font-size:13px;padding:3px 10px;margin-left:6px}.pgvbar{display:flex;justify-content:flex-end;margin:0 0 6px}
+.fimgA,.mimgs a,.creal img{cursor:zoom-in}
+body.pgvon{overflow:hidden}
+#pgv{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column}
+#pgv .pgvhd{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #e2e8f0;background:#f8fafc}
+#pgv .pgvt{flex:1;min-width:0;text-align:center;line-height:1.3}#pgv .pgvt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pgv .pgvt span{font-size:18px;font-weight:800;color:#dc2626}#pgv .pgvt small{font-size:12px;color:#64748b;font-weight:600}
+#pgv .pgvhd .btn{white-space:nowrap}#pgv .pgvhd .btn:disabled{opacity:.35}
+#pgv .pgvbd{flex:1;overflow:auto;padding:14px 56px 40px;-webkit-overflow-scrolling:touch}
+#pgv .pgvbd .ptext{max-width:1100px;margin:0 auto;font-size:17px}
+#pgv .pgvbd img{max-width:100%!important;height:auto}
+#pgv .pgvside{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:88px;border:0;border-radius:10px;background:rgba(15,23,42,.45);color:#fff;font-size:40px;line-height:1;cursor:pointer}#pgv .pgvside:disabled{opacity:.15}
+#pgv .pgvl{left:6px}#pgv .pgvr{right:6px}
+@media(max-width:640px){#pgv .pgvbd{padding:10px 10px 70px}#pgv .pgvside{top:auto;bottom:10px;transform:none;height:52px;width:52px}#pgv .pgvhd .pgvprev,#pgv .pgvhd .pgvnext,#pgv .pgvpdf{display:none}}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1744,7 +1758,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.83";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.84";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4315,6 +4329,42 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  /* 여러 검색어: 하나라도 있는 쪽을 모두, 많이 맞는 쪽부터 — 표시 위해 회로도 검색 결과 보정 */
  window._ekMultiTok=true}
 
+/* v11.84: 쪽 펼치면 이전에 펼친 쪽 자동 접기 + 쪽 크게 보기(이전·다음 쪽 넘기기) */
+{
+ const ACC=["lrow","sec"];let uOpen=null;
+ document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("summary");if(!s)return;const d=s.parentElement;if(d&&d.tagName==="DETAILS"&&ACC.some(c=>d.classList.contains(c))&&!d.open)uOpen=d},true);
+ const pkOf=el=>{const g=el.closest(".spg");if(g){const b=g.closest(".sbody"),n=parseInt((g.querySelector(".spgh")||{}).textContent,10);if(b&&n)return[b.dataset.sid,n]}const r=el.closest("details.lrow");if(r&&typeof ldoc!=="undefined"&&ldoc){const n=parseInt((r.querySelector(".pp")||{}).textContent,10);if(n)return[ldoc,n]}return null};
+ const addBtns=d=>{d.querySelectorAll(".spgh").forEach(h=>{if(!h.querySelector(".pgvbtn"))h.insertAdjacentHTML("beforeend",` <button type="button" class="btn pgvbtn" title="이 쪽 크게 보기(이전·다음 쪽 넘기기)">⛶ 크게 보기</button>`)});
+  if(d.classList.contains("lrow")){const t=d.querySelector(".ptext");if(t&&!t.querySelector(":scope>.pgvbar"))t.insertAdjacentHTML("afterbegin",`<div class="pgvbar"><button type="button" class="btn pgvbtn" title="이 쪽 크게 보기(이전·다음 쪽 넘기기)">⛶ 크게 보기</button></div>`)}};
+ document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!ACC.some(c=>d.classList.contains(c))||!d.open)return;
+  const cls=ACC.find(c=>d.classList.contains(c)),par=d.parentElement;
+  if(par)[...par.children].forEach(x=>{if(x!==d&&x.tagName==="DETAILS"&&x.open&&x.classList.contains(cls))x.open=false});
+  if(uOpen===d){uOpen=null;requestAnimationFrame(()=>{const s=d.querySelector("summary")||d,r=s.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.7)window.scrollTo({top:scrollY+r.top-80,behavior:"smooth"})})}
+  setTimeout(()=>addBtns(d),0)},true);
+ /* 크게 보기 창 */
+ let V=null;
+ const pages=id=>((typeof PBY!=="undefined"&&PBY&&PBY[id])||[]);
+ const render=()=>{const w=document.getElementById("pgv");if(!w||!V)return;const ps=pages(V.id),i=ps.findIndex(p=>p.p===V.p);if(i<0)return;const p=ps[i],key=V.id+"|"+p.p,d=(typeof DOCBY!=="undefined"&&DOCBY[V.id])||{};
+  w.querySelector(".pgvt").innerHTML=`<b>${esc(d.n||"")}</b><span>${p.p}쪽 <small>(${i+1} / ${ps.length})</small></span>`;
+  const pv=w.querySelector(".pgvprev"),nx=w.querySelector(".pgvnext");pv.disabled=i<=0;nx.disabled=i>=ps.length-1;
+  const pdf=w.querySelector(".pgvpdf");try{pdf.href=drive(V.id)+"#page="+p.p;pdf.hidden=false}catch(_){pdf.hidden=true}
+  const b=w.querySelector(".pgvbd");let h="";try{h=fmtDoc(p.t,key)}catch(_){h=esc(p.t||"")}b.innerHTML=`<div class="ptext">${h}</div>`;b.scrollTop=0};
+ const go=k=>{if(!V)return;const ps=pages(V.id),i=ps.findIndex(p=>p.p===V.p),j=i+k;if(j<0||j>=ps.length)return;V.p=ps[j].p;render()};
+ const close=()=>{const w=document.getElementById("pgv");if(w)w.remove();document.body.classList.remove("pgvon");V=null};
+ const open=(id,p)=>{if(!pages(id).length)return;close();V={id,p};const w=document.createElement("div");w.id="pgv";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","쪽 크게 보기");
+  w.innerHTML=`<div class="pgvhd"><button type="button" class="btn pgvprev" aria-label="이전 쪽">◀ 이전 쪽</button><div class="pgvt"></div><button type="button" class="btn pgvnext" aria-label="다음 쪽">다음 쪽 ▶</button><a class="btn pgvpdf" target="_blank" rel="noopener">원문</a><button type="button" class="btn pgvx" aria-label="닫기">✕</button></div><div class="pgvbd"></div><button type="button" class="pgvside pgvl pgvprev" aria-label="이전 쪽">‹</button><button type="button" class="pgvside pgvr pgvnext" aria-label="다음 쪽">›</button>`;
+  document.body.appendChild(w);document.body.classList.add("pgvon");render();
+  w.addEventListener("click",e=>{const t=e.target;if(t.closest(".pgvx")){close();return}if(t.closest(".pgvprev")){go(-1);return}if(t.closest(".pgvnext")){go(1);return}});
+  let sx=0,sy=0,n=0;const bd=w.querySelector(".pgvbd");
+  bd.addEventListener("touchstart",e=>{n=e.touches.length;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  bd.addEventListener("touchend",e=>{if(n!==1||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.5)go(dx<0?1:-1)},{passive:true});
+  const x=w.querySelector(".pgvx");if(x)x.focus()};
+ window._ekPgView=open;
+ document.addEventListener("keydown",e=>{if(!V)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==="ArrowLeft"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();go(-1)}else if(e.key==="ArrowRight"&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();go(1)}},true);
+ document.addEventListener("click",e=>{const t=e.target;if(!t.closest||t.closest("#pgv"))return;
+  const b=t.closest(".pgvbtn")||(t.closest(".fimgA,.mimgs a,.creal img")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey?t:null);if(!b)return;
+  const k=pkOf(b);if(!k)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(k[0],k[1])},true);
+}
 }
 
 /* v11.80: AI 정리표 — 클로드·제미나이·GPT가 원문과 대조해 만든 표(비상통화장치 증상·절차, 콘솔 경로, I/O 신호, 도면 라인 순서) */
@@ -4390,13 +4440,15 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.83",d:"2026.12.16",groups:[
+ const UPD={v:"v11.84",d:"2026.12.20",groups:[
   ["new","새로 추가",[
+   ["쪽 크게 보기","매뉴얼 쪽마다 ⛶ 크게 보기 버튼(또는 그림 누르기)으로 화면 가득 보고, ◀ ▶ 버튼·좌우 밀기·키보드 방향키로 이전·다음 쪽을 넘깁니다."],
    ["업데이트 소식 창","새 버전이 나오면 무엇이 추가·개선됐는지 이 창으로 알려 드립니다. 맨 위 노란 줄의 베타 배지를 누르면 언제든 다시 볼 수 있습니다."],
    ["자료실 → 정리표","클로드·제미나이·GPT가 원본 매뉴얼·도면을 보고 정리한 표를 한곳에서 찾습니다. 비상통화장치 증상 206줄, 비상통화장치 절차 637줄, 콘솔 경로 314줄, I/O 신호표 1,486줄, 도면 라인 순서 3,280줄."],
    ["비상통화장치 매뉴얼 23개","EP-300N·EP-101·ep320·E2P-100·KS1104/1204·CEN·우리컴미니·URICOM·KHAN·칸정보기술·LP폰·MINI-PBX·EDCU 등. 쪽마다 원본 그림을 붙이고, 그림 속 글자도 검색됩니다."],
    ["증상으로 찾기","비상통화장치는 '통화 안 됨', '번호변경 안 됨' 같은 증상 버튼으로 바로 걸러 봅니다."]]],
   ["imp","개선",[
+   ["한 쪽씩 펼치기","2쪽을 펼친 다음 4쪽을 누르면 2쪽은 자동으로 접혀서 목록이 길어지지 않습니다."],
    ["중소기업 › 구일","AS380은 구일 제품이라 중소기업·기타에서 '구일'을 누르면 아래에 AS380이 나오게 바꿨습니다."],
    ["첫 화면 메뉴 크게","첫 화면의 동그란 메뉴 버튼을 약 25% 키워 누르기 쉽게 했습니다."],
    ["원문 바로 열기","정리표의 줄마다 '원문 보기'를 누르면 도면은 해당 쪽이 바로 열리고, 매뉴얼은 그 자료가 열립니다."],
