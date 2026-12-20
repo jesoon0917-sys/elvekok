@@ -19,7 +19,7 @@
 .dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
 .gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
 .glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.96</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.97</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1429,6 +1429,7 @@ body.favmode .vtic{display:none!important}body:not(.favmode) .fxvic{display:none
 /* v11.96 도면 쪽 그림 목록 */
 .dvths{flex:none;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 8px;background:#1e293b;border-top:1px solid #0f172a;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .dvths[hidden]{display:none}
+.dvths{cursor:grab;touch-action:pan-x;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}.dvths.dragging{cursor:grabbing;scroll-behavior:auto}.dvths.dragging .dvth{pointer-events:none}.dvths img{-webkit-user-drag:none;user-select:none}
 .dvth{flex:none;width:96px;padding:3px;border:2px solid transparent;border-radius:8px;background:#334155;color:#e2e8f0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
 .dvthi{display:block;width:86px;height:62px;background:#fff;border-radius:4px;overflow:hidden}.dvthi img{display:block;width:100%;height:100%;object-fit:contain}
 .dvth b{font-size:12px;line-height:1.1}.dvth:hover{border-color:#94a3b8}.dvth.on{border-color:#f59e0b;background:#78350f}.dvth.on b{color:#fde68a}.dvth.err .dvthi{background:#e2e8f0}
@@ -1840,7 +1841,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.96";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.97";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4626,6 +4627,15 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
    if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.ld&&!TH.has(e.target.dataset.dvth)){q.push(e.target);io.unobserve(e.target)}});pump()},{root:s,rootMargin:"0px 400px"});
    s.querySelectorAll(".dvth").forEach(el=>{if(!TH.has(el.dataset.dvth))io.observe(el)})}
   requestAnimationFrame(mark)};
+ /* v11.97: 목록창 끌어서 넘기기 — 마우스로 끌기, 휠은 옆으로, 손가락은 그대로 밀기. 끌었으면 쪽 이동(클릭) 안 함 */
+ let dg=null,dgMoved=0;
+ document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.closest("#dvths");if(!s||e.pointerType==="touch"||e.button!==0)return;dg={s,x:e.clientX,l:s.scrollLeft,id:e.pointerId,on:false};dgMoved=0},true);
+ document.addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x;if(!dg.on&&Math.abs(dx)>5){dg.on=true;dg.s.classList.add("dragging");try{dg.s.setPointerCapture(dg.id)}catch(_){}}if(dg.on){e.preventDefault();dg.s.scrollLeft=dg.l-dx;dgMoved=Math.abs(dx)}},true);
+ const dgEnd=e=>{if(!dg||(e&&e.pointerId!==dg.id))return;const s=dg.s;s.classList.remove("dragging");try{s.releasePointerCapture(dg.id)}catch(_){}if(!dg.on)dgMoved=0;dg=null;setTimeout(()=>{dgMoved=0},0)};
+ document.addEventListener("pointerup",dgEnd,true);document.addEventListener("pointercancel",dgEnd,true);
+ document.addEventListener("click",e=>{if(dgMoved>5&&e.target.closest&&e.target.closest("#dvths")){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();dgMoved=0}},true);
+ document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("#dvths"))e.preventDefault()},true);
+ document.addEventListener("wheel",e=>{const s=e.target.closest&&e.target.closest("#dvths");if(!s||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(s.scrollWidth<=s.clientWidth)return;e.preventDefault();s.scrollLeft+=e.deltaY},{passive:false,capture:true});
  const t=$("#dvt");if(t)new MutationObserver(()=>setTimeout(paint,30)).observe(t,{childList:true,characterData:true,subtree:true});
  new MutationObserver(()=>{if(!W.hidden)setTimeout(paint,30)}).observe(W,{attributes:true,attributeFilter:["hidden"]});
  document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
@@ -4708,9 +4718,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.96",d:"2026.12.21",groups:[
+ const UPD={v:"v11.97",d:"2026.12.21",groups:[
   ["new","새로 추가",[
-   ["도면 쪽 그림 목록","도면 보기 아래에 쪽마다 작은 그림이 한 줄로 나옵니다. 그림을 누르면 그 쪽으로 바로 가고, 지금 보는 쪽은 주황 테두리. 🖼 목록 버튼으로 숨기기·보이기. 모든 도면에 적용."],
+   ["도면 쪽 그림 목록","도면 보기 아래에 쪽마다 작은 그림이 한 줄로 나옵니다. 마우스로 끌거나 손가락으로 밀어서 넘기고(마우스 휠도 됨), 그림을 누르면 그 쪽으로 바로 갑니다. 지금 보는 쪽은 주황 테두리. 🖼 목록 버튼으로 숨기기·보이기. 모든 도면에 적용."],
    ["용어 사진 올리기","설명 창의 📷 사진 올리기로 현장 부품 사진을 올릴 수 있습니다. 대표님 승인 후 모든 사람에게 보입니다."],
    ["도면 글자 누르면 설명","도면 그림 위의 1KS·1LS·2LS·MLS·CSTP·ESCP·GOVT·UFL 같은 약어와 103A·106 같은 선번호에 파란(선번호는 주황) 점선이 생깁니다. 글자를 누르면 그 자리에서 뜻·위치·사진(준비 중)이 뜨고, 📖 자세히로 전체 설명을 봅니다."],
    ["매뉴얼에 내 검색 태그 달기 (🏷)","매뉴얼 쪽을 펼치면 쪽 번호 아래 '＋ 태그' 버튼이 있습니다. #층고측정 #현대비통 #전화번호 변경법 처럼 한 번에 여러 개 넣을 수 있고, 자료실 검색 칸이나 빠른 찾기에 태그 글자를 넣으면 '🏷 내 태그에서 찾은 쪽'이 맨 위에 뜹니다. 누르면 그 쪽이 크게 열립니다. '🏷 태그 모음' 버튼으로 모아 보기. 지금은 이 기기에 저장되고, 서버 준비가 끝나면 동료가 단 태그도 함께 검색됩니다."],
