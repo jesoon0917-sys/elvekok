@@ -1054,7 +1054,7 @@ html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{o
 .phed .phmv:hover,.phed .phmv:active{opacity:1}
 .phed .phmv button{all:unset;display:grid;place-items:center;width:44px;height:44px;color:#fff;font-size:18px;background:rgba(30,41,59,.75);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-sizing:border-box;border:1px solid rgba(255,255,255,.3)}
 .phed .phmv button:active{background:#2563eb}
-.phed .phmv button:disabled{opacity:.35;cursor:default}
+.phed .phmv button:disabled{opacity:.35;cursor:default} .phzm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 2px;color:#e2e8f0} .phzm button{min-width:40px;min-height:36px;padding:4px 10px;font-size:16px;font-weight:800;border:1px solid #60a5fa;background:#1e3a8a;color:#fff;border-radius:10px;cursor:pointer} .phzm button.on{background:#2563eb;box-shadow:0 0 0 2px #93c5fd} .phzm button:disabled{opacity:.4;cursor:default} .phzm output{min-width:3.4em;text-align:center;font-weight:800;font-variant-numeric:tabular-nums} .phzm .phzh{font-size:12px;color:#94a3b8} .phwrap.zoomed{justify-content:flex-start!important;align-items:flex-start!important;overflow:auto!important;flex:none!important;min-height:0!important;overscroll-behavior:contain} .phwrap.zoomed canvas{max-width:none!important;max-height:none!important;margin:auto;flex:none} .phwrap.phpan canvas{cursor:grab!important} .phwrap.phpan canvas:active{cursor:grabbing!important}
 .phed .phmv .mvu{grid-area:1/2;border-radius:12px 12px 4px 4px}
 .phed .phmv .mvl{grid-area:2/1;border-radius:12px 4px 4px 12px}
 .phed .phmv .mvc{grid-area:2/2;background:rgba(30,41,59,.75);border-radius:50%;margin:6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
@@ -3642,7 +3642,7 @@ function rPhEdit(i,F,cb){const f=F||rFiles[i];if(!f)return;const img=new Image()
  <aside class="phlay"><div class="phlh"><b>레이어</b><span class="small" id="ph_lc"></span></div><div id="ph_ll" class="phll"></div>
    <div class="phla"><button type="button" data-a="up" title="겹친 것 중 앞쪽으로">⧉ 앞으로 보내기</button><button type="button" data-a="down" title="겹친 것 중 뒤쪽으로">⧉ 뒤로 보내기</button><button type="button" data-a="rl" title="왼쪽으로 15° 돌리기">↺ 15°</button><button type="button" data-a="rr" title="오른쪽으로 15° 돌리기">↻ 15°</button><button type="button" data-a="edit">✎ 글자 고치기</button><button type="button" data-a="del" class="phdel">🗑 지우기</button></div>
    <p class="small phlhelp">레이어를 누르거나 사진에서 그린 것을 누르면 선택됩니다(파란 점선). 선택한 것은 끌어서 옮기고, 모서리 파란 네모를 끌면 크기가 바뀝니다. 색·두께·글자 크기를 바꾸면 그대로 바뀝니다. 한 번 그리면 자동으로 선택·이동으로 바뀌어 두 번 그려지지 않아요.</p></aside>
- <div class="phmain"><div class="phwrap"><div class="phmv" title="선택한 것 옮기기(키보드 방향키도 됩니다, Shift=크게)"><button type="button" data-mv="u" class="mvu" aria-label="위로 옮기기">▲</button><button type="button" data-mv="l" class="mvl" aria-label="왼쪽으로 옮기기">◀</button><span class="mvc"></span><button type="button" data-mv="r" class="mvr" aria-label="오른쪽으로 옮기기">▶</button><button type="button" data-mv="d" class="mvd" aria-label="아래로 옮기기">▼</button></div><canvas class="phcv"></canvas><div class="phtxt" hidden><input type="text" maxlength="60" placeholder="글자 입력 후 엔터"><button type="button" data-a="txtok">넣기</button><button type="button" data-a="txtx">✕</button></div></div>
+ <div class="phmain"><div class="phzm" role="toolbar" aria-label="사진 확대·축소"><button type="button" data-z="out" aria-label="축소" title="축소( - 키)">－</button><output aria-live="polite">100%</output><button type="button" data-z="in" aria-label="확대" title="확대( + 키)">＋</button><button type="button" data-z="fit" title="화면에 맞추기(0 키)">⤢ 맞춤</button><button type="button" data-z="pan" aria-pressed="false" title="켜면 사진을 끌어서 화면을 옮깁니다">✋ 화면 이동</button><span class="phzh">마우스 휠·두 손가락 벌리기로도 확대·축소</span></div><div class="phwrap"><div class="phmv" title="선택한 것 옮기기(키보드 방향키도 됩니다, Shift=크게)"><button type="button" data-mv="u" class="mvu" aria-label="위로 옮기기">▲</button><button type="button" data-mv="l" class="mvl" aria-label="왼쪽으로 옮기기">◀</button><span class="mvc"></span><button type="button" data-mv="r" class="mvr" aria-label="오른쪽으로 옮기기">▶</button><button type="button" data-mv="d" class="mvd" aria-label="아래로 옮기기">▼</button></div><canvas class="phcv"></canvas><div class="phtxt" hidden><input type="text" maxlength="60" placeholder="글자 입력 후 엔터"><button type="button" data-a="txtok">넣기</button><button type="button" data-a="txtx">✕</button></div></div>
 </div>
  <div class="phhist"><div class="phhh"><b>편집 히스토리</b><label>기억할 칸 수 <select id="ph_hn"><option>5</option><option>10</option><option>20</option></select></label></div><div class="phhl" id="ph_hl"></div>
  <p class="phhelp">히스토리는 편집한 단계를 칸으로 기억합니다. <b>↶ 되돌리기</b>는 한 칸 뒤로, <b>↷ 앞으로</b>는 되돌린 만큼 다시 앞으로 갑니다. 칸을 누르면 그 단계로 바로 이동합니다. <b>기억할 칸 수</b>(5·10·20)만큼 뒤로 갈 수 있고, 되돌린 상태에서 새로 고치면 앞쪽 칸은 지워집니다.</p></div>
@@ -3689,9 +3689,32 @@ function rPhEdit(i,F,cb){const f=F||rFiles[i];if(!f)return;const img=new Image()
  function applySel(){const S=layers.find(x=>x.id===sel);if(!S)return false;const o=opt();if(S.t==="text"){S.c=o.c;S.size=o.size;S.ol=o.ol}else if(S.t==="mosaic")S.px=o.px;else if(S.t==="blur"){S.bs=o.bs;S.op=o.op}else{S.c=o.c;S.w=o.w;S.d=o.d}return true}
  let chT=0;const changed=()=>{preview();if(tool==="sel"&&applySel()){draw();clearTimeout(chT);chT=setTimeout(()=>commit("변경"),500)}};
  opts();draw();
+ /* v12.18: 원본 사진 확대·축소(버튼·휠·두 손가락), 확대 중 화면 이동 */
+ const wrap=ov.querySelector(".phwrap"),zb=ov.querySelector(".phzm"),P=new Map();let Z=1,base=null,pan=false,pin=null,panD=null;
+ const zLab=()=>{zb.querySelector("output").textContent=Math.round(Z*100)+"%";zb.querySelector("[data-z=out]").disabled=Z<=1;zb.querySelector("[data-z=in]").disabled=Z>=6;zb.querySelector("[data-z=fit]").disabled=Z===1};
+ function setZ(z,cx,cy){z=Math.max(1,Math.min(6,Math.round(z*100)/100));if(z===Z)return;const r=cv.getBoundingClientRect(),wr=wrap.getBoundingClientRect();if(cx==null){cx=wr.left+wr.width/2;cy=wr.top+wr.height/2}
+  const fx=Math.max(0,Math.min(1,(cx-r.left)/r.width)),fy=Math.max(0,Math.min(1,(cy-r.top)/r.height));
+  if(Z===1){base=[r.width,r.height];wrap.style.height=wr.height+"px";wrap.classList.add("zoomed")}
+  Z=z;if(Z===1){cv.style.width=cv.style.height="";wrap.style.height="";wrap.classList.remove("zoomed");base=null}
+  else{cv.style.width=base[0]*Z+"px";cv.style.height=base[1]*Z+"px";const r2=cv.getBoundingClientRect();wrap.scrollLeft+=r2.left+fx*r2.width-cx;wrap.scrollTop+=r2.top+fy*r2.height-cy}zLab()}
+ zLab();
+ zb.addEventListener("click",ev=>{const b=ev.target.closest("[data-z]");if(!b)return;const k=b.dataset.z;
+  if(k==="in")setZ(Z*1.25);if(k==="out")setZ(Z/1.25);if(k==="fit")setZ(1);if(k==="pan"){pan=!pan;b.classList.toggle("on",pan);b.setAttribute("aria-pressed",pan);wrap.classList.toggle("phpan",pan)}});
+ wrap.addEventListener("wheel",ev=>{if(ev.target!==cv&&!wrap.classList.contains("zoomed"))return;ev.preventDefault();setZ(Z*(ev.deltaY<0?1.15:1/1.15),ev.clientX,ev.clientY)},{passive:false});
+ ov.addEventListener("pointerdown",ev=>{if(ev.target!==cv)return;P.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(P.size===2){ev.stopImmediatePropagation();ev.preventDefault();cur=null;if(drag){const s=drag.s,o=drag.o;[s.x0,s.y0,s.x1,s.y1]=o;if(drag.rot)s.r=drag.r0;if(drag.sz!=null)s.size=drag.sz;drag=null}panD=null;const [a,b]=[...P.values()];pin={d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),z:Z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};draw();return}
+  if(P.size>2||pin){ev.stopImmediatePropagation();return}
+  if(pan||ev.button===1){ev.stopImmediatePropagation();ev.preventDefault();panD={x:ev.clientX,y:ev.clientY,l:wrap.scrollLeft,t:wrap.scrollTop};cv.setPointerCapture(ev.pointerId)}},true);
+ ov.addEventListener("pointermove",ev=>{if(!P.has(ev.pointerId))return;P.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(pin){ev.stopImmediatePropagation();if(P.size<2)return;const [a,b]=[...P.values()],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];setZ(pin.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pin.d,m[0],m[1]);wrap.scrollLeft-=m[0]-pin.m[0];wrap.scrollTop-=m[1]-pin.m[1];pin.m=m;return}
+  if(panD){ev.stopImmediatePropagation();wrap.scrollLeft=panD.l-(ev.clientX-panD.x);wrap.scrollTop=panD.t-(ev.clientY-panD.y)}},true);
+ const pUp=ev=>{if(!P.has(ev.pointerId))return;P.delete(ev.pointerId);if(pin){ev.stopImmediatePropagation();if(!P.size)pin=null;return}if(panD){ev.stopImmediatePropagation();panD=null}};
+ ["pointerup","pointercancel"].forEach(t=>ov.addEventListener(t,pUp,true));
+ document.addEventListener("keydown",ev=>{if(!ov.isConnected||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)||ev.ctrlKey||ev.metaKey)return;if(ev.key==="+"||ev.key==="="){setZ(Z*1.25);ev.preventDefault()}else if(ev.key==="-"){setZ(Z/1.25);ev.preventDefault()}else if(ev.key==="0"){setZ(1);ev.preventDefault()}});
+ window.addEventListener("resize",()=>{if(ov.isConnected&&Z>1)setZ(1)});
  const pt=ev=>{const r=cv.getBoundingClientRect();return [(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]};
  const tb=ov.querySelector(".phtxt"),ti=tb.querySelector("input");
- const showTxt=(ev,val)=>{const wr=ov.querySelector(".phwrap").getBoundingClientRect();tb.style.left=Math.min(wr.width-240,Math.max(0,ev.clientX-wr.left))+"px";tb.style.top=Math.max(0,ev.clientY-wr.top-6)+"px";tb.hidden=false;ti.value=val||"";setTimeout(()=>ti.focus(),30)};
+ const showTxt=(ev,val)=>{const wr=ov.querySelector(".phwrap").getBoundingClientRect();const sw=ov.querySelector(".phwrap");tb.style.left=(sw.scrollLeft+Math.min(wr.width-240,Math.max(0,ev.clientX-wr.left)))+"px";tb.style.top=(sw.scrollTop+Math.max(0,ev.clientY-wr.top-6))+"px";tb.hidden=false;ti.value=val||"";setTimeout(()=>ti.focus(),30)};
  cv.addEventListener("pointerdown",ev=>{ev.preventDefault();const [x,y]=pt(ev);
   const S0=layers.find(q=>q.id===sel);if(S0&&S0.t!=="mosaic"&&S0.t!=="blur"){const [kx,ky]=knob(S0);if(Math.hypot(kx-x,ky-y)<26*U){const cx=(S0.x0+S0.x1)/2,cy=(S0.y0+S0.y1)/2;drag={rot:true,x,y,s:S0,o:[S0.x0,S0.y0,S0.x1,S0.y1],c:[cx,cy],a0:Math.atan2(y-cy,x-cx),r0:S0.r||0,m:false};cv.setPointerCapture(ev.pointerId);return}}
   if(S0){const [bx,by,bw,bh]=bb(S0),[lx,ly]=loc(S0,x,y),C=[[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh]],ci=C.findIndex(([a,b])=>Math.abs(a-lx)<22*U&&Math.abs(b-ly)<22*U);if(ci>=0){drag={x,y,s:S0,o:[S0.x0,S0.y0,S0.x1,S0.y1],rz:ci,bb:[bx,by,bw,bh],sz:S0.size,m:false};cv.setPointerCapture(ev.pointerId);return}}
@@ -5035,6 +5058,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  const UPD={v:"v12.19",d:"2026.12.21",groups:[
   ["new","새로 추가",[
    ["설명 바로 고치기","도면 설명 창의 [✏️ 설명 수정요청]을 누르면 그 자리에서 설명 글이 고칠 수 있는 칸으로 바뀝니다. 고치고 [적용]을 누르면 바로 반영돼요(크게 보기에서 버튼을 눌러도 창이 안 뜨던 문제 고침)."],
+   ["사진편집에서 사진 확대·축소","✏ 사진편집 화면 사진 위에 [－] [＋] [⤢ 맞춤] 버튼이 생겼습니다. 마우스 휠이나 두 손가락 벌리기로도 크게·작게 볼 수 있어요. 크게 본 상태에서 [✋ 화면 이동]을 켜고 끌거나 두 손가락으로 밀면 보이는 곳이 옮겨지고, 확대한 채로 그대로 그리거나 모자이크할 수 있습니다. 저장하는 사진 크기는 바뀌지 않아요."],
    ["자료실 검색창 하나로·도면 바로 크게","매뉴얼·도면 화면의 검색칸을 하나로 합쳐 제조사·기종 선택칸 아래에 두었습니다. 제조사와 기종 칸은 좌우로 나란히 놓였고, 회로도·도면 문서를 고르면 도면이 바로 화면 가득 크게 열립니다(✕ 작게로 돌아가기)."],
    ["이 호기 같은 에러 누적 이력","고장처리 리포트 2. 에러 확인에서 에러를 넣으면, 지금 호기에서 같은 에러가 몇 번째인지(이번 포함 누적 횟수)와 지난번 언제 났는지, 누가 점검했는지, 원인·결과가 나옵니다. 1. 도착 상황에서 호기를 고르면 이 호기 지난 고장 요약도 보여요. ✔ 처리 완료로 저장한 리포트가 쌓여서 세어집니다."],
    ["자료실 제조사·기종 고르기 쉽게","매뉴얼·도면 화면에서 ① 제조사를 선택하세요 ② 기종을 선택하세요 칸을 나눠 보여 주고, 지금 골라야 할 칸에 움직이는 테두리를 둘렀습니다. 기종을 고르면 ③ 회로도·매뉴얼·에러집 버튼이 나옵니다."],
