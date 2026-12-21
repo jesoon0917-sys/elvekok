@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.22</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.23</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1936,7 +1936,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.22";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.23";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2544,6 +2544,10 @@ window._ekOpenDV=(...a)=>openDV(...a);
    if(Math.abs(dx)<35&&dy<-4){if(!up||d<up.d)up={t,d}}else if(Math.abs(dx)<35&&dy>4){if(!dn||d<dn.d)dn={t,d}}
    else if(Math.abs(dy)<26&&dx<-4){if(!lf||d<lf.d)lf={t,d}}else if(Math.abs(dy)<26&&dx>4){if(!rt||d<rt.d)rt={t,d}}}
   const ok=(x,y)=>x&&y&&x.t!==y.t&&((isWire(x.t)&&isWire(y.t))||x.t.replace(/-\d+$/,"")===y.t.replace(/-\d+$/,""));if(ok(up,dn))return [up.t,dn.t];if(ok(lf,rt))return [lf.t,rt.t];return null}
+ const DT={};function docTerms(mk){if(!dvCur)return new Set();const ds=dvCur.s.split("_")[0],ck=ds+"|"+mk;if(DT[ck])return DT[ck];const all=DVDOC[ds]||{},set=new Set();
+  for(const pg in all){if(pg[0]==="_"||!Array.isArray(all[pg]))continue;for(const w of all[pg])for(const t0 of toks(w[0])){const t=wn(t0);for(const g of GL)if(g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t))set.add(g.id)}}
+  return DT[ck]=set}
+ const docName=()=>{try{const d=DOCBY[dvCur.d];return d?d.n:""}catch(e){return ""}};
  function found(){const ws=words(),mk=docMk(),hit=new Map(),wires=new Set();
   for(const w of ws){for(const t0 of toks(w[0])){const t=wn(t0);if(isWire(t))wires.add(t);for(const g of GL){if(!fit(g,mk))continue;if(g.k.includes(t)){const h=hit.get(g.id)||{g,at:[],w:t};if(h.at.length<3&&g.c!=="도면 읽는 법"){const b=between(ws,w);if(b&&!h.at.some(x=>x[0]===b[0]&&x[1]===b[1])){if(!h.at.length)h.w=t;h.at.push(b)}}hit.set(g.id,h)}}}}
   return {hit:[...hit.values()],wires:[...wires].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b)),mk}}
@@ -2563,14 +2567,16 @@ window._ekOpenDV=(...a)=>openDV(...a);
  </div></details>`;
  function panel(){let p=$("#dvglp");if(!p){document.body.insertAdjacentHTML("beforeend",`<aside id="dvglp" class="dvglp" hidden aria-label="도면 용어 설명"><div class="glhd"><b>📖 도면 용어 쉽게 보기</b><button type="button" class="btn" id="dvglx" aria-label="닫기">✕</button></div><input id="dvglq" type="search" placeholder="용어 찾기 — 예: 1KS · MLS · ESCP · 선번호" autocomplete="off"><div id="dvglbody"></div></aside>`);p=$("#dvglp")}return p}
  async function render(focus){await loadGL();const p=panel(),q=($("#dvglq").value||"").trim().toUpperCase();let h="";
-  if(q){const L=GL.filter(g=>(g.n+" "+g.s+" "+g.k.join(" ")).toUpperCase().includes(q));h=L.length?L.map(g=>card(g,null)).join(""):`<div class="empty">'${esc(q)}' 설명이 아직 없습니다. 알려 주시면 추가할게요.</div>`}
+  if(q){const qmk=dvCur?docMk():"";const L=GL.filter(g=>(g.c==="도면 읽는 법"||fit(g,qmk))&&(g.n+" "+g.s+" "+g.k.join(" ")).toUpperCase().includes(q));h=L.length?L.map(g=>card(g,null)).join(""):`<div class="empty">'${esc(q)}' 설명이 아직 없습니다. 알려 주시면 추가할게요.</div>`}
   else{const F=dvCur?found():{hit:[],wires:[],mk:""};
    h+=GUIDE;
    if(F.wires.length)h+=`<div class="glsec"><b>이 쪽의 선번호</b> <small>위 ③ 참고 · 누르면 도면에 표시</small><div>${F.wires.slice(0,40).map(t=>`<button type="button" class="glnode glbt" data-glfind="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
    const sw=F.hit.filter(x=>x.g.k[0][0]!=="#");
    h+=`<div class="glsec"><b>이 쪽에 나온 말</b> <small>${sw.length?sw.length+"개 · "+(MK[F.mk]||"")+" 도면 기준":"이 쪽에서 아는 약어를 못 찾았습니다"}</small></div>`+sw.map(x=>card(x.g,x)).join("");
-   const rest=GL.filter(g=>!sw.some(x=>x.g.id===g.id)&&(g.k[0][0]==="#"||fit(g,F.mk)));
-   h+=`<div class="glsec"><b>그 밖의 용어</b> <small>${rest.length}개</small></div>`+rest.map(g=>card(g,null)).join("")}
+   /* v12.23: 대표 요청 '해당 기종 것만' — 그 밖의 용어는 이 도면(같은 문서) 다른 쪽에 실제로 나온 말만, 도면 읽는 법은 항상 */
+   const dt=docTerms(F.mk),base=GL.filter(g=>g.c==="도면 읽는 법"&&!sw.some(x=>x.g.id===g.id)),rest=GL.filter(g=>g.c!=="도면 읽는 법"&&!sw.some(x=>x.g.id===g.id)&&dt.has(g.id));
+   h+=`<div class="glsec"><b>이 도면 다른 쪽에 나온 말</b> <small>${rest.length?rest.length+"개":"없음"}${dvCur?" · "+esc(docName()):""}</small></div>`+rest.map(g=>card(g,null)).join("");
+   h+=`<div class="glsec"><b>도면 읽는 법</b> <small>모든 기종 공통</small></div>`+base.map(g=>card(g,null)).join("")}
   $("#dvglbody").innerHTML=h;p.hidden=false;if(focus){const e=document.getElementById("gl_"+focus);if(e){e.open=true;e.scrollIntoView({block:"start"})}}}
  window._ekGloss=render;
  document.addEventListener("error",e=>{const t=e.target;if(!(t&&t.matches&&t.matches(".glph img")))return;const id=t.parentNode.dataset.glph;let loc="";try{loc=(JSON.parse(localStorage.getItem("ek_glup")||"{}")[id])||""}catch(x){}if(loc&&!t.dataset.used){t.dataset.used="1";t.src=loc;t.parentNode.classList.add("mine");return}t.parentNode.classList.add("none")},true);
@@ -5096,8 +5102,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.22",d:"2026.12.21",groups:[
+ const UPD={v:"v12.23",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["용어 창은 이 도면 것만","📖 도면 용어 창에 지금 보는 도면(같은 문서)에 실제로 나오는 용어만 보입니다. 다른 회사·다른 기종 용어는 빠지고, 도면 읽는 법은 맨 아래에 그대로 있어요. 용어 찾기도 그 회사 것만 찾습니다."],
    ["제조사·기종 버튼으로 펼쳐 두기","매뉴얼·도면 화면에서 드롭다운을 열 필요 없이 ① 제조사 ② 기종 ③ 자료 종류가 순서대로 한 줄씩, 버튼으로 가로로 펼쳐져 있습니다. 누르면 바로 다음 단계로 넘어갑니다."],
    ["설명 바로 고치기","도면 설명 창의 [✏️ 설명 수정요청]을 누르면 그 자리에서 설명 글이 고칠 수 있는 칸으로 바뀝니다. 고치고 [적용]을 누르면 바로 반영돼요(크게 보기에서 버튼을 눌러도 창이 안 뜨던 문제 고침)."],
    ["자료실 검색은 고른 기종 안에서만","매뉴얼·도면 화면의 검색칸은 제조사와 기종을 고른 뒤에 나타나고, 고른 제조사·기종(자료 종류를 골랐으면 그 종류까지) 안에서만 찾습니다."],
