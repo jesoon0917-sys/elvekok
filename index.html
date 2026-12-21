@@ -19,7 +19,7 @@
 .dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
 .gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
 .glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.98</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.99</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1461,6 +1461,28 @@ body.pgvon{overflow:hidden}
 .ektgcl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ektgh4{margin:12px 0 6px;color:#5b21b6}
 #pgv .ektg{margin:0 0 10px}
 .ektgo{background:#fff;border-style:dashed}.ektgo .ektgt{padding-right:10px;color:#6d28d9;font-weight:600}
+
+/* v11.99: 문서 열면 목록은 왼쪽 슬라이드창, 항목은 바로 펼침 */
+#v-lib .lgrid.ldocopen{grid-template-columns:minmax(0,1fr)!important}
+#v-lib .lgrid.ldocopen>div:first-child{display:block!important;position:fixed;left:0;top:0;bottom:0;width:min(360px,88vw);z-index:95;background:var(--bg,#fff);overflow:auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:6px 0 30px rgba(0,0,0,.28);transform:translateX(-105%);transition:transform .25s ease;visibility:hidden}
+#v-lib .lgrid.ldocopen.ldrw>div:first-child{transform:none;visibility:visible}
+#v-lib .lgrid.ldocopen #ldocback{display:none!important}
+.ldrhd{position:sticky;top:-12px;z-index:2;display:flex;align-items:center;gap:8px;background:var(--bg,#fff);padding:4px 0 8px;margin:-4px 0 6px;border-bottom:1px solid #e2e8f0;font-weight:800;font-size:16px}
+.ldrhd button{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer}
+#ldrtab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:94;writing-mode:vertical-rl;background:#1d4ed8;color:#fff;border:0;border-radius:0 12px 12px 0;padding:14px 8px;font:800 14px/1.2 inherit;letter-spacing:.08em;box-shadow:2px 2px 12px rgba(0,0,0,.25);cursor:pointer}
+#ldrtab[hidden],#ldrbg[hidden]{display:none}
+#ldrbg{position:fixed;inset:0;z-index:93;background:rgba(15,23,42,.35)}
+
+#ektop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:92;width:52px;height:52px;border-radius:50%;border:0;background:#1e293b;color:#fff;font:800 13px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+
+.glhs.k-tb{border-bottom-color:rgba(5,150,105,.9);background:rgba(16,185,129,.12)}.glhs.k-tb:hover,.glhs.k-tb.on{background:rgba(16,185,129,.3);outline:2px solid #059669}
+.glhs.k-cn{border-bottom-color:rgba(147,51,234,.9);background:rgba(168,85,247,.12)}.glhs.k-cn:hover,.glhs.k-cn.on{background:rgba(168,85,247,.3);outline:2px solid #9333ea}
+.glkd{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.glkd.k-sw{background:#2563eb}.glkd.k-tb{background:#059669}.glkd.k-cn{background:#9333ea}.glkd.k-wire{background:#d97706}
+.glsym{background:#f8fafc;border-left:3px solid #94a3b8;padding:6px 8px;border-radius:6px;font-size:13.5px;color:#334155}
+.glleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569}.glleg span{display:inline-flex;align-items:center;gap:4px}
+.glleg i{display:inline-block;width:14px;height:10px;border-radius:2px;border-bottom:2px dashed}.glleg i.k-sw{background:rgba(37,99,235,.15);border-color:#2563eb}.glleg i.k-tb{background:rgba(16,185,129,.15);border-color:#059669}.glleg i.k-cn{background:rgba(168,85,247,.15);border-color:#9333ea}.glleg i.k-wire{background:rgba(245,158,11,.15);border-color:#d97706}
+#ektop.on{opacity:.92;pointer-events:auto;transform:none}#ektop:hover{opacity:1}#ektop b{font-size:18px;line-height:1}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1842,7 +1864,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.98";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.99";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2480,18 +2502,39 @@ window._ekOpenDV=(...a)=>openDV(...a);
  /* 쪽이 바뀌면 열린 패널 새로 고침 */
  {const t=$("#dvt");if(t)new MutationObserver(()=>{const p=$("#dvglp");if(p&&!p.hidden&&!($("#dvglq").value||"").trim()){clearTimeout(render.m);render.m=setTimeout(()=>render(),400)}}).observe(t,{childList:true,characterData:true,subtree:true})}
  /* v11.95: 도면 위 글자(1KS·MLS·CSTP·103A…)를 바로 누르면 그 자리에서 간략 설명 + 사진 */
- const hsEntry=(t,mk)=>GL.find(g=>g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t))||(isWire(t)?GL.find(g=>g.id==="wire"):null);
+ const kindOf=t=>/^(WTB|TBM[A-D]|TB)-?\d*[A-Z]?$/.test(t)?"tb":/^CN[A-Z0-9_]*-\d+[A-Z]?$/.test(t)?"cn":"";
+ const gKind=g=>g.id==="wire"?"wire":g.id==="tb"?"tb":g.id==="cn"?"cn":"sw";
+ const KLB={sw:"스위치",tb:"단자대",cn:"커넥터",wire:"선번호"};
+ const SYM={sw:"도면 기호: 두 선 사이에 비스듬히 걸친 막대(접점). 평소 닫힌 스위치(b접점)는 막대가 선에 닿아 있고, 누르거나 작동하면 떨어집니다.",
+  tb:"도면 기호: 작은 동그라미(○, ⊘) 옆에 단자 번호. 전선 끝을 나사로 물려 고정하는 단자대로, 커넥터처럼 뽑았다 꽂는 부품이 아닙니다. WTB = 승강로 배선 단자대(Wiring Terminal Block).",
+  cn:"도면 기호: 꺾쇠·화살촉 모양(≫, ─<) 옆에 '커넥터 이름-핀 번호'. 보드나 케이블에 뽑았다 꽂는 플러그이고, 괄호 안은 꽂힌 보드 이름입니다.",
+  wire:""};
+ const noEx=x=>String(x||"").replace(/\s*예[:：][^.。]*[.。]?/g,"").replace(/\s*\(예[^)]*\)/g,"").trim();
+ function nearDev(ws,w){const cx=w[1]+w[3]/2,cy=w[2]+w[4]/2;let lf=null,rt=null,up=null,dn=null,near=null;
+  for(const v of ws){if(v===w)continue;let nm="";for(const t0 of toks(v[0])){const t=wn(t0);if(isWire(t))continue;const g=GL.find(x=>x.id!=="wire"&&(x.k.includes(t)||kindOf(t)===x.id));if(g){nm=t;break}}if(!nm)continue;
+   const vx=v[1]+v[3]/2,vy=v[2]+v[4]/2,dx=vx-cx,dy=vy-cy,d=Math.hypot(dx,dy);if(d>160)continue;
+   if(!near||d<near.d)near={t:nm,d};
+   if(Math.abs(dy)<40&&dx<0){if(!lf||d<lf.d)lf={t:nm,d}}else if(Math.abs(dy)<40&&dx>0){if(!rt||d<rt.d)rt={t:nm,d}}else if(Math.abs(dx)<40&&dy<0){if(!up||d<up.d)up={t:nm,d}}else if(Math.abs(dx)<40&&dy>0){if(!dn||d<dn.d)dn={t:nm,d}}}
+  if(lf&&rt&&lf.t!==rt.t)return [lf.t,rt.t];if(up&&dn&&up.t!==dn.t)return [up.t,dn.t];const one=lf||rt||up||dn||(near&&near.d<120?near:null);return one?[one.t]:null}
+ const hsEntry=(t,mk)=>{const k=kindOf(t);if(k)return GL.find(g=>g.id===k)||null;return GL.find(g=>g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t))||(isWire(t)?GL.find(g=>g.id==="wire"):null)};
  async function hsRender(){const box=$("#dvin");if(!box||!dvCur)return;await loadGL();let L=$("#dvglhs");if(!L){box.insertAdjacentHTML("beforeend",`<div id="dvglhs" class="dvglhs"></div>`);L=$("#dvglhs")}
   const mk=docMk(),out=[];for(const w of words()){let g=null,tk="";for(const t0 of toks(w[0])){const t=wn(t0);g=hsEntry(t,mk);if(g){tk=t;break}}if(!g)continue;const [,x,y,ww,hh]=w;
-   out.push(`<button type="button" class="glhs${g.id==="wire"?" wire":""}" data-hs="${esc(g.id)}" data-hst="${esc(tk)}" style="left:${x/10-0.3}%;top:${y/10-0.35}%;width:${ww/10+0.6}%;height:${hh/10+0.7}%" title="${esc(tk)} — 눌러서 설명 보기" aria-label="${esc(tk)} 설명"></button>`)}
+   out.push(`<button type="button" class="glhs k-${gKind(g)}${g.id==="wire"?" wire":""}" data-hs="${esc(g.id)}" data-hst="${esc(tk)}" style="left:${x/10-0.3}%;top:${y/10-0.35}%;width:${ww/10+0.6}%;height:${hh/10+0.7}%" title="${esc(tk)} (${KLB[gKind(g)]}) — 눌러서 설명 보기" aria-label="${esc(tk)} 설명"></button>`)}
   L.innerHTML=out.join("");hsPop(null)}
  function hsPop(b){let p=$("#dvglpop");if(!b){if(p)p.hidden=true;return}const g=GL.find(x=>x.id===b.dataset.hs);if(!g)return;const t=b.dataset.hst;
   if(!p){document.body.insertAdjacentHTML("beforeend",`<div id="dvglpop" class="dvglpop" role="dialog" aria-label="용어 설명" hidden></div>`);p=$("#dvglpop")}
   let at="";if(g.id!=="wire"){try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);const bt=w&&between(ws,w);if(bt)at=`<div class="glat"><span class="glnode">${esc(bt[0])}</span> ─[<b>${esc(t)}</b>]─ <span class="glnode">${esc(bt[1])}</span><small>이 두 선번호 사이가 이 스위치(글자 위치로 찾은 참고값)</small></div>`}catch(e){}}
-  const wireTxt=g.id==="wire"?`<p><b>${esc(t)}</b>번 선입니다. 같은 ${esc(t)} 표시가 있는 곳은 모두 전기적으로 같은 점이에요. 스위치를 하나 지날 때마다 번호가 바뀝니다.</p>`:"";
-  p.innerHTML=`<div class="gphd"><b>${g.id==="wire"?"선번호 "+esc(t):esc(g.n)}</b> <span class="glmk ${g.mk}">${MK[g.mk]||""}</span><button type="button" class="btn gpx" aria-label="닫기">✕</button></div>
-   <div class="gpbd">${wireTxt}<p>${esc(g.s)}</p>${at}${g.w?`<p><b>어디에</b> ${esc(g.w)}</p>`:""}${g.o?`<p><b>끊기면</b> ${esc(g.o)}</p>`:""}${ph(g,t)}
-   <div class="glbtn"><button type="button" class="btn pri" data-glopen="${esc(g.id)}">📖 자세히</button><button type="button" class="btn" data-glfind="${esc(t)}">같은 글자 모두 표시</button></div></div>`;
+  const kd=gKind(g);let wireTxt="";if(kd==="wire"){let nb=null;try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);if(w)nb=nearDev(ws,w)}catch(e){}
+   wireTxt=`<p><b>${esc(t)}</b>번 선 — ${nb&&nb.length>1?`<b>${esc(nb[0])}</b>와(과) <b>${esc(nb[1])}</b> 사이를 잇는 전선입니다.`:nb?`<b>${esc(nb[0])}</b>에 이어진 전선입니다.`:"이 자리 앞뒤 부품 사이를 잇는 한 구간의 전선입니다."} 도면에서 ${esc(t)} 표시가 있는 곳은 모두 이 선과 같은 점이라, 어디서 재도 전압이 같아야 합니다.</p>`}
+  const oLb=kd==="sw"?"스위치 작동 시":"역할";
+  let sTxt=noEx(g.s),wTxt=noEx(g.w);
+  if(kd==="cn"){const m=t.match(/^(CN[A-Z0-9_]*?)-(\d+[A-Z]?)$/);if(m){const nm=m[1].replace(/^CN_?/,"")||m[1];sTxt=`${m[1]} 커넥터의 ${m[2]}번 핀입니다.`}}
+  if(kd==="tb"){const m=t.match(/^(WTB|TBM[A-D]|TB)-?(\d+[A-Z]?)?$/);const TBW={WTB:"승강로 배선 단자대(티센)",TBMA:"제어반 주단자대(현대)",TBMB:"승강로·피트 단자대(현대)",TBMC:"MRL 원격 제어반 단자대(현대)",TBMD:"카 브레이크·도어 단자대(현대)",TB:"단자대"};
+   if(m){sTxt=`${TBW[m[1]]||"단자대"}${m[2]?`의 ${m[2]}번 단자`:""}입니다. 전선을 나사로 물려 잇는 곳이라 이 번호 단자에서 구간을 나눠 잴 수 있습니다.`;wTxt=TBW[m[1]]||wTxt}}
+  p.innerHTML=`<div class="gphd"><b>${kd==="wire"?"선번호 "+esc(t):kd==="tb"||kd==="cn"?esc(t):esc(g.n)}</b> <span class="glkd k-${kd}">${KLB[kd]}</span><span class="glmk ${g.mk}">${MK[g.mk]||""}</span><button type="button" class="btn gpx" aria-label="닫기">✕</button></div>
+   <div class="gpbd">${kd==="wire"?wireTxt:`<p>${esc(sTxt)}</p>`}${SYM[kd]?`<p class="glsym">${esc(SYM[kd])}</p>`:""}${kd==="wire"?"":at}${kd!=="wire"&&wTxt?`<p><b>위치</b> ${esc(wTxt)}</p>`:""}${kd!=="wire"&&noEx(g.o)?`<p><b>${oLb}</b> ${esc(noEx(g.o))}</p>`:""}${kd==="wire"?"":ph(g,t)}
+   <div class="glbtn">${kd==="wire"?"":`<button type="button" class="btn pri" data-glopen="${esc(g.id)}">📖 자세히</button>`}<button type="button" class="btn" data-glfind="${esc(t)}">같은 ${kd==="wire"?"번호":"글자"} 모두 표시</button></div>
+   <div class="glleg"><span><i class="k-sw"></i>스위치</span><span><i class="k-tb"></i>단자대</span><span><i class="k-cn"></i>커넥터</span><span><i class="k-wire"></i>선번호</span></div></div>`;
   p.hidden=false;const r=b.getBoundingClientRect(),pw=Math.min(360,innerWidth-16);p.style.width=pw+"px";const ph2=p.offsetHeight;
   let l=r.right+8;if(l+pw>innerWidth-8)l=r.left-pw-8;if(l<8)l=Math.max(8,Math.min(innerWidth-pw-8,r.left));let tp=r.top;if(tp+ph2>innerHeight-8)tp=innerHeight-ph2-8;if(tp<8)tp=8;
   if(innerWidth<600){l=8;tp=Math.max(8,innerHeight-ph2-8)}p.style.left=l+"px";p.style.top=tp+"px";p.style.maxHeight=Math.max(220,innerHeight-tp-8)+"px"}
@@ -4719,8 +4762,13 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.98",d:"2026.12.21",groups:[
+ const UPD={v:"v11.99",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["매뉴얼 내용 바로 보기","매뉴얼을 열면 항목별 목차 대신 쪽 내용이 바로 펼쳐집니다(내려가면 다음 항목이 차례로 열림). 다른 매뉴얼은 화면 왼쪽 파란 ☰ 다른 매뉴얼 탭을 누르면 목록이 옆에서 나와서 바로 고를 수 있습니다."],
+   ["TOP 버튼","화면을 많이 내리면 오른쪽 아래에 ▲TOP 버튼이 나옵니다. 누르면 맨 위로 바로 올라갑니다."],
+   ["도면 글자 종류별 색","도면 위 점선 표시를 종류별 색으로 나눴습니다. 파랑 = 스위치, 초록 = 단자대(WTB·TBMB 등), 보라 = 커넥터(CN_S1-1 등), 주황 = 선번호. 설명 창에는 도면 기호 모양, 위치, 스위치 작동 시 일어나는 일을 보여 주고, 선번호는 어느 부품 사이 선인지 알려 줍니다."],
+   ["크게 보기 설명 창 고침","도면 크게 보기에서 글자를 눌러도 설명 창이 안 뜨던 문제를 고쳤습니다. 확대하면 손바닥 커서로 끌어서 옮길 수 있습니다."],
+   ["에러 검색 예시 기종별로","에러코드 화면에서 TK IMS·CPIK·DY, 현대·오티스 기종 등을 고르면 검색칸 예시가 그 기종의 실제 코드와 증상으로 바뀝니다."],
    ["도면 손바닥으로 끌어 옮기기","도면을 확대하면 마우스 커서가 손바닥 모양으로 바뀌고, 누른 채 끌면 도면이 따라 움직입니다. 살짝 누르면 지금처럼 글자 설명이 뜹니다."],
    ["도면 쪽 그림 목록","도면 보기 아래에 쪽마다 작은 그림이 한 줄로 나옵니다. 마우스로 끌거나 손가락으로 밀어서 넘기고(마우스 휠도 됨), 그림을 누르면 그 쪽으로 바로 갑니다. 지금 보는 쪽은 주황 테두리. 🖼 목록 버튼으로 숨기기·보이기. 모든 도면에 적용."],
    ["용어 사진 올리기","설명 창의 📷 사진 올리기로 현장 부품 사진을 올릴 수 있습니다. 대표님 승인 후 모든 사람에게 보입니다."],
@@ -4773,6 +4821,47 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  addEventListener("click",e=>{if(moved&&SC.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
  SC.addEventListener("dragstart",e=>{if(can())e.preventDefault()});
  mark()}}
+
+/* v11.99: 문서 열면 왼쪽 문서 목록은 슬라이드창(☰ 다른 매뉴얼), 항목별 목차 대신 내용이 바로 펼쳐짐 */
+{const G=()=>document.querySelector("#v-lib .lgrid");const gd=G();if(gd){const col=gd.firstElementChild;
+ document.body.insertAdjacentHTML("beforeend",'<button type="button" id="ldrtab" hidden aria-label="다른 매뉴얼·도면 목록 열기">☰ 다른 매뉴얼</button><div id="ldrbg" hidden></div>');
+ const tab=document.getElementById("ldrtab"),bg=document.getElementById("ldrbg");
+ if(col&&!col.querySelector(".ldrhd"))col.insertAdjacentHTML("afterbegin",'<div class="ldrhd">📚 다른 매뉴얼·도면 <button type="button" id="ldrx" aria-label="닫기">✕</button></div>');
+ const hd=col&&col.querySelector(".ldrhd");
+ const libOn=()=>{const v=document.getElementById("v-lib");return v&&!v.hidden&&v.offsetParent!==null};
+ const sync=()=>{const on=gd.classList.contains("ldocopen")&&libOn();if(on&&!gd.classList.contains("lwide"))gd.classList.add("lwide");tab.hidden=!on||gd.classList.contains("ldrw");bg.hidden=!(on&&gd.classList.contains("ldrw"));if(hd)hd.style.display=gd.classList.contains("ldocopen")?"":"none";if(!gd.classList.contains("ldocopen")&&gd.classList.contains("ldrw"))gd.classList.remove("ldrw")};
+ const open=()=>{gd.classList.add("ldrw");sync();const c=col.querySelector(".ldoc.on,.ldoc.sel,.ldoc[aria-current]");if(c)c.scrollIntoView({block:"center"})};
+ const close=()=>{gd.classList.remove("ldrw");sync()};
+ new MutationObserver(sync).observe(gd,{attributes:true,attributeFilter:["class"]});
+ {const v=document.getElementById("v-lib");if(v)new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:["hidden","class","style"]})}
+ setInterval(sync,1500);
+ tab.addEventListener("click",open);bg.addEventListener("click",close);
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ldrx")){close();return}
+  if(gd.classList.contains("ldrw")&&e.target.closest&&e.target.closest("#ldocs .ldoc")&&!e.target.closest(".fst")){setTimeout(()=>{close();const p=document.getElementById("lpg");if(p)p.scrollIntoView({block:"start"})},80)}});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&gd.classList.contains("ldrw"))close()});
+ /* 항목 자동 펼치기: 화면 가까이 오면 열어서 내용 채움 */
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const d=x.target;io.unobserve(d);if(!d.open)d.open=true}}),{rootMargin:"900px 0px"});
+ const lp=document.getElementById("lpg");
+ const auto=()=>{if(!lp)return;lp.querySelectorAll(".fslist>details.fsec:not([data-ao])").forEach(d=>{d.dataset.ao=1;io.observe(d)});
+  const h=lp.querySelector(".fhead>b");if(h&&/항목별 목차/.test(h.textContent))h.textContent=h.textContent.replace("📑 항목별 목차","📄 내용").replace(/개$/,"개 항목")};
+ if(lp)new MutationObserver(()=>{clearTimeout(auto.t);auto.t=setTimeout(auto,60)}).observe(lp,{childList:true,subtree:true});
+ sync()}}
+
+/* v11.99: 맨 위로(TOP) 버튼 */
+{document.body.insertAdjacentHTML("beforeend",'<button type="button" id="ektop" aria-label="맨 위로"><b>▲</b>TOP</button>');const T=document.getElementById("ektop");
+ const upd=()=>T.classList.toggle("on",(scrollY||document.documentElement.scrollTop)>500);addEventListener("scroll",upd,{passive:true});upd();
+ T.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))}
+/* v11.99: 에러코드 검색칸 예시를 지금 고른 제조사·기종 목록의 실제 코드·증상으로 */
+{const Q=document.getElementById("q"),LS=document.getElementById("list"),P0=Q?Q.placeholder:"";
+ const STOP=new Set(["에러","오류","이상","신호","발생","확인","경우","상태","불량","감지","동작","검출","통신","입력","출력","장치","기판","정지","고장"]);
+ const pick=()=>{try{if(!Q||!LS||Q.value.trim())return;const its=[...LS.querySelectorAll(".item")];if(!its.length)return;
+  const cs=[...new Set(its.map(i=>((i.querySelector(".code")||{}).textContent||"").trim()).filter(c=>c&&c.length<=8&&!/\s/.test(c)))];
+  const ex=[];if(cs.length)ex.push(cs[Math.min(cs.length-1,1)]);if(cs.length>2){const b=cs[Math.floor(cs.length*0.55)];if(!ex.includes(b))ex.push(b)}
+  const cnt={};its.forEach(i=>{const t=((i.querySelector("b")||{}).textContent||"");(t.match(/[가-힣]{2,4}/g)||[]).forEach(w=>{if(!STOP.has(w))cnt[w]=(cnt[w]||0)+1})});
+  const kw=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0];if(kw)ex.push(kw);
+  Q.placeholder=ex.length?`코드·증상 (예: ${ex.join(", ")})`:P0}catch(e){}};
+ if(LS)new MutationObserver(()=>{clearTimeout(pick.t);pick.t=setTimeout(pick,60)}).observe(LS,{childList:true});
+ setTimeout(pick,1500)}
 </script>
 
 </body></html>
