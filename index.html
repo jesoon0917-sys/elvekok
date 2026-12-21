@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.31</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.32</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1961,7 +1961,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.31";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.32";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -3301,15 +3301,18 @@ function libFind(raw){const out={mdl:"",ht:[],res:[],terms:[],docs:new Set(),tri
 async function libGo(id,p){const d=DOCBY[id];if(!d)return;if(d.m!==lmk||(lkd&&d.k!==lkd)||(lacd&&acdGen(d)!==lacd)){lmk=d.m;lmd="";lkd="";lacd="";await renderLib()}openLibDoc(id);setTimeout(()=>{const row=[...document.querySelectorAll("#lpg .lrow")].find(r=>r.querySelector(".pp").textContent===p+"쪽");if(row){row.open=true;row.classList.add("hit");row.scrollIntoView({block:"center",behavior:"smooth"})}},60)}
 function libIdx(){if(PAGES&&!PBY){PBY={};for(const p of PAGES)(PBY[p.d]||(PBY[p.d]=[])).push(p);for(const k in PBY)PBY[k].sort((a,b)=>a.p-b.p)}
   if(DVIDX&&!DVBY){DVBY={};for(const k in DVIDX){const d=k.split("|")[0];DVBY[d]=(DVBY[d]||0)+1}}}
-async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);
+/* v12.32 자료실 기종: 현대 ST1·ST2·ST3은 버튼 하나(ST123)로 묶음 */
+window.ekLibG=d=>{const g=d.g||[];if(!g.some(x=>x==="ST1"||x==="ST2"||x==="ST3"))return g;const o=[];g.forEach(x=>{const y=(x==="ST1"||x==="ST2"||x==="ST3")?"ST123":x;if(!o.includes(y))o.push(y)});return o};
+window.ekLibHas=(d,m)=>window.ekLibG(d).includes(m);
+async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);if(lmd==="ST1"||lmd==="ST2"||lmd==="ST3")lmd="ST123";
   $("#lmk").innerHTML=LMK.map(([k,n])=>`<option value="${k}"${k===lmk?" selected":""}>${esc(n)} (${DOCS.filter(d=>d.m===k).length})</option>`).join("");
-  const cnt={};mkDocs.forEach(d=>(d.g.length?d.g:["기타"]).forEach(g=>cnt[g]=(cnt[g]||0)+1));
-  const ms=Object.keys(cnt).sort((a,b)=>{const ia=MODELS.findIndex(m=>m[0]===a),ib=MODELS.findIndex(m=>m[0]===b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  const cnt={};mkDocs.forEach(d=>(d.g.length?window.ekLibG(d):["기타"]).forEach(g=>cnt[g]=(cnt[g]||0)+1));
+  const ms=Object.keys(cnt).sort((a,b)=>{const ia=MODELS.findIndex(m=>m[0]===(a==="ST123"?"ST1":a)),ib=MODELS.findIndex(m=>m[0]===(b==="ST123"?"ST1":b));return (ia<0?99:ia)-(ib<0?99:ib)});
   /* v10.4: 위 제조사 버튼과 겹치는 분류는 숨김 — 이 제조사 기종만, 제조사 이름은 떼고 보여줌 */
   const MKOF=m=>/^DR:/.test(m)?"door":/^AR:/.test(m)?"ard":/^CL:/.test(m)?"call":/^ESC-/.test(m)?"esc":/^TK-/.test(m)?"tk":/^(ST\d|WB|GT|HD-)/.test(m)?"hd":/^(SIGMA|ACD|DI)$/.test(m)?"ot":"etc";
   const ms2=ms.filter(m=>m==="기타"||MKOF(m)===lmk);
   if(lmd&&(!cnt[lmd]||!ms2.includes(lmd)))lmd="";
-  const MSH={"TK-CL":"CL70·75·벨리노·마론","ESC-TK":"TK (벨리노·오리노코·마론·CL70·75)","TK-IMS":"TAK","SMALL":"기타 자료","AS380":"구일"};const mshort=m=>m==="기타"?"기종 미분류":/^(DR|AR|CL):/.test(m)?m.slice(3):MSH[m]?MSH[m]:!MODELS.some(z=>z[0]===m)?m:mlabel(m).replace(/ \(.*\)/,"").replace(/^(티센크루프|티센|동양|현대|오티스|중소기업|중소|누리앤지)\s+/,"");
+  const MSH={"TK-CL":"CL70·75·벨리노·마론","ESC-TK":"TK (벨리노·오리노코·마론·CL70·75)","TK-IMS":"TAK","SMALL":"기타 자료","AS380":"구일","ST123":"ST1·2·3"};const mshort=m=>m==="기타"?"기종 미분류":/^(DR|AR|CL):/.test(m)?m.slice(3):MSH[m]?MSH[m]:!MODELS.some(z=>z[0]===m)?m:mlabel(m).replace(/ \(.*\)/,"").replace(/^(티센크루프|티센|동양|현대|오티스|중소기업|중소|누리앤지)\s+/,"");
   {const sel=$("#lmd");sel.hidden=!ms2.some(m=>m!=="기타");sel.innerHTML=`<option value="">기종 전체 (${ms2.length})</option>`+ms2.map(m=>`<option value="${esc(m)}"${m===lmd?" selected":""}>${esc(mshort(m))} (${cnt[m]})</option>`).join("");$("#lsub").innerHTML=""}
   if(!(lmk==="ot"&&lmd==="ACD"))lacd="";
   if(lmk==="ot"&&lmd==="ACD"){const ac={};mkDocs.filter(d=>d.g.includes("ACD")).forEach(d=>{const g=acdGen(d);ac[g]=(ac[g]||0)+1});if(lacd&&!ac[lacd])lacd="";
@@ -3317,7 +3320,7 @@ async function renderLib(){const mkDocs=DOCS.filter(d=>d.m===lmk);
   if(lmk==="etc"&&lmd==="AS380")$("#lsub").innerHTML=`<span>구일 ›</span><button type="button" aria-pressed="true">AS380<i>${cnt.AS380||0}</i></button>`;
   const q=$("#lq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const ko={"도면":0,"에러집":1,"매뉴얼":2};
-  const KD=[["","전체"],["도면","회로도·도면"],["매뉴얼","매뉴얼"],["에러집","에러집"]];const base=mkDocs.filter(d=>(!lmd||(lmd==="기타"?!d.g.length:d.g.includes(lmd)))&&(!lacd||acdGen(d)===lacd));
+  const KD=[["","전체"],["도면","회로도·도면"],["매뉴얼","매뉴얼"],["에러집","에러집"]];const base=mkDocs.filter(d=>(!lmd||(lmd==="기타"?!d.g.length:window.ekLibHas(d,lmd)))&&(!lacd||acdGen(d)===lacd));
   $("#lkind").innerHTML=KD.map(([k,n])=>`<button type="button" data-lkd="${k}" aria-pressed="${k===lkd}">${n}<i>${k?base.filter(d=>d.k===k).length:base.length}</i></button>`).join("");
   await Promise.all([loadPages(),loadDV()]);libIdx();const LF=libFind($("#lq").value);
   let r=(q.length&&window._ekScope?[...base,...DOCS.filter(d=>d.m!==lmk&&window._ekScope(d,lmk))]:base).filter(d=>(!lkd||d.k===lkd)&&(q.every(t=>norm(d.n+" "+d.f).includes(norm(t)))||LF.docs.has(d.id)));
@@ -3713,7 +3716,7 @@ function glossHtml(list){const seen=new Set(),out=[];for(let t of list){t=String
   if(e.target.closest&&e.target.closest(".favgo")){e.preventDefault();showFav();return}
   const tk=e.target.closest&&e.target.closest("[data-stk]");if(tk){const L=[...document.querySelectorAll("#lpg .sec")];const sel=tk.getAttribute("aria-pressed")!=="true";document.querySelectorAll("#lpg [data-stk]").forEach(b=>b.setAttribute("aria-pressed",sel&&b===tk));L.forEach(d=>{const lab=d.querySelector(".stt b").textContent;d.hidden=sel&&lab!==tk.textContent.replace(/\s*\d+쪽$/,"").trim()})}},true);
  /* 검색: 찾은 쪽을 문서별 주제 묶음으로 모아서 보여줌 */
- const inSel=id=>{const d=DOCBY&&DOCBY[id];if(!d)return false;if(d.m!==lmk)return !!(window._ekScope&&window._ekScope(d,lmk)&&d.m!==lmk&&(!lkd||d.k===lkd));if(lmd&&!(lmd==="기타"?!d.g.length:d.g.includes(lmd)))return false;if(lkd&&d.k!==lkd)return false;return true};libFind.sel=inSel;
+ const inSel=id=>{const d=DOCBY&&DOCBY[id];if(!d)return false;if(d.m!==lmk)return !!(window._ekScope&&window._ekScope(d,lmk)&&d.m!==lmk&&(!lkd||d.k===lkd));if(lmd&&!(lmd==="기타"?!d.g.length:window.ekLibHas(d,lmd)))return false;if(lkd&&d.k!==lkd)return false;return true};libFind.sel=inSel;
  const deco=()=>{const H=$("#lhits"),grid=document.querySelector("#v-lib .lgrid");const box=H&&H.querySelector(".lhits");const qv=($("#lq")||{}).value||"";if(grid)grid.classList.toggle("lsrch",!!(box&&qv.trim()));if(!box)return;
   const hits=[...box.querySelectorAll("button.lhit")].map(b=>({id:b.dataset.lhit,p:+b.dataset.lhp})).filter(h=>inSel(h.id));
   const groups=[],gi={};hits.forEach(h=>{const d=DOCBY[h.id];if(d.k==="에러집"){const k=h.id+"|"+h.p+"-"+h.p;if(!gi[k]){gi[k]={id:h.id,s:{k:"err",a:h.p,b:h.p,ps:[],img:((MIMG&&MIMG[h.id+"|"+h.p])||[]).map(mF),h:""},n:0};groups.push(gi[k])}gi[k].n++;return}const s=secs(h.id).find(x=>h.p>=x.a&&h.p<=x.b);if(!s)return;const k=sk(h.id,s);if(!gi[k]){gi[k]={id:h.id,s,n:0};groups.push(gi[k])}gi[k].n++});
@@ -5029,7 +5032,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  {const P=document.querySelector("#v-lib .ekpick"),QF=$("#qfind_lib"),LQ=$("#lq");
   if(P&&QF&&LQ){const QI=QF.querySelector(".qfin"),QL=QF.querySelector(".qflist");
    window._ekScope=()=>false;
-   const inCat=d=>!!d&&d.m===lmk&&(!lmd||(lmd==="기타"?!d.g.length:d.g.includes(lmd)))&&(!lacd||acdGen(d)===lacd)&&(!lkd||d.k===lkd);
+   const inCat=d=>!!d&&d.m===lmk&&(!lmd||(lmd==="기타"?!d.g.length:window.ekLibHas(d,lmd)))&&(!lacd||acdGen(d)===lacd)&&(!lkd||d.k===lkd);
    const MKN={};LMK.forEach(([k,n])=>MKN[k]=n);
    const upd=()=>{const ok=P.classList.contains("ok");QF.hidden=!ok&&!LQ.value.trim();
     if(QI){const md=$("#lmd"),o=md&&md.selectedOptions[0];const mn=lmd&&o?o.textContent.replace(/\s*\(\d+\)\s*$/,""):"";QI.placeholder=`${MKN[lmk]||""}${mn?" · "+mn:""} 안에서 찾기 (문서 이름·내용)`}};
@@ -5234,8 +5237,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.31",d:"2026.12.21",groups:[
+ const UPD={v:"v12.32",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["자료실 현대 ST1·2·3 버튼 하나로","매뉴얼·도면 화면에서 현대 기종 ST1·ST2·ST3이 따로 있던 버튼을 에러코드 화면처럼 'ST1·2·3' 버튼 하나로 묶었습니다. 누르면 세 기종 자료가 함께 나옵니다."],
    ["도면 쪽 그림 목록 다시 보이게","도면 아래 작은 쪽 그림 목록(슬라이드)이 '목록' 버튼으로 꺼진 채 남아 있던 것을 다시 켰습니다. 버튼 글자가 '목록 숨기기'·'목록 보기'로 바뀌고, 꺼져 있으면 도면 맨 아래에 '▲ 쪽 그림 목록 보기' 줄이 나와 한 번 누르면 다시 보입니다."],
    ["에러코드 화면 제조사·기종도 펼친 버튼으로","에러코드 화면 위쪽 제조사·기종 고르는 칸을 매뉴얼·도면 화면과 같은 모양으로 바꿨습니다. ① 제조사 ② 기종이 단계마다 칸으로 나뉘고, 왼쪽에 제목, 오른쪽에 버튼이 옆으로 스크롤 없이 모두 펼쳐져 보이며 버튼마다 에러 개수가 나옵니다."],
    ["도면 퓨즈와 정격 같이 읽기","TK 신형 -F2(3A pico)·-F3(1/2A pico)·-F12(10A MDA), 오티스 FS1~FS10(D110 6A 등), 현대 F2 (3A, 250V)처럼 퓨즈 이름과 정격을 한 덩어리로 읽습니다. 정격이 이름 옆·아래·위 어디에 있어도 가장 가까운 퓨즈에 붙이고, pico(작은 리드선 퓨즈)·MDA(지연형)·D110(110V 라인용) 같은 퓨즈 종류도 설명합니다."],
