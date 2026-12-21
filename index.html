@@ -2772,12 +2772,17 @@ async function lineMask(img,id){if(TRC[id])return TRC[id];if(!img.complete||!img
   const W=img.naturalWidth,H=img.naturalHeight;if(!W)return null;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0);
   const d=g.getImageData(0,0,W,H).data,N=W*H,B=new Uint8Array(N);for(let i=0,j=0;i<N;i++,j+=4)B[i]=d[j]<128?1:0;
   const RL=Math.max(24,W/110|0),L=new Uint8Array(N);
-  /* v12.23: 점선·일점쇄선 사각 박스(옵션·T-CABLE·보드 표시)는 전선이 아니므로 빼기 — 같은 줄에서 짧은 틈(G) 사이로 짧은 토막(RL~3RL)이 3개 이상 이어지면 점선으로 봄 */
-  const G=Math.max(5,W/250|0),lineRuns=(len,at,put)=>{const S=[],E=[];let st=-1;for(let x=0;x<=len;x++){const b=x<len&&at(x);if(b){if(st<0)st=x}else if(st>=0){S.push(st);E.push(x);st=-1}}
+  /* v12.24: 쇄선(ITEM OUTLINE·OPTION LINE — 긴 토막+점, 옵션·T-CABLE·보드 테두리)은 전선이 아니라 빼고, 짧은 점선(FIELD WIRING — 같은 길이 짧은 토막이 촘촘히)은 현장 전선이라 이어서 넣기.
+     쇄선 = 같은 줄에서 짧은 틈(G) 사이로 RL~3RL 토막이 3개 이상. 현장 점선 = 5~RL 길이 비슷한 토막 5개 이상, 각 토막이 가는 선(수직 두께 7px 이하, 글자 획 아님) */
+  const G=Math.max(5,W/250|0),thin=(perp,a,b)=>{for(let x=a;x<b;x++){let n=1;for(let d=-1;perp(x,d)&&n<=7;d--)n++;for(let d=1;perp(x,d)&&n<=7;d++)n++;if(n>7)return false}return true},
+   lineRuns=(len,at,put,perp)=>{const S=[],E=[];let st=-1;for(let x=0;x<=len;x++){const b=x<len&&at(x);if(b){if(st<0)st=x}else if(st>=0){S.push(st);E.push(x);st=-1}}
    for(let i=0;i<S.length;){let j=i;while(j+1<S.length&&S[j+1]-E[j]<=G)j++;let sh=0;for(let k=i;k<=j;k++){const l=E[k]-S[k];if(l>=RL&&l<3*RL)sh++}const dz=sh>=3;
-    for(let k=i;k<=j;k++){const l=E[k]-S[k];if(l>=RL&&!(dz&&l<3*RL))put(S[k],E[k])}i=j+1}};
-  for(let y=0;y<H;y++){const o=y*W;lineRuns(W,x=>B[o+x],(a,b)=>L.fill(1,o+a,o+b))}
-  for(let x=0;x<W;x++)lineRuns(H,y=>B[y*W+x],(a,b)=>{for(let k=a;k<b;k++)L[k*W+x]=1});
+    for(let k=i;k<=j;k++){const l=E[k]-S[k];if(l>=RL&&!(dz&&l<3*RL))put(S[k],E[k])}
+    for(let k=i;k<=j;){let m=k;const lk=E[k]-S[k],ok=q=>{const l=E[q]-S[q];return l>=5&&l<RL&&Math.abs(l-lk)<=3&&thin(perp,S[q],E[q])};
+     if(ok(k))while(m+1<=j&&ok(m+1))m++;if(m-k>=4)put(k>i?E[k-1]:S[k],m<j?S[m+1]:E[m]);k=m+1}
+    i=j+1}};
+  for(let y=0;y<H;y++){const o=y*W;lineRuns(W,x=>B[o+x],(a,b)=>L.fill(1,o+a,o+b),(x,d)=>{const yy=y+d;return yy>=0&&yy<H&&B[yy*W+x]})}
+  for(let x=0;x<W;x++)lineRuns(H,y=>B[y*W+x],(a,b)=>{for(let k=a;k<b;k++)L[k*W+x]=1},(y,d)=>{const xx=x+d;return xx>=0&&xx<W&&B[y*W+xx]});
   const keys=Object.keys(TRC);if(keys.length>3)delete TRC[keys[0]];return TRC[id]={L,W,H}}
 function bfs(M,vis,start,cap){const {L,W,H}=M;const comp=[start];vis[start]=1;let a=W,bx=0,c=H,dd=0;
   for(let q=0;q<comp.length&&comp.length<cap;q++){const i=comp[q],x=i%W,y=(i/W)|0;if(x<a)a=x;if(x>bx)bx=x;if(y<c)c=y;if(y>dd)dd=y;
@@ -5103,7 +5108,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
  const UPD={v:"v12.24",d:"2026.12.21",groups:[
   ["new","새로 추가",[
    ["도면 검색: 찾은 글자만 테두리","도면에서 P110을 찾으면 P110에만 테두리가 생깁니다(전에는 N110·P110F까지 함께 표시). 둘 다 보려면 'DC110'으로 찾으세요. A220·B220도 같아요."],
-   ["라인 그리기: 점선 박스는 빼기","옵션·T-CABLE·보드에 꽂는 곳을 뜻하는 점선 사각 박스를 전선으로 잘못 따라 그리던 것을 고쳤습니다. 이제 실선 전선만 따라갑니다."],
+   ["라인 그리기: 점선 박스는 빼기","부품 테두리·옵션 범위를 뜻하는 쇄선(긴 선과 점이 번갈아 나오는 선) 박스는 이제 따라 그리지 않습니다. 대신 현장에서 까는 전선(FIELD WIRING, T-CABLE)의 짧은 점선은 전선으로 이어서 따라갑니다."],
    ["제조사·기종 버튼으로 펼쳐 두기","매뉴얼·도면 화면에서 드롭다운을 열 필요 없이 ① 제조사 ② 기종 ③ 자료 종류가 순서대로 한 줄씩, 버튼으로 가로로 펼쳐져 있습니다. 누르면 바로 다음 단계로 넘어갑니다."],
    ["설명 바로 고치기","도면 설명 창의 [✏️ 설명 수정요청]을 누르면 그 자리에서 설명 글이 고칠 수 있는 칸으로 바뀝니다. 고치고 [적용]을 누르면 바로 반영돼요(크게 보기에서 버튼을 눌러도 창이 안 뜨던 문제 고침)."],
    ["자료실 검색은 고른 기종 안에서만","매뉴얼·도면 화면의 검색칸은 제조사와 기종을 고른 뒤에 나타나고, 고른 제조사·기종(자료 종류를 골랐으면 그 종류까지) 안에서만 찾습니다."],
