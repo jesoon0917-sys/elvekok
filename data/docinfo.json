@@ -1,0 +1,438 @@
+{
+"_note": "도면 문서 앞쪽 정보(약어표·목차표)를 사람이 옮겨 적은 것. match: dvidx t(쪽 글자)에 들어 있는 도면번호로 같은 계열 문서에 적용",
+"sets": [
+{
+"name": "현대 WB 계열 (HE0005xx, WBST1·WBLX1·WBSS1·WBSS2)",
+"match": "HE0005",
+"src": "WBVF 표준회로도 파트1 · 1~2쪽 목차표, 9쪽 ABBREVIATION TABLE",
+"abbr": {
+"MC2": [
+"MAGNETIC CONTRACTOR (MOTORING POWER)",
+"모터 전원 접촉기"
+],
+"BKA": [
+"MAGNETIC CONTRACTOR (BRAKE POWER)",
+"브레이크 전원 접촉기"
+],
+"MC0": [
+"MAGNETIC CONTRACTOR (3φ INPUT POWER)",
+"3상 입력 전원 접촉기"
+],
+"ELDX": [
+"MAGNETIC CONTRACTOR (3φ INPUT POWER)",
+"3상 입력 전원 접촉기"
+],
+"NFB1": [
+"CIRCUIT BREAKER (3φ INPUT POWER)",
+"3상 입력 전원 차단기"
+],
+"NFB2": [
+"CIRCUIT BREAKER (CAR LIGHT, CAR FAN)",
+"카 조명·카 팬 차단기"
+],
+"ELCB": [
+"EARTH LEAKAGE CIRCUIT BREAKER (HOIST LAMP)",
+"승강로 조명 누전 차단기"
+],
+"RE1": [
+"POWER RELAY (BRAKE POWER)",
+"브레이크 전원 파워 릴레이"
+],
+"SA": [
+"RELAY (MONITORING SAFETY CHAIN)",
+"안전라인 감시 릴레이"
+],
+"DS": [
+"RELAY (LANDING DOOR)",
+"승강장 도어 릴레이"
+],
+"GS": [
+"RELAY (CAR DOOR)",
+"카 도어 릴레이"
+],
+"DZX1": [
+"RELAY (DOOR ZONE)",
+"도어존 릴레이"
+],
+"DZX2": [
+"RELAY (DOOR ZONE)",
+"도어존 릴레이"
+],
+"IFAN": [
+"RELAY (INVERTER FAN, CP FAN)",
+"인버터 팬·제어반(CP) 팬 릴레이"
+],
+"FR": [
+"RELAY (HOIST LAMP FOR FIRE)",
+"화재 시 승강로 조명 릴레이"
+],
+"FRU": [
+"RELAY (HOIST LAMP FOR FIRE)",
+"화재 시 승강로 조명 릴레이"
+],
+"FRC": [
+"RELAY (HOIST LAMP FOR FIRE)",
+"화재 시 승강로 조명 릴레이"
+],
+"INV": [
+"INVERTER FOR MOTORING",
+"모터 구동 인버터"
+],
+"MAIN": [
+"MAIN B'd — SYSTEM INVERTER BOARD",
+"메인 보드(시스템·인버터 제어)"
+],
+"VCON": [
+"VCON B'd — VOLTAGE CONTROL BOARD FOR BRAKE, P110",
+"브레이크·P110 전압 제어 보드"
+],
+"SAF": [
+"SAF B'd — SAFETY BOARD",
+"안전 보드"
+],
+"COP": [
+"COP B'd — CAR OPERATION BOARD",
+"카 조작반 보드"
+],
+"EMPS": [
+"EMPS B'd — SUPPLY EMERGENCY POWER FOR LAMP",
+"정전 시 조명 비상전원 보드"
+],
+"EBP100A": [
+"EBP100A B'd — SUPPLY EMERGENCY POWER FOR BRAKE RELEASE",
+"정전 시 브레이크 개방 비상전원 보드"
+],
+"HIP": [
+"HIP B'd — HALL POSITION INDICATOR BOARD",
+"승강장 위치 표시기 보드"
+],
+"HPI": [
+"HPI B'd — HALL POSITION INDICATOR BOARD",
+"승강장 위치 표시기 보드"
+],
+"ESCP": [
+"EMERGENCY STOP SWITCH (C/P)",
+"제어반 비상정지 스위치"
+],
+"ESTS2": [
+"EMERGENCY STOP SWITCH (PIT)",
+"피트 비상정지 스위치"
+],
+"ESON": [
+"EMERGENCY STOP SWITCH (CAR TOP)",
+"카 상부 비상정지 스위치"
+],
+"ESIN": [
+"EMERGENCY STOP SWITCH (IN CAR)",
+"카 안 비상정지 스위치"
+],
+"BKAS": [
+"LIMIT SWITCH (BRAKE RELEASE CONFORM)",
+"브레이크 개방 확인 리미트 스위치"
+],
+"BKBS": [
+"LIMIT SWITCH (BRAKE RELEASE CONFORM)",
+"브레이크 개방 확인 리미트 스위치"
+],
+"BUF": [
+"LIMIT SWITCH (BUFFER)",
+"완충기 스위치"
+],
+"GOV": [
+"LIMIT SWITCH (GOVERNOR)",
+"조속기 스위치"
+],
+"GOVT": [
+"LIMIT SWITCH (GOVERNOR ROPE TENSION)",
+"조속기 로프 텐션 스위치"
+],
+"UFL": [
+"LIMIT SWITCH (UPPER FINAL LIMIT)",
+"최상층 파이널 리미트 스위치"
+],
+"DFL": [
+"LIMIT SWITCH (LOWER FINAL LIMIT)",
+"최하층 파이널 리미트 스위치"
+],
+"SAFT": [
+"LIMIT SWITCH (SAFETY DEVICE)",
+"비상정지장치(세이프티) 스위치"
+],
+"COMPEN": [
+"LIMIT SWITCH (COMPEN SHEAVE)",
+"보상 시브 스위치"
+],
+"EXIT": [
+"LIMIT SWITCH (CAR EMERGENCY EXIT DOOR)",
+"카 비상구출구 스위치"
+],
+"TWS": [
+"LIMIT SWITCH (TM WHEEL)",
+"권상기(TM) 휠 스위치"
+],
+"EMLD": [
+"LIMIT SWITCH (EMERGENCY LADDER IN CAR)",
+"카 안 비상 사다리 스위치"
+],
+"INT": [
+"LIMIT SWITCH (LANDING DOOR)",
+"승강장 도어 스위치(인터록)"
+],
+"GS1": [
+"LIMIT SWITCH (CAR DOOR)",
+"카 도어 스위치"
+],
+"GS2": [
+"LIMIT SWITCH (CAR DOOR)",
+"카 도어 스위치"
+],
+"CCS": [
+"LIMIT SWITCH (COMPEN CHAIN)",
+"보상 체인 스위치"
+],
+"PS1": [
+"POWER SUPPLY (SYSTEM 24VDC)",
+"시스템 24V 직류 전원장치"
+],
+"PS2": [
+"BACK-UP POWER SUPPLY (OVER 30 FLOORS)",
+"백업 전원장치(30층 초과)"
+]
+},
+"col": {
+"1A": [
+"POWER",
+"WBST1, WBLX1"
+],
+"1B": [
+"POWER (MRL)",
+"WBSS1, WBSS2"
+],
+"1C": [
+"POWER",
+"WBST1, WBLX1 (OVERSEA EN A3)"
+],
+"1D": [
+"POWER (MRL)",
+"WBSS1, WBSS2 (OVERSEA EN A3)"
+],
+"2A": [
+"CONTROL BUILDING POWER",
+"WBST1, WBLX1"
+],
+"2B": [
+"CONTROL BUILDING POWER (MRL)",
+"WBSS1, WBSS2"
+],
+"3A": [
+"SAFETY CHAIN",
+"WBST1, WBLX1"
+],
+"3B": [
+"SAFETY CHAIN (MRL)",
+"WBSS1, WBSS2"
+],
+"3C": [
+"SAFETY CHAIN",
+"WBST1, WBLX1 (OVERSEA EN A3)"
+],
+"3D": [
+"SAFETY CHAIN (MRL)",
+"WBSS1, WBSS2 (OVERSEA EN A3)"
+],
+"5A": [
+"BRAKE (VCON BOARD)",
+"WBST1, WBLX1"
+],
+"5B": [
+"BRAKE (VCON BOARD, MRL)",
+"WBSS1, WBSS2"
+],
+"5C": [
+"BRAKE (VCON BOARD)",
+"WBST1, WBLX1 (OVERSEA EN A3)"
+],
+"5D": [
+"BRAKE (VCON BOARD, MRL)",
+"WBSS1, WBSS2 (OVERSEA EN A3)"
+],
+"6A": [
+"AUTO INS",
+"WBST1, WBLX1"
+],
+"6B": [
+"AUTO INS (MRL)",
+"WBSS1, WBSS2"
+],
+"7A": [
+"MAIN BOARD1",
+"WBST1, WBLX1"
+],
+"7B": [
+"MAIN BOARD1 (MRL)",
+"WBSS1, WBSS2"
+],
+"8A": [
+"MAIN BOARD2",
+"WBST1, WBLX1"
+],
+"8B": [
+"MAIN BOARD2 (MRL)",
+"WBSS1, WBSS2"
+],
+"9": [
+"MAIN BOARD3",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"10": [
+"CAR TOP 1",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"10R": [
+"CAR TOP 1",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"11": [
+"CAR TOP 2",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"11R": [
+"CAR TOP 2",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"12": [
+"CAR COP 1",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"13": [
+"CAR COP 2",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"13R": [
+"CAR COP 2-REAR",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"14": [
+"CAR COP 3",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"14R": [
+"CAR COP 3",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"15": [
+"HALL INDICATOR",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"15R": [
+"HALL INDICATOR",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"15B": [
+"HALL INDICATOR",
+"WBST1, WBLX1, WBSS1 EN81-A3"
+],
+"16": [
+"INTERPHONE",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"17": [
+"GROUP",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"18": [
+"OPTION 1",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"19": [
+"OPTION 2",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"20B": [
+"GOV TEST (MRL)",
+"WBSS1, WBSS2"
+],
+"21B": [
+"GOV TEST (MRL)",
+"WBSS1, WBSS2"
+],
+"22A": [
+"REMOTE CONTROL (MRL)",
+"WBSS1, WBSS2"
+],
+"22B": [
+"REMOTE CONTROL (MRL)",
+"WBSS1, WBSS2"
+],
+"23A": [
+"HOIST LAMP",
+"WBST1, WBLX1"
+],
+"23B": [
+"MRL LAMP",
+"WBSS1, WBSS2"
+],
+"24": [
+"EMP ELD",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"25": [
+"INSTALL REMOTE",
+"WBSS1, WBSS2"
+],
+"26": [
+"LIMIT LENGTH",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"27": [
+"CONNECTOR",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"28": [
+"CONNECTOR",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"29": [
+"SIGNAL TABLE",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"30": [
+"SIGNAL TABLE",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"31": [
+"CAR TOUCH",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"32": [
+"HOME BT",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"33": [
+"HNPS",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"34": [
+"COMPACT SUPERVISORY",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"35": [
+"2PATERN LIMIT LENGTH",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"36": [
+"DPRAM3",
+"WBST1, WBLX1, WBSS1, WBSS2"
+],
+"37": [
+"WB210GT",
+"WBSS2"
+],
+"38": [
+"CARD KEY",
+"WBST1, WBLX1, WBSS1, WBSS2"
+]
+}
+}
+]
+}
