@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.34</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.35</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1580,6 +1580,8 @@ details.ptfold{margin:6px 0}details.ptfold>summary{cursor:pointer;font-size:14px
 /* v12.02 메뉴창 버튼 크기를 첫 화면과 같게 */
 #mkpad.mkpad{width:min(280px,calc((100vw - 50px) / 1.25))!important;max-width:280px!important;gap:18px 8px!important;box-sizing:content-box!important;padding:8px!important;zoom:1.25;max-height:calc(86vh / 1.25)!important}
 @media(max-width:370px){#mkpad.mkpad{width:min(280px,calc((100vw - 50px) / 1.15))!important;zoom:1.15;max-height:calc(86vh / 1.15)!important}}
+.ptbox{margin:8px 0 14px}.ptcap{font-weight:800;color:#1e3a8a;font-size:14px;margin:2px 0 4px}.ptw{margin:0 0 4px}.ptb td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.ptb td.c0{white-space:nowrap;font-weight:800;color:#065f46;font-family:ui-monospace,Consolas,monospace}.ptb .ptv{color:#9a3412;font-weight:800;white-space:nowrap}.ptb .ptd{color:#1d4ed8;font-weight:800}.ptb .ptn{color:#475569;font-size:13.5px}.ptb td.ptall{text-align:center;color:#334155}.ptb tbody tr:nth-child(even) td{background:#f8fafc}.ptnote{font-size:12.5px;color:#64748b;margin:2px 2px 0}
+@media(max-width:640px){.ptb{font-size:13.5px}.ptb th,.ptb td{padding:6px 7px}.ptb .ptv{white-space:normal}}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1961,7 +1963,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.34";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.35";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4750,6 +4752,97 @@ async function rImg(){const st=$("#rstat");if(st)st.textContent="이미지 만�
   const [id,k]=b.dataset.nshare.split("|");const n=(typeof NOTES!=="undefined"?NOTES:[]).find(x=>String(x.id)===id);if(!n)return;go(k,fromNote(n))});
  try{if(window._curV==="note")renderNotes()}catch(_){}}
 
+/* v12.35: 파라미터·사양 나열을 표로 (문장 속 'P1 이름 범위, P2 …' → 번호·이름·범위·기본값·비고 칸) + 그림(터미널 화면) 속 파라미터 정리표 data/ptimg.json */
+{const PT=(()=>{
+ const CODE="(?:[A-Za-z]{1,4}[.\\-]?\\d{1,4}(?:[\\-.]\\d{1,3})?(?:/\\d{1,4})?)";
+ const RI=new RegExp("^\\s*("+CODE+")(?:\\s*[=:]\\s*|\\s+)(\\S[\\s\\S]*)$");
+ const RLAST=new RegExp("^([\\s\\S]*?\\s)("+CODE+"\\s+\\S[\\s\\S]*)$");
+ const KW=/파라미터|PARAMETER|PARAM|정수|설정값|기본값|초기값|설정 범위|Pr\.|기능코드/i;
+ const RG=/^[-+±]?\d[\d.]*\s*[~∼～]\s*[-+]?\d|^[-+±]?\d[\d.]*(?:\s?[A-Za-z%℃°Ωμ\/²³]+)?$|^\d+\s?=|^\d\/\d/;
+ const DEF=/\s*(?:기본값?|초기값|공장(?:출하)?값|출하값|default|DEFAULT|Default)\s*[:=]?\s*(-?\d[\d.]*\s*(?:[A-Za-z%℃°]+)?|ON|OFF)/;
+ const RNG=/^[-+±]?\d[\d.]*(?:\s*[~∼～]\s*[-+]?\d[\d.]*)?(?:\/[-+]?\d[\d.]*)*(?:\s?(?:[A-Za-z%℃°Ωμ]+(?:\/[A-Za-z]+)?))?(?![\w가-힣])/;
+ /* 괄호 밖 쉼표·세미콜론, 그리고 '. ' 다음이 번호면 나누기 */
+ const parts=s=>{const o=[];let d=0,b="";const rx=new RegExp("^\\.\\s+"+CODE+"[\\s=:]");for(let i=0;i<s.length;i++){const c=s[i];if("([{".includes(c))d++;else if(")]}".includes(c))d=Math.max(0,d-1);
+   if(d===0&&(c===","||c===";"||c==="，")){o.push(b);b="";continue}
+   if(d===0&&c==="."&&rx.test(s.slice(i,i+16))){o.push(b+".");b="";i++;continue}
+   b+=c}o.push(b);return o};
+ const pfx=c=>(c.match(/^[A-Za-z]+/)||[""])[0].toUpperCase();
+ const item=p=>{const m=p.match(RI);if(!m)return null;let code=m[1],rest=m[2].trim().replace(/\.$/,"");if(!rest||/^[~∼～\/]|^-(?!\d)/.test(rest))return null;
+  let def="";const dm=rest.match(DEF);if(dm&&dm.index>0){def=dm[1].trim();rest=(rest.slice(0,dm.index)+rest.slice(dm.index+dm[0].length)).replace(/\s{2,}/g," ").trim()}
+  let nm=rest,v="",nt="";let k=-1;{let d=0;for(let i=0;i<rest.length;i++){const c=rest[i];if(c==="(")d++;else if(c===")")d=Math.max(0,d-1);else if(d===0&&/[-+±\d]/.test(c)&&/\d/.test(c==="-"||c==="+"||c==="±"?rest[i+1]||"":c)&&!/[A-Za-z0-9_.\-×x*\/:(]/.test(rest[i-1]||"")){k=i;break}}}
+  if(k===0){nm="";v=rest}else if(k>0){nm=rest.slice(0,k).trim();v=rest.slice(k).trim()}
+  if(v){const r=v.match(RNG);if(r){const rem=v.slice(r[0].length).trim();if(rem&&!/^[A-Za-z가-힣]+\d|\/\d/.test(rem)&&!/^[~∼～\/\-+×*=.,:]/.test(rem)){v=r[0].trim();nt=rem}}}
+  nm=nm.replace(/\s*[=:]$/,"");if(nm.length>40){nm=rest;v="";nt=""}
+  return {code,nm,v,def,nt}};
+ const findP=line=>{const P=parts(line);let best=null;
+  for(let s=0;s<P.length&&!best;s++){let its=[],pre="";
+   let first=item(P[s]);if(first&&(first.nm.length+first.v.length+first.nt.length>40))first=null;if(!first){const m=P[s].match(RLAST);if(m){const it=item(m[2]);if(it){first=it;pre=m[1]}}}
+   if(!first)continue;its.push(first);let e=s+1,tail="";
+   while(e<P.length){let p=P[e];const cut=p.search(/\.\s+(?=\S)/);let tl="";if(cut>=0){tl=p.slice(cut+1);p=p.slice(0,cut)}const it=item(p);if(!it)break;its.push(it);e++;if(tl.trim()){tail=tl;break}}
+   if(its.length>=4)best={s,e,pre,items:its,tail}}
+  if(!best)return null;const its=best.items;
+  const px={};its.forEach(x=>{const k=pfx(x.code);px[k]=(px[k]||0)+1});const top=Math.max(...Object.values(px));
+  const rng=its.filter(x=>RG.test(x.v)).length;const named=its.filter(x=>x.nm).length;
+  if(top<its.length*0.6)return null;
+  if(new Set(its.map(x=>x.code)).size<its.length*0.85)return null;
+  const al=its.reduce((a,x)=>a+x.nm.length+x.v.length+x.nt.length,0)/its.length;if(al>42)return null;
+  if(its.some(x=>/^[(\/·]/.test(x.nm)||(x.nm.split("(").length!==x.nm.split(")").length)))return null;
+  if(!(KW.test(line)||rng>=its.length*0.7))return null;
+  if(named<its.length*0.5&&!its.every(x=>RG.test(x.v)))return null;
+  const pre=(P.slice(0,best.s).join(",")+(best.s?", ":"")+best.pre).trim();
+  const post=((best.tail||"")+(best.e<P.length?", "+P.slice(best.e).join(","):"")).replace(/^[\s,.]+/,"").trim();
+  return {pre,items:its,post}};
+ const findM=line=>{const hm=line.match(/^([\s\S]*?)순서\s*([^:：]*?)\s*[:：]\s*([\s\S]+)$/);if(!hm)return null;
+  let hd=hm[2].split("/").map(x=>x.trim()).filter(Boolean);const P=parts(hm[3]).map(x=>x.trim()).filter(Boolean);const rows=[];let n=0,post="";
+  for(let i=0;i<P.length;i++){let p=P[i];const cut=p.search(/\.\s+(?=\S)|\.\s*$/);let tail="";if(cut>=0){tail=p.slice(cut+1).trim();p=p.slice(0,cut)}
+   const m=p.match(new RegExp("^("+CODE+")\\s+(.+)$"));if(!m){post=P.slice(i).join(", ");break}
+   const v=m[2].trim();const all=/^모두\s*\S/.test(v)?v:null;const sp=all?null:v.split("/");if(sp&&sp.length>=2)n=Math.max(n,sp.length);rows.push({c:m[1],all,sp});if(tail){post=tail+(i+1<P.length?", "+P.slice(i+1).join(", "):"");break}}
+  if(rows.length<4||n<2)return null;if(rows.some(r=>r.sp&&r.sp.length!==n))return null;
+  const named=hd.length===n;if(!named)hd=Array.from({length:n},(_,i)=>"①②③④⑤⑥⑦⑧⑨⑩"[i]||String(i+1));
+  return {pre:hm[1].trim(),note:named?"":"순서: "+hm[2],hd,rows,post}};
+ const SPECK=/사양|SPEC|정격|규격|제원|specification/i;
+ const lab=p=>{p=p.trim();let m=p.match(/^([가-힣][가-힣·]*(?:\s[가-힣][가-힣·]*){0,2})\s*([^가-힣\s][\s\S]*)$/);
+  if(m&&!/·$/.test(m[1])&&m[1].length<=14)return [m[1],m[2].trim()];
+  m=p.match(/^([A-Za-z][A-Za-z.]{1,10})\s+(\S[\s\S]*)$/);if(m&&/\d/.test(m[2]))return [m[1],m[2]];
+  return ["",p]};
+ const findS=(line,head)=>{if(!SPECK.test(head.slice(0,25)))return null;
+  const rows=[];line.split(/(?<=[^\d]\.)\s+(?=\S)/).forEach(s=>{s=s.replace(/\.\s*$/,"");s.split(/,\s+|，\s*/).forEach(p=>{if(p.trim())rows.push(lab(p))})});
+  const ok=rows.filter(r=>r[0]&&/\d/.test(r[1])).length;const al=rows.reduce((a,r)=>a+r[0].length+r[1].length,0)/Math.max(1,rows.length);
+  if(rows.length<4||ok<rows.length*0.6||al>40||/\||목차|:\s/.test(line))return null;return {rows}};
+ return {findP,findM,findS,parts,item}})();
+ let PTI=null;const ldPTI=()=>{if(PTI)return;PTI={};fetch("data/ptimg.json?r1").then(r=>r.json()).then(j=>{PTI=j}).catch(()=>{})};ldPTI();
+ const es=x=>esc(String(x==null?"":x));
+ const box=(cap,inner,note)=>`<div class="ptbox"><div class="ptcap">${cap}</div><div class="ftw ptw"><table class="ftb ptb">${inner}</table></div>${note?`<div class="ptnote">${es(note)}</div>`:""}</div>`;
+ const hP=r=>{const its=r.items;const hn=its.some(x=>x.nm),hv=its.some(x=>x.v),hd=its.some(x=>x.def),ht=its.some(x=>x.nt);
+  const H=["번호"].concat(hn?["이름·설명"]:[],hv?["설정 범위·값"]:[],hd?["기본값"]:[],ht?["비고"]:[]);
+  return box(`📋 파라미터 ${its.length}개`,`<thead><tr>${H.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${its.map(x=>`<tr><td class="c0">${es(x.code)}</td>${hn?`<td>${es(x.nm)}</td>`:""}${hv?`<td><b class="ptv">${es(x.v)}</b></td>`:""}${hd?`<td><b class="ptd">${es(x.def)}</b></td>`:""}${ht?`<td class="ptn">${es(x.nt)}</td>`:""}</tr>`).join("")}</tbody>`)};
+ const hM=r=>box(`📋 파라미터 ${r.rows.length}개 · 칸별 값`,`<thead><tr><th>번호</th>${r.hd.map(h=>`<th>${es(h)}</th>`).join("")}</tr></thead><tbody>${r.rows.map(x=>`<tr><td class="c0">${es(x.c)}</td>${x.all?`<td colspan="${r.hd.length}" class="ptall"><b class="ptv">${es(x.all)}</b></td>`:x.sp.map(v=>`<td><b class="ptv">${es(v.trim())}</b></td>`).join("")}</tr>`).join("")}</tbody>`,r.note);
+ const hS=r=>box("📐 사양",`<thead><tr><th>항목</th><th>값</th></tr></thead><tbody>${r.rows.map(x=>x[0]?`<tr><td class="c0">${es(x[0])}</td><td><b class="ptv">${es(x[1])}</b></td></tr>`:`<tr><td colspan="2" class="ptall">${es(x[1])}</td></tr>`).join("")}</tbody>`);
+ const hI=(ci,its)=>{const by={};(its||[]).forEach(x=>{by[x.code]=[x.nm,x.v,x.def?"기본 "+x.def:"",x.nt].filter(Boolean).join(" ")});const has=(its||[]).length>0;const seen=new Set();
+  const rows=ci.rows.map(r=>{seen.add(r[0]);return r.concat(has?[by[r[0]]||""]:[])});(its||[]).forEach(x=>{if(!seen.has(x.code))rows.push([x.code].concat(ci.cols.map(()=>""),[by[x.code]]))});
+  const H=["번호"].concat(ci.cols,has?["매뉴얼 설명"]:[]);
+  return box("🖥 그림(터미널 화면) 속 파라미터 정리",`<thead><tr>${H.map(h=>`<th>${es(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="c0"':''}>${i>0&&i===ci.cols.length?`<b class="ptv">${es(c)}</b>`:es(c)}</td>`).join("")}</tr>`).join("")}</tbody>`,ci.note||"")};
+ const tag=i=>{let s="";do{s=String.fromCharCode(97+i%26)+s;i=Math.floor(i/26)-1}while(i>=0);return s};
+ const idx=s=>{let n=0;for(const c of s)n=n*26+(c.charCodeAt(0)-96);return n-1};
+ const _f=fmtDoc;fmtDoc=function(t,key){
+  try{const T=[];const ci=(PTI&&key&&PTI[key])||null;let end="",used=false;
+   const mk=h=>{T.push(h);return "\n\uA000"+tag(T.length-1)+"\uA000\n"};
+   const t2=String(t||"").split("\n").map(par=>{if(par.length<30)return par;
+     const km=par.match(/\s*\[키워드:[^\]]*\]\s*$/);const kw=km?km[0]:"";let b=km?par.slice(0,km.index):par;
+     const lm=b.match(/^\s*(?:\[\d+쪽\]\s*)?(?:■\s*)?/);const lead=lm?lm[0]:"";b=b.slice(lead.length);
+     let r;
+     if(r=PT.findM(b))return lead+r.pre+mk(hM(r))+r.post+kw;
+     if(r=PT.findP(b)){if(ci&&!used){used=true;end=hI(ci,r.items);return lead+r.pre+(r.post?"\n"+r.post:"")+kw}return lead+r.pre+mk(hP(r))+r.post+kw}
+     if(r=PT.findS(b,b))return lead+mk(hS(r))+kw;
+     return par}).join("\n");
+   if(ci&&!end)end=hI(ci,[]);
+   if(!T.length&&!end)return _f.apply(this,arguments);
+   let h=_f.call(this,t2,key);
+   h=h.replace(/<(li|p)([^>]*)>\s*\uA000([a-z]+)\uA000\s*<\/\1>/g,(m,tg,a,id)=>{const x=T[idx(id)]||"";return tg==="li"?`</ul>${x}<ul class="fl fl2">`:x}).replace(/\uA000([a-z]+)\uA000/g,(m,id)=>T[idx(id)]||"").replace(/<ul class="fl fl2">\s*<\/ul>/g,"");
+   if(end){const i=h.lastIndexOf('<div class="fkw">');h=i>=0?h.slice(0,i)+end+h.slice(i):h+end}
+   return h}catch(e){return _f.apply(this,arguments)}};
+ window._ekPT=PT}
+
 /* v11.72: 따라하기 단계 누르면 화면에 표시 */
 try{window._ekFmt=(t,k)=>fmtDoc(t,k)}catch(_){}
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".cg2 .cst[data-cs]");if(!c)return;const g=c.closest(".cg2");g.querySelectorAll(".cst.on").forEach(x=>x.classList.remove("on"));c.classList.add("on");const i=c.dataset.cs,fx=(c.querySelector(".cfx")||{}).textContent||"";
@@ -5237,8 +5330,10 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.34",d:"2026.12.21",groups:[
+ const UPD={v:"v12.35",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["파라미터·사양을 표로","매뉴얼 쪽에서 'P1 열림 저속거리10~1000, P2 …'처럼 문장으로 죽 늘어놓던 파라미터를 번호·이름·설정 범위·기본값·비고 칸으로 나눈 표로 보여 줍니다(예: BHC-500 15·16쪽). 기종별 기본값(BHC-500 17·18쪽)은 기종마다 칸을 옆으로 나누고, 시스템 사양(입력·출력·온도·엔코더 등)은 항목·값 표로 보여 줍니다. 값은 원문 그대로입니다."],
+   ["CPIK 터미널 화면 파라미터 정리표","CPIK 자료처럼 파라미터가 그림(하이퍼터미널 화면) 안에만 있는 쪽은 그림 아래에 번호별 정리표(원문 이름·한글 뜻·그림 속 값·매뉴얼 설명)를 붙였습니다(CPIK&Diagnostics 5~8쪽, TAC-50G+CPIK 3쪽)."],
    ["표지·목차·안내 쪽 없애기","매뉴얼·에러집의 표지, 목차, 빈 페이지, 저작권·자격·보증 같은 안내만 있는 쪽 130개를 목록에서 뺐고, 기술 내용과 섞인 쪽은 그 부분만 지웠습니다. 도면의 목차표·기호표·약어표는 그대로 둡니다."],
    ["빈 쪽 없애기","매뉴얼·에러집에서 그림 없이 한 줄 요약만 있던 쪽(예: BHC-500 8·10쪽) 707쪽을 목록에서 뺐습니다. 그 쪽 내용은 바로 앞 쪽 끝에 '[8쪽] …'으로 붙여 두어 검색은 그대로 됩니다."],
    ["자료실 현대 ST1·2·3 버튼 하나로","매뉴얼·도면 화면에서 현대 기종 ST1·ST2·ST3이 따로 있던 버튼을 에러코드 화면처럼 'ST1·2·3' 버튼 하나로 묶었습니다. 누르면 세 기종 자료가 함께 나옵니다."],
