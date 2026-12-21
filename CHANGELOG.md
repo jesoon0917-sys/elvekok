@@ -1,4 +1,8 @@
 # 엘베콕 변경 기록
+## v12.40 (2026-12-21)
+- **도면 설명 제조사 맞추기(대표 지적 'tk 도면인데 왜 오티스 설명을 넣어놨어', TK dy20l 14쪽 ES → 오티스 ES 체인)**: 원인은 hsEntry 마지막 줄이 같은 제조사 용어가 없으면 아무 제조사 용어나 가져오던 것. 전체 도면 점검 결과 이런 경우가 52가지(TK에 오티스 ES·LDS·OBS·SOS·EES·TES·PES·DW·DIB, 현대 ROPE GRIPPER·GOV·EXIT·FMR·CCS / 현대에 오티스 ES·EES·SOS, TK TOP·FS·INS·EST / 오티스에 TK TOP·FS·BUFFER·SLACK·CPS·SOLS 등)
+  - 다른 제조사 용어로 넘어가지 않게 막음. 그런 약어는 문서 기호표(docinfo)·부품 목록(ldict) → 없으면 '제조사마다 뜻이 다른 약어' 안내(2글자 약어도 선택됨). TOP·GOV·EXIT·INS 같은 영어 낱말은 우리말 뜻
+  - 중소기업(etc) 도면에는 TK·현대·오티스 전용 용어를 안 붙임(fit에서 etc 예외 제거)
 ## v12.39 (2026-12-21)
 - **TK TAC-50K 계열 도면 913쪽 다시 읽기(대표 지적 '단어선택 넓게 잡혀있어', '심볼 잘 읽은거맞아??')**: 21개 문서(TK-50Li·50G FLAT·EVOLUTION1·51MR·GL1 등). tesseract로 표 선을 지운 뒤 한 번 + 글자 크기 덩어리를 모아 한 번 더 읽어 합침. 새 글자와 겹치는 옛 글자·덩어리 쓰레기 글자는 뺌(data/dvb, 쪽 글 dvidx t에 새 글자 추가)
 - **문서 부품 목록 적용(data/ldict.json)**: 문서 앞쪽 LIST OF COMPONENTS 표에서 이름 → 설명·위치(도면 장)·코일 전압·비고를 읽어 그 문서 모든 도면 글자 설명에 '이 문서 부품 목록'으로 붙임(5개 문서, 문서마다 45~129개). 'BR1, BR2'·'CPS1,2,3'·'TSDS(TSVAN)' 나눠 등록. docinfo 기호표가 있으면 그것이 먼저
