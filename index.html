@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.36</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.38</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1963,7 +1963,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.36";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.38";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -5275,7 +5275,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: AI 정리표 — 클로드·제미나이·GPT가 원문과 대조해 만든 표(비상통화장치 증상·절차, 콘솔 경로, I/O 신호, 도면 라인 순서) */
 {
- const SCAT=[["sy","비상통화장치 증상"],["bt","비상통화장치 절차"],["co","콘솔 경로"],["io","I/O 신호표"],["ln","도면 라인 순서"]];
+ const SCAT=[["sy","비상통화장치 증상"],["bt","비상통화장치 절차"],["co","콘솔 경로"],["io","I/O 신호표"],["ln","도면 라인 순서"],["msy","중소 고장 증상"],["do","도어 컨트롤러"]];
  const SMK=[["","전체"],["hd","현대"],["ot","오티스"],["tk","TK"],["etc","중소·기타"]];
  const SD={};let sCat="sy",sMk="",sMd="",sQ="",sSym="",sLim=60;
  try{const o=JSON.parse(localStorage.getItem("ek_sum")||"{}");if(o.c)sCat=o.c;if(o.m!=null)sMk=o.m}catch(e){}
@@ -5299,6 +5299,8 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   if(sCat==="sy"){h=`${E(r.co)} · ${E(r.md)}`;f("원인",r.a);f("확인",r.b);f("조치",r.c)}
   else if(sCat==="bt"){h=`${E(r.md)} · ${E(r.g)}${r.n?` · ${E(r.n)}단계`:""}`;f("할 일",r.a);f("버튼·코드",r.b);f("정상",r.c);f("주의",r.w)}
   else if(sCat==="co"){h=`${E(r.md)} · ${E(r.tool)}`;f("목적",r.g);f("경로",r.a);f("입력값",r.b);f("주의",r.w)}
+  else if(sCat==="msy"){h=`${E(r.sym)}${r.cd?` · <b>${E(r.cd)}</b>`:""}`;f("원인",r.a);f("점검 순서",r.b);f("단자·부품",r.c)}
+  else if(sCat==="do"){h=`${E(r.g)} · <b>${E(r.cd)}</b>${r.t&&r.t!==r.cd?` ${E(r.t)}`:""}`;f("내용",r.a);f("설정·조치",r.b);f("주의",r.w)}
   else if(sCat==="io"){h=`${E(r.md)} · ${E(r.io)} ${E(r.ad)} <b>${E(r.sg)}</b>`;f("뜻",r.a);f("보드",r.bd);f("정상",r.c)}
   else{h=`${E(r.md)} · ${E(r.cd)} ${E(r.t)}`;f("경로",r.a);f("점검",r.b);f("위치",r.c);f("팁",r.w)}
   const bad=r.bad!=null?`<div class="sbadb">⚠ 교차검수에서 원본과 다르다고 나온 줄(고치는 중)${r.bad?`<br>원본 내용: ${E(r.bad)}`:""}</div>`:"";
@@ -5315,13 +5317,13 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   mdEl.innerHTML=`<option value="">${call?"모델 전체":"기종 전체"} (${mds.length})</option>`+mds.map(m=>`<option${m===sMd?" selected":""}>${E(m)}</option>`).join("");
   if(sMd)rows=rows.filter(r=>r.md===sMd);
   const sy=document.getElementById("sumsym");
-  if(sCat==="sy"){const ss=[...new Set(rows.map(r=>r.sym))];if(sSym&&!ss.includes(sSym))sSym="";
-   sy.innerHTML=`<button type="button" data-ssym="" aria-pressed="${!sSym}">전체 증상</button>`+ss.map(s=>`<button type="button" data-ssym="${E(s)}" aria-pressed="${s===sSym}">${E(s)} <small>${rows.filter(r=>r.sym===s).length}</small></button>`).join("");
-   if(sSym)rows=rows.filter(r=>r.sym===sSym)}else sy.innerHTML="";
+  if(sCat==="sy"||sCat==="do"){const fk=sCat==="do"?"g":"sym";const ss=[...new Set(rows.map(r=>r[fk]))];if(sSym&&!ss.includes(sSym))sSym="";
+   sy.innerHTML=`<button type="button" data-ssym="" aria-pressed="${!sSym}">${sCat==="do"?"전체 구분":"전체 증상"}</button>`+ss.map(s=>`<button type="button" data-ssym="${E(s)}" aria-pressed="${s===sSym}">${E(s)} <small>${rows.filter(r=>r[fk]===s).length}</small></button>`).join("");
+   if(sSym)rows=rows.filter(r=>r[fk]===sSym)}else sy.innerHTML="";
   if(sQ){const ts=sQ.toLowerCase().split(/\s+/).filter(Boolean);rows=rows.filter(r=>{const t=r._t||(r._t=sTxt(r));return ts.every(x=>t.includes(x))})}
   document.getElementById("sumn").textContent=`${rows.length}줄${rows.some(r=>r.bad!=null)?` · ⚠ ${rows.filter(r=>r.bad!=null).length}줄 고치는 중`:""}`;
   if(!rows.length){box.innerHTML=`<p class="sumi">맞는 줄이 없습니다. 기종이나 검색어를 바꿔 보세요.</p>`;return}
-  let html="",last="";rows.slice(0,sLim).forEach(r=>{const g=sCat==="sy"?r.sym:sCat==="bt"?r.co+" · "+r.md:r.mf+" · "+r.md;if(g!==last){html+=`<h4 class="sgrp">${E(g)}</h4>`;last=g}html+=sCard(r)});
+  let html="",last="";rows.slice(0,sLim).forEach(r=>{const g=sCat==="sy"?r.sym:sCat==="bt"||sCat==="msy"?r.co+" · "+r.md:r.mf+" · "+r.md;if(g!==last){html+=`<h4 class="sgrp">${E(g)}</h4>`;last=g}html+=sCard(r)});
   if(rows.length>sLim)html+=`<button type="button" class="smore" data-smore="1">더 보기 (${rows.length-sLim}줄 남음)</button>`;
   box.innerHTML=html}
  let sDocIds=null;async function sDocs(){if(sDocIds)return sDocIds;try{const j=await (await fetch("data/docs.json?v="+(typeof APP_VER!=="undefined"?APP_VER:""))).json();sDocIds=new Set(j.map(d=>d.id))}catch(e){sDocIds=new Set()}return sDocIds}
@@ -5346,9 +5348,12 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.36",d:"2026.12.21",groups:[
+ const UPD={v:"v12.38",d:"2026.12.21",groups:[
   ["new","새로 추가",[
    ["도면 설명 창을 두 칸으로","도면 글자를 눌렀을 때 나오는 설명 창을 '공통 설명'(회색 칸: 그 부품 종류가 무엇인지)과 '이 위치 설명'(노란 칸: 이 도면 글자 그대로, 바로 옆 표시, 주변 선번호·단자, 문서 기호표 뜻, 정격, 어느 두 지점 사이인지)으로 나눴습니다. 이 자리 정보가 없으면 '이 위치 정보 없음'으로 표시합니다."],
+   ["정리표 '도어 컨트롤러' 칸","자료실 › 정리표에 Delta VFD-DD 도어 인버터 422줄과 TK S400M K400A 도어 컨트롤러 189줄을 새로 넣었습니다. 파라미터·에러코드·단자·I/O·콘솔 버튼을 '구분' 버튼으로 골라 보고, 줄마다 원문 쪽이 붙어 있습니다. 예전에 틀림이 많던 Delta·K400 정리를 처음부터 다시 정리한 표입니다."],
+   ["정리표 '중소 고장 증상' 칸","중소기업·도어 컨트롤러 매뉴얼에서 뽑은 현장 증상 466줄(삼일·대성·동일·구일·쉰들러 등)을 증상 → 의심 코드 → 원인 → 점검 순서 → 관련 단자 순으로 보여 줍니다. 원문과 대조해 쪽수가 틀린 9줄은 고쳤습니다."],
+   ["TK EVOLUTION1·50G FLAT 도면 기호표","TK-EVOLUTION1과 TK-50G FLAT 회로도에서 CPUA·IOC-B·CTCR 같은 글자를 누르면 그 도면의 부품 목록·스위치 목록에 적힌 원래 이름과 한글 뜻이 나옵니다(각각 133개·140개)."],
    ["파라미터·사양을 표로","매뉴얼 쪽에서 'P1 열림 저속거리10~1000, P2 …'처럼 문장으로 죽 늘어놓던 파라미터를 번호·이름·설정 범위·기본값·비고 칸으로 나눈 표로 보여 줍니다(예: BHC-500 15·16쪽). 기종별 기본값(BHC-500 17·18쪽)은 기종마다 칸을 옆으로 나누고, 시스템 사양(입력·출력·온도·엔코더 등)은 항목·값 표로 보여 줍니다. 값은 원문 그대로입니다."],
    ["CPIK 터미널 화면 파라미터 정리표","CPIK 자료처럼 파라미터가 그림(하이퍼터미널 화면) 안에만 있는 쪽은 그림 아래에 번호별 정리표(원문 이름·한글 뜻·그림 속 값·매뉴얼 설명)를 붙였습니다(CPIK&Diagnostics 5~8쪽, TAC-50G+CPIK 3쪽)."],
    ["표지·목차·안내 쪽 없애기","매뉴얼·에러집의 표지, 목차, 빈 페이지, 저작권·자격·보증 같은 안내만 있는 쪽 130개를 목록에서 뺐고, 기술 내용과 섞인 쪽은 그 부분만 지웠습니다. 도면의 목차표·기호표·약어표는 그대로 둡니다."],
