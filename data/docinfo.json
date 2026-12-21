@@ -433,6 +433,2127 @@
 "WBST1, WBLX1, WBSS1, WBSS2"
 ]
 }
+},
+{
+"name": "TK 신형 제어반 (TK50CS/T51SN, KS2012 장치 기호)",
+"match": [
+"SESTOP",
+"KEBRK",
+"T51SN"
+],
+"src": "tk-51cs 회로도 3~6쪽 장치 기호표(Device identification)",
+"abbr": {
+"A00": [
+"Main control board (CPUA)",
+"메인 제어 보드(CPUA)"
+],
+"A01": [
+"Input output control board (IOC)",
+"입출력 제어 보드(IOC)"
+],
+"A02": [
+"TMI board",
+"TMI 보드"
+],
+"A03": [
+"RMBK board",
+"RMBK 보드"
+],
+"A04": [
+"Connector Module & Brake Controller (CMBK)",
+"커넥터 모듈·브레이크 제어기(CMBK)"
+],
+"A05": [
+"Brake controller with auto transformer (BCAT)",
+"단권변압기형 브레이크 제어기(BCAT)"
+],
+"A06": [
+"Brake controller with half-bridge (BCHB)",
+"하프브리지형 브레이크 제어기(BCHB)"
+],
+"A07": [
+"Memory back up power (MEMP)",
+"메모리 백업 전원(MEMP)"
+],
+"A08": [
+"Rope gripper power supply (RGPS)",
+"로프 그리퍼 전원(RGPS)"
+],
+"A09": [
+"User monitoring tool (UMT)",
+"사용자 감시 툴(UMT)"
+],
+"A10": [
+"UCMP (Unintended Car Movement Protection)",
+"의도치 않은 카 움직임 방지 장치(UCMP)"
+],
+"A11": [
+"Battery charger board",
+"배터리 충전 보드"
+],
+"A12": [
+"DC-AC converter (TK50M)",
+"DC→AC 변환기(TK50M)"
+],
+"A13": [
+"Brake controller (BRC) CPI-150R/300R",
+"브레이크 제어기(BRC)"
+],
+"A14": [
+"DC Power motor contactor (MCR01)",
+"DC 전원 모터 접촉기(MCR01)"
+],
+"A15": [
+"Smoke detector",
+"연기 감지기"
+],
+"A16": [
+"Earthquake detector",
+"지진 감지기"
+],
+"A17": [
+"Temperature detector in machine room",
+"기계실 온도 감지기"
+],
+"A18": [
+"Input/output connector board (CON)",
+"입출력 커넥터 보드(CON)"
+],
+"A20": [
+"Can load weigher (CLW)",
+"CAN 하중 검출기(CLW)"
+],
+"A21": [
+"Can to can multiplexer (CTCM)",
+"CAN-CAN 멀티플렉서(CTCM)"
+],
+"A22": [
+"Can to can repeater (CTCR)",
+"CAN-CAN 리피터(CTCR)"
+],
+"A23": [
+"Control panel position indicator (CPPI)",
+"제어반 위치 표시기(CPPI)"
+],
+"A24": [
+"Auto announcer board (TVA)",
+"자동 안내 방송 보드(TVA)"
+],
+"A25": [
+"Car node board (CN-1B)",
+"카 노드 보드(CN-1B)"
+],
+"A26": [
+"Car node board (CN-2B)",
+"카 노드 보드(CN-2B)"
+],
+"A27": [
+"Car node board (CN-3B)",
+"카 노드 보드(CN-3B)"
+],
+"A28": [
+"Car node board (CN-4A)",
+"카 노드 보드(CN-4A)"
+],
+"A29": [
+"Car node board (CN-4B)",
+"카 노드 보드(CN-4B)"
+],
+"A30": [
+"AC Door control board (DCU)",
+"AC 도어 제어 보드(DCU)"
+],
+"A31": [
+"DC Door control board (DU20B-L70)",
+"DC 도어 제어 보드(DU20B-L70)"
+],
+"A32": [
+"Car node board (CN-5B)",
+"카 노드 보드(CN-5B)"
+],
+"A33": [
+"Leveling sensor",
+"착상 센서"
+],
+"A34": [
+"ETSD sensor",
+"ETSD(종단층 감속 확인) 센서"
+],
+"A35": [
+"EMR Power Circuit board (P24E)",
+"비상 전원 회로 보드(P24E)"
+],
+"A36": [
+"EMR Power Circuit board (LED Light)",
+"비상 전원 회로 보드(LED 조명)"
+],
+"A37": [
+"TOB board",
+"TOB 보드"
+],
+"A40": [
+"Hall node board (HN G01) / CSLIOP-2B/CSLIP-1B",
+"홀(승강장) 노드 보드(HN G01)"
+],
+"A41": [
+"Hall node board (HN G02) / CSLIOP-2B/CSLIP-1B",
+"홀(승강장) 노드 보드(HN G02)"
+],
+"A42": [
+"Hall node board (HN-2A)",
+"홀(승강장) 노드 보드(HN-2A)"
+],
+"A43": [
+"Door Controller Board (BG203)",
+"도어 제어 보드(BG203)"
+],
+"A50": [
+"Duplex to simplex board (D2SB)",
+"군관리→단독 전환 보드(D2SB)"
+],
+"A51": [
+"Open and Reverse phase device",
+"결상·역상 검출 장치"
+],
+"A60": [
+"CAR Node board (CSCN-A)",
+"카 노드 보드(CSCN-A)"
+],
+"A61": [
+"CAR Node board (CSCN-04A)",
+"카 노드 보드(CSCN-04A)"
+],
+"A62": [
+"CAR Node board (CSCN-05A)",
+"카 노드 보드(CSCN-05A)"
+],
+"A90": [
+"Supervisory panel (CRT)",
+"감시반(CRT)"
+],
+"A95": [
+"CRT",
+"감시 모니터(CRT)"
+],
+"A96": [
+"DAS",
+"DAS"
+],
+"B03": [
+"Motor encoder",
+"모터 엔코더"
+],
+"B04": [
+"Door encoder (DSL)",
+"도어 엔코더(DSL)"
+],
+"B05": [
+"Smoke detector",
+"연기 감지기"
+],
+"B06": [
+"Door encoder (WITTUR)",
+"도어 엔코더(WITTUR)"
+],
+"B07": [
+"Car chime",
+"카 차임"
+],
+"B08": [
+"Governor encoder",
+"조속기 엔코더"
+],
+"B50": [
+"Emergency call device (in machine)",
+"비상통화 장치(기계실)"
+],
+"B51": [
+"Emergency call device (in car)",
+"비상통화 장치(카 안)"
+],
+"B52": [
+"Emergency call device (in external)",
+"비상통화 장치(외부)"
+],
+"B53": [
+"Emergency call device [eP-300], HPNRT",
+"비상통화 장치(eP-300)"
+],
+"B54": [
+"Emergency call device (in machine) [SGE-101]",
+"비상통화 장치(기계실, SGE-101)"
+],
+"B55": [
+"Emergency call device (in car) [SGE-101]",
+"비상통화 장치(카 안, SGE-101)"
+],
+"B56": [
+"Emergency call device (in pit) [SGE-101]",
+"비상통화 장치(피트, SGE-101)"
+],
+"B57": [
+"Emergency call device (in external) [SGE-101]",
+"비상통화 장치(외부, SGE-101)"
+],
+"B58": [
+"Emergency call device (in car) [EPB-110]",
+"비상통화 장치(카 안, EPB-110)"
+],
+"E01": [
+"Main power pilot lamp",
+"주전원 표시등"
+],
+"E02": [
+"Car light",
+"카 조명"
+],
+"E04": [
+"C/P light (option)",
+"제어반 조명(옵션)"
+],
+"E20": [
+"Car inspection alarm light",
+"카 점검 경고등"
+],
+"E21": [
+"Car inspection monitoring light (option)",
+"카 점검 감시등(옵션)"
+],
+"E30": [
+"Drive light",
+"구동부 조명"
+],
+"E31": [
+"Well light",
+"승강로 조명"
+],
+"E32": [
+"Pit light",
+"피트 조명"
+],
+"E33": [
+"Emergency Car Light",
+"카 비상등"
+],
+"F00": [
+"Power contactor",
+"전원 접촉기"
+],
+"F20": [
+"WHITNEY rope gripper",
+"로프 그리퍼(WHITNEY)"
+],
+"F21": [
+"SAFE TECK rope gripper",
+"로프 그리퍼(SAFE TECK)"
+],
+"F22": [
+"KISAN, KR rope gripper",
+"로프 그리퍼(기산·KR)"
+],
+"F23": [
+"Both direction safety rope gripper",
+"양방향 로프 그리퍼"
+],
+"FNFB": [
+"Main 3AC",
+"주전원 3상 차단기"
+],
+"FNFB1": [
+"Main 1AC",
+"주전원 단상 차단기"
+],
+"FCBSG": [
+"Group Power 1AC",
+"군관리 전원 단상 차단기"
+],
+"FCBS1": [
+"Power 1AC",
+"제어 전원 단상 차단기"
+],
+"FCBS2": [
+"Rope gripper 1AC",
+"로프 그리퍼 전원 차단기"
+],
+"FCBS4": [
+"Light power 1AC (car)",
+"카 조명 전원 차단기"
+],
+"FCBS4.1": [
+"Observation Power 1AC (Option)",
+"전망용 전원 차단기(옵션)"
+],
+"FCBS4.4": [
+"AC 110V Light Power (By owner)",
+"AC110V 조명 전원(건물 측)"
+],
+"FCBS5": [
+"Light Power 1AC (Well Light & Pit Light)",
+"승강로·피트 조명 전원 차단기"
+],
+"FCBS7": [
+"Control cabinet Light",
+"제어반 조명 차단기"
+],
+"FCBS8": [
+"Safety Line 1AC",
+"안전회로 전원 차단기"
+],
+"FCBS10": [
+"Landing DC24V (Option)",
+"승강장 DC24V 차단기(옵션)"
+],
+"FCBS11": [
+"Controller DC24V (Option)",
+"제어기 DC24V 차단기(옵션)"
+],
+"G01": [
+"Inverter (CPI-150R/300R)",
+"인버터(CPI-150R/300R)"
+],
+"G02": [
+"Inverter (CPIK-R/RM, CPIK-RM)",
+"인버터(CPIK-R/RM)"
+],
+"G03": [
+"Inverter (CPIK, CPIK-RF)",
+"인버터(CPIK, CPIK-RF)"
+],
+"G04": [
+"Switch mode power supply (SMPS - DC24V)",
+"SMPS 정전압 전원(DC24V)"
+],
+"G05": [
+"Switch mode power supply for group (SMPS - DC24V)",
+"군관리용 SMPS(DC24V)"
+],
+"G06": [
+"Single phase ARD Controller",
+"단상 ARD(정전 자동구출) 제어기"
+],
+"G07": [
+"Three phase ARD Controller",
+"3상 ARD(정전 자동구출) 제어기"
+],
+"G08": [
+"Switch mode power supply (SMPS - DC110V)",
+"SMPS 정전압 전원(DC110V)"
+],
+"G09": [
+"Switch mode power supply (SMPS - DC12V)",
+"SMPS 정전압 전원(DC12V)"
+],
+"H03": [
+"Emergency Brake",
+"비상 브레이크 표시"
+],
+"H04": [
+"Moving lamp",
+"운행 표시등"
+],
+"H05": [
+"Door zone",
+"도어존 표시"
+],
+"H06": [
+"Safety gear working (Option)",
+"비상정지장치 동작 표시(옵션)"
+],
+"H07": [
+"Fire LED",
+"화재 표시 LED"
+],
+"H08": [
+"Down lamp",
+"하강 표시등"
+],
+"H09": [
+"Up lamp",
+"상승 표시등"
+],
+"H10": [
+"Car state",
+"카 상태 표시"
+],
+"H11": [
+"Car buz",
+"카 부저"
+],
+"H31": [
+"Hall chime",
+"승강장 차임"
+],
+"H50": [
+"Emergency intercom lamp in machine",
+"비상통화 표시등(기계실)"
+],
+"H51": [
+"Emergency intercom lamp in car",
+"비상통화 표시등(카)"
+],
+"H52": [
+"Emergency intercom lamp in external",
+"비상통화 표시등(외부)"
+],
+"H60": [
+"Hall lantern - Up",
+"홀 랜턴 상승"
+],
+"H61": [
+"Hall lantern - Down",
+"홀 랜턴 하강"
+],
+"H65": [
+"LCD Indicator in landing",
+"승강장 LCD 표시기"
+],
+"H66": [
+"Homecall",
+"홈콜"
+],
+"H70": [
+"Touch cop",
+"터치식 카 조작반"
+],
+"H71": [
+"Dot type car indicated panel (CIP)",
+"도트형 카 표시반(CIP)"
+],
+"H72": [
+"LCD type car indicated panel (CIP)",
+"LCD형 카 표시반(CIP)"
+],
+"H73": [
+"LCD type landing indicated operation panel (LIOP)",
+"LCD형 승강장 표시 조작반(LIOP)"
+],
+"H74": [
+"SEISMIC Indicator",
+"지진 표시기"
+],
+"K00": [
+"Main contactor for 3AC",
+"3상 메인 접촉기"
+],
+"K10": [
+"Main contactor for 1AC",
+"단상 메인 접촉기"
+],
+"K01": [
+"Motor Brake (CPIK-R)",
+"모터 브레이크 접촉기(CPIK-R)"
+],
+"K01.1": [
+"Motor Brake (CPIK-R)",
+"모터 브레이크 접촉기(CPIK-R)"
+],
+"K06": [
+"Main motor (TK50L)",
+"메인 모터 접촉기(TK50L)"
+],
+"K06.1": [
+"Main motor (TK50L)",
+"메인 모터 접촉기(TK50L)"
+],
+"KMC1": [
+"Main motor (TK50G,M,E)",
+"메인 모터 접촉기1(TK50G·M·E)"
+],
+"KMC2": [
+"Main motor (TK50G,M,E)",
+"메인 모터 접촉기2(TK50G·M·E)"
+],
+"KBRK": [
+"Motor Brake (TK50G,M,E)",
+"모터 브레이크 접촉기(TK50G·M·E)"
+],
+"KM1": [
+"Current limit Inrush 3AC",
+"3상 돌입전류 제한 접촉기"
+],
+"KEMB": [
+"Emergency motor contactor",
+"비상 모터 접촉기"
+],
+"KEBRK": [
+"Emergency Brake contactor",
+"비상 브레이크 접촉기"
+],
+"KUCM": [
+"Unintended car movement",
+"UCM(의도치 않은 카 움직임) 릴레이"
+],
+"KWLC": [
+"Well & Pit light switch relay",
+"승강로·피트 조명 릴레이"
+],
+"KWLR": [
+"Well & Pit light switch control relay",
+"승강로·피트 조명 제어 릴레이"
+],
+"KCLFS": [
+"Car light & FAN operation relay",
+"카 조명·팬 동작 릴레이"
+],
+"KFSRI": [
+"Emergency drive operation relay (KS code)",
+"비상(소방) 운전 릴레이(KS 규격)"
+],
+"KARSTP": [
+"ARD stop",
+"ARD 정지 릴레이"
+],
+"KEBZ": [
+"Emergency call button input relay",
+"비상호출 버튼 입력 릴레이"
+],
+"M01": [
+"Main motor",
+"메인(권상) 모터"
+],
+"M02": [
+"DSL type door motor",
+"도어 모터(DSL형)"
+],
+"M03": [
+"DLL type door motor",
+"도어 모터(DLL형)"
+],
+"M04": [
+"Others type door motor",
+"도어 모터(기타)"
+],
+"M10": [
+"Motor ventilator (apply SC400)",
+"모터 냉각팬(SC400)"
+],
+"M20": [
+"Control cabinet ventilator",
+"제어반 팬"
+],
+"M21": [
+"Inverter ventilator",
+"인버터 팬"
+],
+"M30": [
+"Car ventilator",
+"카 팬"
+],
+"M40": [
+"Machine room ventilator",
+"기계실 팬"
+],
+"P01": [
+"Ammeter",
+"전류계"
+],
+"P02": [
+"Voltage meter",
+"전압계"
+],
+"P03": [
+"Travel counter",
+"운행 횟수 계수기"
+],
+"P04": [
+"Operation hours counter",
+"운행 시간 계수기"
+],
+"P05": [
+"EOCR (Electronic Overload Relays)",
+"전자식 과부하 계전기(EOCR)"
+],
+"R01": [
+"Revival resistance",
+"회생 저항"
+],
+"R02": [
+"Main motor Temperature sensor",
+"메인 모터 온도 센서"
+],
+"RN2": [
+"CPIK Temperature sensor",
+"인버터(CPIK) 온도 센서"
+],
+"S01": [
+"Main switch",
+"메인 스위치"
+],
+"SESTOP": [
+"Emergency stop switch in control cabinet",
+"제어반 비상정지 스위치"
+],
+"SCSTP": [
+"Emergency stop switch in car",
+"카 비상정지 스위치"
+],
+"SDSTP": [
+"Emergency stop switch in pit",
+"피트 비상정지 스위치"
+],
+"SCHG": [
+"Emergency charger",
+"비상 충전기"
+],
+"SPBRK": [
+"Emergency brake open switch",
+"비상 브레이크 개방 스위치"
+],
+"SFAN": [
+"Car fan switch",
+"카 팬 스위치"
+],
+"SLPS": [
+"Car light switch",
+"카 조명 스위치"
+],
+"SMAP": [
+"Machinery access protect",
+"기계류 접근 보호 스위치"
+],
+"SEHW": [
+"Emergency handwheel",
+"비상 핸들(수동 구출) 스위치"
+],
+"STRIP": [
+"Car trip switch (Option)",
+"카 트립 스위치(옵션)"
+],
+"STRIPA": [
+"Countweight trip switch (Option)",
+"균형추 트립 스위치(옵션)"
+],
+"SRST": [
+"Car reset switch (Option)",
+"카 리셋 스위치(옵션)"
+],
+"SRSTA": [
+"Countweight reset switch (Option)",
+"균형추 리셋 스위치(옵션)"
+],
+"SDOB": [
+"Door open button",
+"문열림 버튼"
+],
+"SMSTP": [
+"Motor temperature sensor",
+"모터 온도 센서"
+],
+"S31": [
+"Car call",
+"카 호출 버튼"
+],
+"S32": [
+"Landing call - Up",
+"승강장 호출(상승)"
+],
+"S33": [
+"Landing call - Down",
+"승강장 호출(하강)"
+],
+"S34": [
+"Disabled - Car call",
+"장애인용 카 호출"
+],
+"S35": [
+"Disabled - Landing - Up",
+"장애인용 승강장 호출(상승)"
+],
+"S36": [
+"Disabled - Landing - Down",
+"장애인용 승강장 호출(하강)"
+],
+"S37": [
+"Door open button",
+"문열림 버튼"
+],
+"S38": [
+"Door close button",
+"문닫힘 버튼"
+],
+"S39": [
+"Emergency call button",
+"비상호출 버튼"
+],
+"S103": [
+"1KS (in pit)",
+"1KS 피트 안전 스위치"
+],
+"S103A": [
+"1KS (pit>1.5m)",
+"1KS 피트 안전 스위치(피트 1.5m 초과)"
+],
+"S104": [
+"Compensation rope switch",
+"보상 로프 스위치"
+],
+"S105": [
+"Governor rope slack (Car)",
+"조속기 로프 이완 스위치(카측)"
+],
+"S105A": [
+"Governor rope slack (Countweight)",
+"조속기 로프 이완 스위치(균형추측)"
+],
+"S106": [
+"Car buffer switch",
+"카 완충기 스위치"
+],
+"S106A": [
+"Countweight buffer switch",
+"균형추 완충기 스위치"
+],
+"S107": [
+"1LS (Bottom)",
+"1LS 최하층 파이널 리미트"
+],
+"S108": [
+"2LS (Top)",
+"2LS 최상층 파이널 리미트"
+],
+"S109": [
+"Car governor",
+"카 조속기 스위치"
+],
+"S109A": [
+"Countweight governor",
+"균형추 조속기 스위치"
+],
+"S110": [
+"Main rope slack",
+"메인 로프 이완 스위치"
+],
+"S111": [
+"Safety gear link switch",
+"비상정지장치 링크 스위치"
+],
+"S113": [
+"Car fixing switch (CFS)",
+"카 고정 스위치(CFS)"
+],
+"S114": [
+"Remote stop switch",
+"원격 정지 스위치"
+],
+"S115": [
+"Emergency exit (MLS)",
+"비상구출구 스위치(MLS)"
+],
+"S116": [
+"Emergency stop in COP",
+"카 조작반 비상정지"
+],
+"S117": [
+"Guard rail switch",
+"카 상부 난간 스위치"
+],
+"S118": [
+"Inspection switch in car",
+"카 점검 운전 스위치"
+],
+"S120": [
+"Emergency switch in control cabinet",
+"제어반 비상(점검) 스위치"
+],
+"S122": [
+"Main motor emergency stop switch",
+"메인 모터 비상정지 스위치"
+],
+"S201": [
+"Front car door",
+"앞쪽 카 도어 스위치"
+],
+"S201A": [
+"Front car door",
+"앞쪽 카 도어 스위치"
+],
+"S203": [
+"Rear car door",
+"뒤쪽 카 도어 스위치"
+],
+"S203A": [
+"Rear car door",
+"뒤쪽 카 도어 스위치"
+],
+"S212N": [
+"n floor front landing door",
+"n층 앞쪽 승강장 도어 스위치"
+],
+"S212": [
+"Bottom floor front landing door",
+"최하층 앞쪽 승강장 도어 스위치"
+],
+"S214N": [
+"n Floor rear landing door",
+"n층 뒤쪽 승강장 도어 스위치"
+],
+"S214": [
+"Bottom floor rear landing door",
+"최하층 뒤쪽 승강장 도어 스위치"
+],
+"T11": [
+"11T transformer",
+"11T 변압기"
+],
+"T12": [
+"12T transformer (AC15V)",
+"12T 변압기(AC15V)"
+],
+"T7": [
+"7T transformer (1AC)",
+"7T 변압기(단상)"
+],
+"T51B": [
+"B51T transformer",
+"B51T 변압기"
+],
+"T04": [
+"Transformer - door motor AT85",
+"도어 모터용 변압기(AT85)"
+],
+"T05": [
+"Transformer - door motor 45T",
+"도어 모터용 변압기(45T)"
+],
+"V01": [
+"DC door motor",
+"DC 도어 모터"
+],
+"V02": [
+"DC contactor rectifier",
+"DC 접촉기용 정류기"
+],
+"VD1": [
+"DC24V rectifier (landing power)",
+"DC24V 정류기(승강장 전원)"
+],
+"VD2": [
+"DC24V rectifier (cage & controller power)",
+"DC24V 정류기(카·제어기 전원)"
+],
+"VD3": [
+"Emergency brake rectifier (+)",
+"비상 브레이크 정류기(+)"
+],
+"VD4": [
+"Emergency brake rectifier (-)",
+"비상 브레이크 정류기(−)"
+],
+"X00": [
+"Control cabinet outlet",
+"제어반 콘센트"
+],
+"X46": [
+"Car outlet",
+"카 콘센트"
+],
+"X47": [
+"Drive outlet",
+"구동부 콘센트"
+],
+"X48": [
+"Pit outlet",
+"피트 콘센트"
+],
+"X20": [
+"Car Duct",
+"카 덕트"
+],
+"X30": [
+"Hoistway Cable DC24V",
+"승강로 케이블 DC24V"
+],
+"X31": [
+"Hoistway cable interphone",
+"승강로 케이블 인터폰"
+],
+"X40": [
+"Traveling cable car bus",
+"이동 케이블 카 통신"
+],
+"X41": [
+"Traveling cable DC24V",
+"이동 케이블 DC24V"
+],
+"X42": [
+"Traveling cable interphone",
+"이동 케이블 인터폰"
+],
+"X43": [
+"Traveling cable Safety line",
+"이동 케이블 안전회로"
+],
+"X44": [
+"Traveling cable 1AC",
+"이동 케이블 단상 전원"
+],
+"X45": [
+"Traveling cable Emergency power",
+"이동 케이블 비상 전원"
+],
+"Y01": [
+"Brake solenoid (TK50G)",
+"브레이크 솔레노이드(TK50G)"
+],
+"Y02": [
+"Brake solenoid (CPIK-R)",
+"브레이크 솔레노이드(CPIK-R)"
+],
+"Y03": [
+"Brake solenoid (CPI-300R)",
+"브레이크 솔레노이드(CPI-300R)"
+],
+"Y04": [
+"Brake solenoid (TK50M/TK50CS)",
+"브레이크 솔레노이드(TK50M·CS)"
+],
+"Y05": [
+"Brake solenoid (TK50E)",
+"브레이크 솔레노이드(TK50E)"
+],
+"Y06": [
+"Governor trip brake solenoid (TK50M/TK50CS)",
+"조속기 트립 솔레노이드"
+],
+"Y07": [
+"Governor reset brake solenoid (TK50M/TK50CS)",
+"조속기 리셋 솔레노이드"
+],
+"Y08": [
+"Countweight trip brake solenoid (TK50M/TK50CS)",
+"균형추 트립 솔레노이드"
+],
+"Y09": [
+"Countweight reset brake solenoid (TK50M/TK50CS)",
+"균형추 리셋 솔레노이드"
+],
+"Z01": [
+"Noise filter",
+"노이즈 필터"
+],
+"Z02": [
+"EMI Noise filter (4φ)",
+"EMI 노이즈 필터(4선)"
+],
+"Z03": [
+"Surge protector",
+"서지 보호기"
+],
+"Z04": [
+"Light safe unit",
+"조명 안전 유닛"
+],
+"Z05": [
+"EMI Noise filter (Communication)",
+"EMI 노이즈 필터(통신)"
+],
+"Z06": [
+"EMI Noise filter",
+"EMI 노이즈 필터"
+],
+"Z08": [
+"EMI Noise filter (1φ)",
+"EMI 노이즈 필터(단상)"
+]
+},
+"trim": 1,
+"kind": {
+"A": "부품·보드",
+"B": "센서·엔코더(비전기량↔전기량 변환)",
+"E": "조명",
+"F": "보호기기(차단기·퓨즈)",
+"G": "전원·인버터",
+"H": "표시·신호기기",
+"K": "릴레이·접촉기",
+"L": "리액터(코일)",
+"M": "모터·팬",
+"P": "계기·계수기",
+"R": "저항·온도센서",
+"S": "스위치",
+"T": "변압기",
+"U": "전기량 변환기",
+"V": "정류기·반도체",
+"X": "단자·플러그·콘센트",
+"Y": "브레이크·솔레노이드",
+"Z": "필터·서지 보호기"
+},
+"loc": {
+"E": "외부",
+"F": "카",
+"M": "기계(구동부)",
+"S": "승강로",
+"T": "기계실",
+"TS": "제어반"
+}
+},
+{
+"name": "TK TK-50Li (TAC-50K 계열)",
+"match": "7KFEA017",
+"src": "tk-50li 회로도 2~3쪽 LIST OF COMPONENTS",
+"abbr": {
+"CPUA": [
+"MAIN CONTROL BOARD",
+"메인 제어 보드 · 도면 12번"
+],
+"IOC": [
+"INPUT OUTPUT BOARD",
+"입출력 보드 · 도면 15·18·19·22·36번"
+],
+"CTCR": [
+"CAN TO CAN REPEATER",
+"CAN-CAN 리피터"
+],
+"CTCM": [
+"CAN TO CAN MULTIPLEXER",
+"CAN-CAN 멀티플렉서 · 도면 32·101번"
+],
+"BRC": [
+"BRAKE CONTROLLER",
+"브레이크 제어기 · 도면 23번"
+],
+"RGPS": [
+"ROPE GRIPPER POWER SUPPLY",
+"로프 그리퍼 전원 · 도면 26번"
+],
+"MEMP": [
+"MEMORY BACK-UP POWER",
+"메모리 백업 전원 · 도면 12번"
+],
+"CPPI": [
+"CONTROL PANEL POSITION IND.",
+"제어반 위치 표시기 · 도면 32번"
+],
+"CN": [
+"CAR NODE PCB",
+"카 노드 보드 · 도면 42·43·51~54번"
+],
+"HN": [
+"HALL NODE PCB",
+"홀(승강장) 노드 보드 · 도면 60~65번"
+],
+"CLW": [
+"CAR LOAD WEIGHER",
+"카 하중 검출기 · 도면 19번"
+],
+"D2SB": [
+"DUPLEX TO SINGLE CONTROL PCB",
+"군관리→단독 전환 보드 · 도면 31번"
+],
+"MCC": [
+"MOTOR CONTACTOR CONTROL",
+"IOC 릴레이: 모터 접촉기 제어"
+],
+"BRKC": [
+"BRAKE CONTROL",
+"IOC 릴레이: 브레이크 제어"
+],
+"SAFC": [
+"SAFETY CONTROL BY SOFTWARE",
+"IOC 릴레이: 소프트웨어 안전 제어"
+],
+"SAFETSX": [
+"SAFETY CONTROL BY ETSD",
+"IOC 릴레이: ETSD 안전 제어"
+],
+"2ER": [
+"KOREA 2'ND FIRE OPERATION RELAY",
+"IOC 릴레이: 2차 소방 운전"
+],
+"CDCF": [
+"CAR DOOR CONTACT FRONT",
+"IOC 릴레이: 앞 카도어 접점"
+],
+"HDIF": [
+"HOISTWAY DOOR INTERLOCK FRONT",
+"IOC 릴레이: 앞 승강장도어 인터록"
+],
+"CDCR": [
+"CAR DOOR CONTACT REAR",
+"IOC 릴레이: 뒤 카도어 접점"
+],
+"HDIR": [
+"HOISTWAY DOOR INTERLOCK REAR",
+"IOC 릴레이: 뒤 승강장도어 인터록"
+],
+"NFB": [
+"BUILDING SIDE (3P)",
+"건물 측 3극 배선용 차단기 · 도면 8번"
+],
+"1S": [
+"CONTROLLER SIDE (3P, 4P)",
+"제어반 측 주 차단기 · 도면 9번"
+],
+"CB1": [
+"CONTROL POWER (2P) 6A",
+"제어 전원 차단기 6A · 도면 12번"
+],
+"CB2": [
+"ROPE GRIPPER POWER (2P) 6A",
+"로프 그리퍼 전원 차단기 6A · 도면 19번"
+],
+"CB4": [
+"CAR LIGHT (2P) 6A",
+"카 조명 차단기 6A · 도면 9번"
+],
+"CB5": [
+"WELL LIGHT (2P) 6A",
+"승강로 조명 차단기 6A · 도면 11번"
+],
+"CB6": [
+"SAFETY CIRCUIT (1P) 1A",
+"안전회로 차단기 1A · 도면 13번"
+],
+"CB7": [
+"AC1B (DLT,DLB,DOOR) CIRCUIT (1P) 1A",
+"AC1B(DLT·DLB·도어) 회로 차단기 1A · 도면 13번"
+],
+"CBG": [
+"Group Power (2P) 16A",
+"군관리 전원 차단기 16A · 도면 9번"
+],
+"RGC1": [
+"ROPE GRIPPER CONTROL 1",
+"로프 그리퍼 제어 릴레이(DC24) · 도면 26번"
+],
+"RGC2": [
+"ROPE GRIPPER ACKNOWLEDGE",
+"로프 그리퍼 확인 릴레이(DC24) · 도면 26번"
+],
+"FS": [
+"FIRE SERVICE (KS)",
+"소방 운전 릴레이(KS, DC24) · 도면 38번"
+],
+"D2S": [
+"DUPLEX TO SINGLE CONTROL",
+"군관리→단독 전환 릴레이"
+],
+"CSTO": [
+"CAR STOP OVERRIDE",
+"카 정지 무시 릴레이(DC24) · 도면 42번"
+],
+"FSRI": [
+"FIRE SERVICE INDICATOR 1'ST (KS)",
+"1차 소방 표시 릴레이(DC24) · 도면 42번"
+],
+"CLFS": [
+"CAR LIGHT FAN SERVICE",
+"카 조명·팬 릴레이(DC24) · 도면 42번"
+],
+"ARSTP": [
+"ARD STOP",
+"ARD 정지 릴레이(DC24) · 도면 8번"
+],
+"RBRY": [
+"ROPE BRAKER CONTROL (KR ONLY)",
+"로프 브레이크 제어 릴레이(AC220) · 도면 13번"
+],
+"WLR": [
+"WELL LIGHT LATCH RELAY",
+"승강로 조명 래치 릴레이(AC220)"
+],
+"DT": [
+"DOOR OPEN TIME RELAY",
+"문열림 시간 릴레이(DC24) · 도면 71·75~78번"
+],
+"DCN": [
+"DOOR CLOSE NUDGING",
+"강제 문닫힘(너징) 릴레이(DC24) · 도면 77·78번"
+],
+"OBRY": [
+"OBSERVATION LAMP CONTROL RELAY",
+"전망등 제어 릴레이(DC24) · 도면 44번"
+],
+"INSDZ": [
+"Door Zone (INSPECTION OPERATION)",
+"점검 운전 도어존 릴레이(DC24) · 도면 71·75~78번"
+],
+"WLC": [
+"WELL LIGHT CONTACTOR",
+"승강로 조명 접촉기(AC220)"
+],
+"1S00": [
+"MAIN CONTACTOR",
+"메인 접촉기(AC380·220) · 도면 12번"
+],
+"MCP": [
+"MAIN CONTACTOR PILOT",
+"메인 접촉기 파일럿(AC220) · 도면 22번"
+],
+"MCP2": [
+"MAIN CONTACTOR PILOT",
+"메인 접촉기 파일럿(DC110) · 도면 22B·C"
+],
+"MC1": [
+"MAIN CONTACTOR 1",
+"메인 접촉기 1(AC220) · 도면 22번"
+],
+"MC2": [
+"MAIN CONTACTOR 2",
+"메인 접촉기 2(AC220) · 도면 22B·C"
+],
+"BRK": [
+"BRAKE CONTACTOR",
+"브레이크 접촉기(AC220) · 도면 22번"
+],
+"DZP": [
+"DOOR ZONE PASS CONTACTOR",
+"도어존 통과 접촉기(DC24) · 도면 22C"
+],
+"HDIF1": [
+"HOISTWAY DOOR INTERLOCK FRONT1 (EN)",
+"앞 승강장도어 인터록 1(AC220) · 도면 24번"
+],
+"HDIF2": [
+"HOISTWAY DOOR INTERLOCK FRONT2 (EN)",
+"앞 승강장도어 인터록 2(AC220) · 도면 24번"
+],
+"HDIR1": [
+"HOISTWAY DOOR INTERLOCK REAR1 (EN)",
+"뒤 승강장도어 인터록 1(AC220) · 도면 24번"
+],
+"HDIR2": [
+"HOISTWAY DOOR INTERLOCK REAR2 (EN)",
+"뒤 승강장도어 인터록 2(AC220) · 도면 24번"
+],
+"DZ1": [
+"DOOR ZONE 1 CONTACTOR / DOOR ZONE #1 (LANDING SENSOR)",
+"도어존 1(착상 센서·접촉기 DC24) · 도면 25번"
+],
+"DZ2": [
+"DOOR ZONE 2 CONTACTOR / DOOR ZONE #2 (LANDING SENSOR)",
+"도어존 2(착상 센서·접촉기 DC24) · 도면 25번"
+],
+"DZC": [
+"DOOR ZONE CONTROL CONTACTOR",
+"도어존 제어 접촉기(DC24) · 도면 25번"
+],
+"RFD": [
+"RESCUE FIRE DETECTION (ISRAEL)",
+"구출 화재 감지(이스라엘용) · 도면 38번"
+],
+"11T": [
+"380V --> 220V",
+"변압기 380V→220V(단상) · 도면 9번"
+],
+"7T": [
+"DOWN TRANS (1KV) 380-->220V",
+"강압 변압기 1kVA 380V→220V · 도면 12번"
+],
+"B50T": [
+"DOWN TRANS 220V --> 115V",
+"강압 변압기 220V→115V · 도면 23번"
+],
+"40T": [
+"DOWN TRANS 220V --> 110V",
+"강압 변압기 220V→110V · 도면 26번"
+],
+"ARD": [
+"AUTOMATIC RESCUE DEVICE (3 PHASE)",
+"정전 자동구출 장치(3상) · 도면 8번"
+],
+"PL": [
+"PILOT LAMP AC 380V",
+"전원 표시등(AC380V) · 도면 9번"
+],
+"CT": [
+"CURRENT SENSOR",
+"전류 센서 · 도면 9번"
+],
+"CON": [
+"CONCENT (OUTLET)",
+"콘센트 · 도면 9~11번"
+],
+"U-SA1": [
+"SURGE PROTECTOR (3P)",
+"서지 보호기(3극) · 도면 9번"
+],
+"NF": [
+"NOISE FILTER",
+"노이즈 필터 · 도면 12번"
+],
+"SMPS": [
+"SWITCHING MODE POWER SUPPLY 220-->26",
+"정전압 전원 220V→DC26V · 도면 12번"
+],
+"BR1": [
+"BRIDGE RECTIFIER",
+"브리지 정류기(교류→직류) · 도면 12번"
+],
+"BR2": [
+"BRIDGE RECTIFIER",
+"브리지 정류기(교류→직류) · 도면 12번"
+],
+"WTB": [
+"WIRING TERMINAL BLOCK",
+"배선 단자대 · 도면 14번"
+],
+"FLT": [
+"EMI NOISE FILTER",
+"EMI 노이즈 필터 · 도면 18번"
+],
+"ACL": [
+"AC REACTOR",
+"AC 리액터 · 도면 18번"
+],
+"DCL": [
+"DC REACTOR / DISCRETE DOOR CLOSE LIMIT",
+"DC 리액터(도면 18번) 또는 도어 닫힘 리미트(카)"
+],
+"RX": [
+"OUTPUT REACTOR (TK-55L)",
+"출력 리액터(TK-55L) · 도면 18번"
+],
+"CPIK": [
+"INVERTER",
+"인버터 · 도면 18번"
+],
+"EN": [
+"ENCODER",
+"엔코더 · 도면 18번"
+],
+"PTC": [
+"TEMPERATURE SENSOR",
+"온도 센서 · 도면 18번"
+],
+"RTL50": [
+"TEMPERATURE SENSOR",
+"온도 센서 · 도면 28번"
+],
+"NTSR": [
+"WEEK TIMER (LE7D-2)",
+"주간 타이머 · 도면 37번"
+],
+"MT4402": [
+"DAY TIMER",
+"일일 타이머 · 도면 37번"
+],
+"CORE": [
+"RING CORE",
+"링 코어(노이즈 억제) · 도면 12번"
+],
+"EDS-205": [
+"Ethernet Switch (ESW)",
+"이더넷 스위치 · 도면 31번"
+],
+"ESW": [
+"Ethernet Switch",
+"이더넷 스위치 · 도면 31번"
+],
+"WLS": [
+"WELL LIGHT SWITCH IN SW PANEL",
+"승강로 조명 스위치(제어반)"
+],
+"WS": [
+"WELL LIGHT SWITCH IN OTHER",
+"승강로 조명 스위치(건물 측)"
+],
+"MS": [
+"MAIN SWITCH",
+"메인 스위치(제어반)"
+],
+"DSTP": [
+"EMERGENCY STOP SWITCH (CONTROL PANEL)",
+"비상정지 스위치(제어반)"
+],
+"SLS": [
+"GOVERNOR SWITCH",
+"조속기 스위치(기계실)"
+],
+"MSTP": [
+"EMERGENCY STOP SW (MACHINE ROOM, MOTOR)",
+"비상정지 스위치(기계실 모터 옆)"
+],
+"DZS": [
+"DOOR ZONE LAMP ON/OFF SWITCH",
+"도어존 램프 스위치(제어반)"
+],
+"1KS": [
+"SAFETY SWITCH IN PIT",
+"피트 안전 스위치"
+],
+"CPS1": [
+"LIMIT SWITCH TO DETECT ROPE STRENGTH",
+"로프 장력 감지 리미트 스위치(피트)"
+],
+"BUF": [
+"BUFFER SWITCH (CAR, COUNTER)",
+"완충기 스위치(카·균형추, 피트)"
+],
+"1LS": [
+"FINAL LIMIT SWITCH FOR UPPER SIDE",
+"상부 파이널 리미트 스위치(승강로)"
+],
+"2LS": [
+"FINAL LIMIT SWITCH FOR LOWER SIDE",
+"하부 파이널 리미트 스위치(승강로)"
+],
+"SOLS": [
+"GOVERNOR SW IN SAFETY GEAR",
+"비상정지장치 연동 스위치(카)"
+],
+"RSTP": [
+"EMERGENCY STOP SWITCH (CAR TOP)",
+"카 상부 비상정지 스위치"
+],
+"MLS": [
+"SWITCH FOR EMERGENCY EXIT",
+"비상구출구 스위치(카 상부)"
+],
+"CSTP": [
+"EMERGENCY STOP SWITCH (COP)",
+"카 조작반 비상정지 스위치"
+],
+"INS": [
+"CAR TOP INSPECTION SWITCH",
+"카 상부 점검 스위치"
+],
+"EMR": [
+"EMERGENCY SWITCH (CONTROL PANEL)",
+"제어반 비상(점검) 스위치"
+],
+"GLS": [
+"CAR GATE LIMIT SWITCH (FRONT)",
+"앞 카도어 스위치"
+],
+"RGLS": [
+"CAR GATE LIMIT SWITCH (REAR)",
+"뒤 카도어 스위치"
+],
+"BSLM": [
+"BRAKE SWITCH MAIN",
+"메인 브레이크 스위치"
+],
+"BSLE": [
+"BRAKE SWITCH EMERGENCY",
+"비상 브레이크 스위치"
+],
+"LVU": [
+"LEVEL UP",
+"착상 센서(위)"
+],
+"LVD": [
+"LEVEL DOWN",
+"착상 센서(아래)"
+],
+"ECNT": [
+"ETSD SENSOR COUNT",
+"ETSD 센서 카운트"
+],
+"EDET": [
+"ETSD SENSOR DETECT",
+"ETSD 센서 감지"
+],
+"SDT": [
+"SLOW DOWN TOP",
+"상부 감속 스위치"
+],
+"SDB": [
+"SLOW DOWN BOTTOM",
+"하부 감속 스위치"
+],
+"DLT": [
+"DIRECTION LIMIT TOP",
+"상부 방향 리미트"
+],
+"DLB": [
+"DIRECTION LIMIT BOTTOM",
+"하부 방향 리미트"
+],
+"IRTL": [
+"INSPECTION RESCUE TOP LIMIT",
+"점검·구출 상부 리미트"
+],
+"SEIS": [
+"SEISMIC DETECT",
+"지진 감지(기계실)"
+],
+"FSM": [
+"FIRE SERVICE SENSOR - MAIN",
+"화재 감지(주)"
+],
+"FSX": [
+"FIRE SERVICE SENSOR - AUX",
+"화재 감지(보조)"
+],
+"TSDS": [
+"TOP SIDE DISTANCE SENSOR (2-STEP)",
+"상부 거리 센서(TSVAN)"
+],
+"BSDS": [
+"BOTTOM SIDE DISTANCE SENSOR",
+"하부 거리 센서(BSVAN)"
+],
+"FSH1": [
+"FIRE SERVICE - HALL - MAIN",
+"승강장 소방 스위치"
+],
+"FSC1": [
+"FIRE SERVICE - ON CAR",
+"카 소방 스위치"
+],
+"FSC2K": [
+"FIRE SERVICE - 2'ND (KOREA)",
+"2차 소방 스위치(카)"
+],
+"ATB": [
+"ATTENDANT BYPASS PUSH BUTTON",
+"운전원 통과 버튼(카)"
+],
+"ATDB": [
+"ATTENDANT DOWN PUSH BUTTON",
+"운전원 하강 버튼(카)"
+],
+"ATT": [
+"ATTENDANT SERVICE",
+"운전원 운전(카)"
+],
+"ATUB": [
+"ATTENDANT UP PUSH BUTTON",
+"운전원 상승 버튼(카)"
+],
+"DCB": [
+"DOOR CLOSE BUTTON",
+"문닫힘 버튼"
+],
+"DOB": [
+"DOOR OPEN BUTTON",
+"문열림 버튼"
+],
+"DOL": [
+"DISCRETE DOOR OPEN LIMIT",
+"도어 열림 리미트"
+],
+"DD": [
+"DOOR DISCONNECT",
+"도어 차단"
+],
+"DHB": [
+"DOOR HOLD BUTTON",
+"문열림 유지 버튼"
+],
+"EE": [
+"ELECTRIC EYE",
+"광전 장치(세이프티 레이)"
+],
+"EPNP": [
+"EMERGENCY POWER NORMAL POWER",
+"비상/상용 전원 전환(건물)"
+],
+"FALI": [
+"FAILURE INDICATOR",
+"고장 표시"
+],
+"ISC": [
+"INDEPENDENT SERVICE",
+"전용 운전"
+],
+"INCT": [
+"INSPECTION - CAR TOP",
+"점검 운전(카 상부)"
+],
+"INCN": [
+"INSPECTION - CONTROLLER",
+"점검 운전(제어반)"
+],
+"INCTM": [
+"INSPECTION CAR TOP MONITOR",
+"카 상부 점검 감시"
+],
+"INCTU": [
+"INSPECTION CAR TOP UP",
+"카 상부 점검 상승"
+],
+"INCTD": [
+"INSPECTION CAR TOP DOWN",
+"카 상부 점검 하강"
+],
+"INRB": [
+"INSPECTION RUN BUG",
+"점검 운전 버튼(제어반)"
+],
+"INRBM": [
+"INSPECTION RUN BUG MONITOR",
+"점검 운전 감시(제어반)"
+],
+"LWA": [
+"LOAD WEIGHER - ANTI NUISANCE",
+"하중 검출(장난 호출 방지)"
+],
+"LWB": [
+"LOAD WEIGHER - BYPASS",
+"하중 검출(만원 통과)"
+],
+"LWD": [
+"LOAD WEIGHER - DISPATCH",
+"하중 검출(배차)"
+],
+"LWO": [
+"LOAD WEIGHER - OVERLOAD",
+"하중 검출(과부하)"
+],
+"SE": [
+"SAFETY EDGE - FRONT",
+"세이프티 슈(앞)"
+],
+"SER": [
+"SAFETY EDGE - REAR",
+"세이프티 슈(뒤)"
+],
+"DTOK": [
+"DRIVE TEMPERATURE - OK",
+"구동부 온도 정상"
+],
+"LPS": [
+"CAR LIGHT POWER SWITCH",
+"카 조명 전원 스위치"
+]
+}
+},
+{
+"name": "오티스 시그마 계열 (SIGMA 전기 표준 약어)",
+"match": [
+"SIGMA",
+"C1ST",
+"R5SC"
+],
+"src": "2Si210 회로도 파트1 1쪽 NAME AND ABBREVIATION",
+"abbr": {
+"MB": [
+"Magnet Brake",
+"브레이크(기계실)"
+],
+"RE": [
+"Rotary Encoder",
+"엔코더(기계실)"
+],
+"LDC": [
+"Leveling Device Center",
+"착상용 센서(중앙)"
+],
+"LDU": [
+"Leveling Device Up",
+"착상용 센서(위)"
+],
+"LDD": [
+"Leveling Device Down",
+"착상용 센서(아래)"
+],
+"LDCX": [
+"Leveling Device Center Auxiliary",
+"착상용 센서(중앙 보조)"
+],
+"LDP": [
+"Leveling Device Position",
+"착상용 센서(위치)"
+],
+"MSB": [
+"Maintenance Switch Button",
+"안전 스위치(리모콘)"
+],
+"EMSU": [
+"Emergency Stop Switch Upper Car",
+"카 상부 비상정지 스위치"
+],
+"EES": [
+"Emergency Exit Switch",
+"비상구출구 스위치"
+],
+"BZ": [
+"Buzzer",
+"부저"
+],
+"EMPU": [
+"Emergency Power Unit",
+"비상전원장치(카 안)"
+],
+"WS": [
+"Wall Socket",
+"전원 소켓(카 하부)"
+],
+"LW2": [
+"Load Weighing Device 20%",
+"부하검출장치 20%"
+],
+"LW8": [
+"Load Weighing Device 80%",
+"부하검출장치 80%"
+],
+"LW11": [
+"Load Weighing Device 110%",
+"부하검출장치 110%(과부하)"
+],
+"DFTR": [
+"Differential Transformer",
+"부하검출 차동변압기"
+],
+"SES": [
+"Safety Edge Shoe Left(Right)",
+"세이프티 슈(왼쪽·오른쪽)"
+],
+"PSES": [
+"Photo Safety Edge Shoe Left(Right)",
+"포토 세이프티 슈"
+],
+"GONG": [
+"Gong",
+"도착 예보 공"
+],
+"CHIME": [
+"Chime",
+"도착 예보 차임"
+],
+"AAN": [
+"Auto Announcement",
+"자동 안내 장치"
+],
+"CDLD": [
+"Car Door Locking Device",
+"카 도어 잠금장치"
+],
+"DLM": [
+"Door Lock Magnet",
+"도어 록 마그넷"
+],
+"BGMS": [
+"Back Ground Music Speaker",
+"배경음악 스피커"
+],
+"CDS": [
+"Car Door Switch",
+"카 도어(게이트) 스위치"
+],
+"SCS": [
+"Safety Catch Switch",
+"비상정지장치(세이프티) 스위치"
+],
+"DOLS": [
+"Door Open Limit Switch",
+"열림 극한 스위치"
+],
+"DCLS": [
+"Door Close Limit Switch",
+"닫힘 극한 스위치"
+],
+"DTH": [
+"Door Thermal",
+"도어 모터 과열 감지"
+],
+"SEDS": [
+"Side Exit Door Switch",
+"측면 비상구 도어 스위치"
+],
+"SD1U": [
+"Slow Down Switch 1U",
+"감속 스위치 1U(상승 1단)"
+],
+"SD2U": [
+"Slow Down Switch 2U",
+"감속 스위치 2U"
+],
+"SD3U": [
+"Slow Down Switch 3U",
+"감속 스위치 3U"
+],
+"SD4U": [
+"Slow Down Switch 4U",
+"감속 스위치 4U"
+],
+"SD5U": [
+"Slow Down Switch 5U",
+"감속 스위치 5U"
+],
+"SD6U": [
+"Slow Down Switch 6U",
+"감속 스위치 6U"
+],
+"SD1D": [
+"Slow Down Switch 1D",
+"감속 스위치 1D(하강 1단)"
+],
+"SD2D": [
+"Slow Down Switch 2D",
+"감속 스위치 2D"
+],
+"SD3D": [
+"Slow Down Switch 3D",
+"감속 스위치 3D"
+],
+"SD4D": [
+"Slow Down Switch 4D",
+"감속 스위치 4D"
+],
+"SD5D": [
+"Slow Down Switch 5D",
+"감속 스위치 5D"
+],
+"SD6D": [
+"Slow Down Switch 6D",
+"감속 스위치 6D"
+],
+"UL": [
+"Up Limit Switch",
+"상승 리미트 스위치"
+],
+"DL": [
+"Down Limit Switch",
+"하강 리미트 스위치"
+],
+"FLU": [
+"Final Limit Switch Up",
+"상부 파이널 리미트 스위치"
+],
+"FLD": [
+"Final Limit Switch Down",
+"하부 파이널 리미트 스위치"
+],
+"LDS": [
+"Landing Door Locking Switch",
+"승강장 도어 스위치"
+],
+"CRS": [
+"Compensation Chain Rope Switch",
+"보상 체인·로프 스위치"
+],
+"OBSC": [
+"Oil Buffer Switch Car Side",
+"카측 유압 완충기 스위치"
+],
+"OBSW": [
+"Oil Buffer Switch C'WT Side",
+"균형추측 유압 완충기 스위치"
+],
+"GSS": [
+"Governor Slack Switch",
+"조속기 로프 이완 스위치"
+],
+"PKS": [
+"Parking Switch",
+"파킹 스위치"
+],
+"FMS": [
+"Fireman's Switch",
+"소방 스위치"
+],
+"FRS": [
+"Fire Return Signal (Switch)",
+"화재 관제 신호"
+],
+"EQS": [
+"Earthquake Signal (Switch)",
+"지진 신호"
+],
+"VIP": [
+"Very Important Person Switch",
+"VIP 운전 스위치"
+],
+"GRS": [
+"Governor Rope Switch",
+"조속기 스위치(기계실)"
+],
+"C1ST": [
+"Start Command",
+"운전 지령용 접촉기"
+],
+"C1BR": [
+"Brake",
+"브레이크 지령용 접촉기"
+],
+"C1BS": [
+"Brake Sub",
+"15B 보조 접촉기"
+],
+"C1VD": [
+"Voltage Discharge",
+"필터 콘덴서 전압 방전용 접촉기"
+],
+"C7NP": [
+"Normal Power",
+"정상 전원 확인 접촉기"
+],
+"C4AC": [
+"Air-Conditioner",
+"에어컨 운전용 접촉기"
+],
+"R7LF": [
+"Light Auto-Flickering",
+"조명 자동 점멸 릴레이"
+],
+"R5SC": [
+"Safety Check",
+"안전회로 확인 릴레이"
+],
+"R5SX": [
+"Safety Auxiliary",
+"안전회로 확인 보조 릴레이"
+],
+"R2LD": [
+"Landing Door Lock",
+"승강장 도어 닫힘 확인 릴레이"
+],
+"R2CD": [
+"Car Door Lock",
+"카 도어 닫힘 확인 릴레이"
+],
+"R2DM": [
+"Door Lock Magnet",
+"도어 록 마그넷 지령 릴레이"
+],
+"R2CL": [
+"Close Command",
+"도어 닫힘 지령 릴레이"
+],
+"R2OP": [
+"Open Command",
+"도어 열림 지령 릴레이"
+],
+"R2OC": [
+"Open & Close",
+"열림·닫힘 확인 릴레이"
+],
+"R1ML": [
+"Micro-Leveling",
+"미세 착상 지령 릴레이"
+],
+"R4RO": [
+"Rescue Operation",
+"구출 운전 지령 릴레이"
+],
+"R4RX": [
+"Rescue Operation Auxiliary",
+"구출 운전 보조 릴레이"
+],
+"R4AC": [
+"Air-Conditioner",
+"에어컨 운전 릴레이"
+],
+"R1HI": [
+"Normal Switch (High)",
+"고속(정상) 운전 확인 릴레이"
+],
+"R4EQ": [
+"Earthquake",
+"지진 발생 확인 릴레이"
+],
+"R2OZ": [
+"Out Of Open Zone",
+"도어 열림 구간 밖 확인 릴레이"
+],
+"R2UL": [
+"Unlocking Check",
+"카 도어 잠금장치 해제 확인 릴레이"
+],
+"R9BZ": [
+"Buzzer",
+"안전 이상 부저 출력 릴레이"
+],
+"R9BR": [
+"Buzzer Reset",
+"부저 리셋 릴레이"
+],
+"R9EC": [
+"Emergency Call",
+"조작반 비상호출 확인 릴레이"
+],
+"R9SF": [
+"Safety Failure",
+"감시반 안전 이상 출력 릴레이"
+],
+"R4RF": [
+"Return Finished",
+"귀착 완료 릴레이"
+],
+"R4FS": [
+"Fire Signal (Switch) Input",
+"화재 관제 입력 릴레이"
+],
+"R4ES": [
+"Emergency Switch Input",
+"리콜 스위치 입력 릴레이"
+],
+"R4EX": [
+"Emergency Auxiliary 1",
+"국내 비상운전 확인 1"
+],
+"R4EY": [
+"Emergency Auxiliary 2",
+"국내 비상운전 확인 2"
+],
+"R4EZ": [
+"Emergency Auxiliary 3",
+"국내 비상운전 확인 3"
+],
+"R4FM": [
+"Fireman's Switch Input",
+"소방 운전 확인 릴레이"
+],
+"R4F1": [
+"1'st Fireman's Switch Input",
+"1차 소방 스위치 입력 릴레이"
+],
+"R4F2": [
+"2'nd Fireman's Switch Input",
+"2차 소방 스위치 입력 릴레이"
+],
+"R7GP": [
+"Generator Power",
+"자가발전 전원 확인 릴레이"
+],
+"R7NP": [
+"Normal Power",
+"정상 전원 확인 릴레이"
+],
+"R9GS": [
+"Generator Auto Switch Input",
+"자가발전 자동 스위치 입력 릴레이"
+],
+"R9CT": [
+"Continuous",
+"계속 운전 확인 릴레이"
+],
+"R9RT": [
+"Return",
+"귀착 운전 확인 릴레이"
+],
+"R4AR": [
+"All Lift Returned",
+"전 대수 귀착 완료 릴레이"
+],
+"R9MT": [
+"Machine Room Temperature",
+"기계실 온도 이상 확인 릴레이"
+],
+"R4RS": [
+"Rescue Switch Input",
+"구출 운전 스위치 입력 릴레이"
+],
+"MB.SW": [
+"Magnet Brake Switch",
+"브레이크 스위치"
+],
+"MB.PR": [
+"Magnet Brake Parallel Resistor",
+"브레이크 병렬 저항"
+],
+"MB.SR": [
+"Magnet Brake Serial Resistor",
+"브레이크 직렬 저항"
+],
+"MB.C": [
+"Magnet Brake Condenser",
+"브레이크용 콘덴서"
+]
+},
+"ry": {
+"C": "접촉기",
+"R": "릴레이",
+"T": "타이머",
+"1": "운전 관련",
+"2": "도어 관련",
+"4": "관제 운전(비상 복귀) 관련",
+"5": "안전회로 관련",
+"7": "전원 감시 관련",
+"9": "감시반 관련"
+}
 }
 ]
 }
