@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.18</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.19</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1920,7 +1920,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.18";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.19";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2633,7 +2633,7 @@ window._ekOpenDV=(...a)=>openDV(...a);
   if(e.target.closest("#dvglpop [data-glopen]")){const id=e.target.closest("[data-glopen]").dataset.glopen;hsPop(null);panel();$("#dvglq").value="";render(id);return}
   if(e.target.closest("#dvglpop .gpx")||(!e.target.closest("#dvglpop")&&!e.target.closest("#glfixdlg")&&$("#dvglpop")&&!$("#dvglpop").hidden)){hsPop(null);document.querySelectorAll(".glhs.on").forEach(x=>x.classList.remove("on"))}},true);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hsPop(null)});
- /* v12.18: 수정요청을 별도 창 대신 설명창 안에서 바로 고치기 (예전 창은 '크게' 보기(body.dvfly)에서 숨겨져 안 보였음) */
+ /* v12.19: 수정요청을 별도 창 대신 설명창 안에서 바로 고치기 (예전 창은 '크게' 보기(body.dvfly)에서 숨겨져 안 보였음) */
  let fxMsg=null;
  function fxOpen(n,btn){const c=FXC[n];if(!c||!btn)return;const host=btn.closest(".glbtn")||btn;const old=host.parentNode.querySelector(".glfixin");if(old){old.remove();return}
   const loc=fxLoc()[c.key];
@@ -5032,7 +5032,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.18",d:"2026.12.21",groups:[
+ const UPD={v:"v12.19",d:"2026.12.21",groups:[
   ["new","새로 추가",[
    ["설명 바로 고치기","도면 설명 창의 [✏️ 설명 수정요청]을 누르면 그 자리에서 설명 글이 고칠 수 있는 칸으로 바뀝니다. 고치고 [적용]을 누르면 바로 반영돼요(크게 보기에서 버튼을 눌러도 창이 안 뜨던 문제 고침)."],
    ["자료실 검색창 하나로·도면 바로 크게","매뉴얼·도면 화면의 검색칸을 하나로 합쳐 제조사·기종 선택칸 아래에 두었습니다. 제조사와 기종 칸은 좌우로 나란히 놓였고, 회로도·도면 문서를 고르면 도면이 바로 화면 가득 크게 열립니다(✕ 작게로 돌아가기)."],
