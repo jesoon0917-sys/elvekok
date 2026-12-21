@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.40</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.41</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1963,7 +1963,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.40";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.41";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -5394,8 +5394,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.40",d:"2026.12.21",groups:[
+ const UPD={v:"v12.41",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["진행률 최신으로","첫 화면 AI 자료 정리 진행률을 오늘 자료 기준으로 다시 계산했습니다. 비상통화장치 매뉴얼 15개(우리컴미니·CEN·KS1104·DI-PBX2·EP-300 등)의 쪽 표시가 잘못 저장돼 3쪽만 'AI 정리본'으로 잡히던 것을 바로잡아, 이 문서들은 '스캔본 글자 인식'으로 표시됩니다."],
    ["도면 설명은 그 제조사 것만","TK 도면에서 ES를 누르면 오티스 'ES 체인' 설명이 나오던 것처럼, 다른 제조사 용어 설명이 붙던 곳 52가지(ES·LDS·FS·TOP·GOV·SOS 등)를 막았습니다. 이제 그 문서 제조사 설명 → 그 문서 기호표·부품 목록 → 없으면 '제조사마다 뜻이 다른 약어'로만 표시합니다. 중소기업 도면에도 TK·현대·오티스 전용 설명이 붙지 않습니다."],
    ["도면 모든 글자에 설명","TK TAC-50K 계열 도면 913쪽의 글자를 다시 읽어서 빠지거나 깨진 글자를 바로잡았습니다. 기호표·부품 목록에 없는 글자도 단자 번호, 릴레이 형번, 영어 낱말의 우리말 뜻, 부품 이름으로 풀어서 모든 글자를 눌러 볼 수 있습니다. 문서 앞쪽 부품 목록(LIST OF COMPONENTS)에 적힌 뜻(SLS = 조속기 스위치 기계실 등)을 그 문서 모든 도면에 적용합니다."],
    ["표·기호표는 칸 단위로 선택","부품 목록 표는 이름 칸, 설명 칸, 위치·전압 칸을 하나씩 따로 선택하고, 기호표(SYMBOLS)는 칸마다 그림과 설명을 한 번에 눌러 그 기호의 뜻을 봅니다. 옆 칸이나 아래 줄로 선택이 넘어가지 않게 했습니다."],
