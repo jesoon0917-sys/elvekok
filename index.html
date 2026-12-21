@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.21</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.22</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,6 +342,22 @@ button,.btn,.chip,.pill,label.dvtog{overflow-wrap:anywhere}
 .ekpick .eks{min-width:0}.ekpick .eks select{min-width:0}
 @media(max-width:560px){.ekpick{gap:8px}.ekpick .eks{padding:8px}.ekpick .eksl{font-size:13.5px;gap:5px;letter-spacing:-.3px}.ekpick .eksl b{width:20px;height:20px;font-size:12px}.ekpick .eks select{font-size:15px!important;padding:9px 6px!important}}
 #qfind_lib.ekq1{margin:0 0 10px}#flib[hidden],#qfind_lib[hidden]{display:none!important}
+.ekselhid{display:none!important}
+.ekpick.ekrow{grid-template-columns:1fr!important;gap:8px}
+.ekpick.ekrow .eks,.ekpick.ekrow .eks3{grid-template-columns:200px minmax(0,1fr);align-items:center;gap:12px;grid-column:auto!important}
+.ekpick.ekrow .eks[hidden],.ekpick.ekrow .eks3[hidden]{display:none}
+.ekpick.ekrow .eksl{font-size:16px}
+.ekch{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.ekch button,.ekpick.ekrow .lkind button{display:inline-flex;align-items:baseline;gap:5px;min-height:40px;padding:6px 14px;border:2px solid var(--line,#cbd2d9);border-radius:999px;background:var(--panel,#fff);color:var(--ink,#111);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap;box-shadow:none!important;background-image:none!important;flex:0 0 auto}
+.ekch button b{font-weight:800}.ekch button i{font-style:normal;font-size:12px;opacity:.6}
+.ekch button[aria-checked=true]{background:#7c3aed!important;border-color:#7c3aed;color:#fff}.ekch button[aria-checked=true] i{opacity:.85}
+@media(hover:hover){.ekch button:hover{border-color:#7c3aed}}
+.ekpick.ekrow .eks.now .ekch button{border-color:#c4b5fd}
+.ekpick.ekrow .lkind{margin:0}
+@media(max-width:760px){.ekpick.ekrow .eks,.ekpick.ekrow .eks3{grid-template-columns:1fr;gap:6px;padding:8px 10px}
+ .ekpick.ekrow .eksl{font-size:14.5px;letter-spacing:0}
+ .ekch,.ekpick.ekrow .lkind{gap:5px}
+ .ekch button,.ekpick.ekrow .lkind button{min-height:38px;padding:5px 12px;font-size:14px}}
 .lfrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:stretch}
 .lfrow select{font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line,#cbd2d9);background:var(--panel,#fff);color:var(--ink,inherit);min-width:0;flex:0 1 auto;max-width:100%}
 .lfrow select[hidden]{display:none}
@@ -1920,7 +1936,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.21";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.22";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4883,6 +4899,19 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
    if(QL)new MutationObserver(()=>{if(QL.hidden)return;let n=0;QL.querySelectorAll(".qfit[data-qdoc]").forEach(b=>{if(!inCat(DOCBY[b.dataset.qdoc])){b.remove();n++}});
     if(n&&!QL.querySelector(".qfit[data-qdoc]")&&!QL.querySelector(".ekqnone"))QL.insertAdjacentHTML("afterbegin",`<p class="small ekqnone" style="margin:8px 10px">고른 제조사·기종 안에서는 맞는 문서 이름이 없습니다. 아래 '내용에서 찾은 쪽'을 보세요.</p>`)}).observe(QL,{childList:true});
    upd()}}
+ /* v12.22 자료실 단계 가로 정리: ①제조사 ②기종을 늘 펼친 가로 버튼 줄로(숨은 select 값 바꿔 change), 단계마다 왼쪽 제목·오른쪽 버튼 */
+ {const mk=$("#lmk"),md=$("#lmd"),P=document.querySelector("#v-lib .ekpick");
+  if(mk&&md&&P){P.classList.add("ekrow");
+   const mkChips=(sel,step,all)=>{sel.classList.add("ekselhid");const g=document.createElement("div");g.className="ekch";g.setAttribute("role","radiogroup");sel.after(g);
+    const paint=()=>{const box=P.querySelector(`.eks[data-eks="${step}"]`),done=box&&box.classList.contains("done");
+     g.innerHTML=[...sel.options].filter(o=>!o.disabled).map(o=>{const m=/^(.*?)\s*\((\d+)\)\s*$/.exec(o.textContent)||[0,o.textContent,""];const nm=o.value===""?all:m[1];return `<button type="button" role="radio" data-ekv="${esc(o.value)}" aria-checked="${!!done&&o.value===sel.value}"><b>${esc(nm)}</b><i>${m[2]}</i></button>`}).join("");
+     const on=g.querySelector('[aria-checked="true"]');if(on&&g.scrollWidth>g.clientWidth)g.scrollLeft=Math.max(0,on.offsetLeft-g.clientWidth/2+on.offsetWidth/2)};
+    g.addEventListener("click",e=>{const b=e.target.closest("[data-ekv]");if(!b||b.getAttribute("aria-checked")==="true")return;sel.value=b.dataset.ekv;sel.dispatchEvent(new Event("change",{bubbles:true}))});
+    return paint};
+   const p1=mkChips(mk,1,""),p2=mkChips(md,2,"전체");
+   const T={1:["제조사","제조사를 선택하세요"],2:["기종","기종을 선택하세요"]};
+   P.querySelectorAll(".eksl").forEach((l,i)=>{const t=l.lastChild;if(t&&t.nodeType===3){const s=document.createElement("span");s.className="ekst";s.innerHTML=`<span class="ekl">${t.textContent}</span>`;t.replaceWith(s)}});
+   const _rlM=renderLib;renderLib=async function(){const r=await _rlM.apply(this,arguments);try{p1();p2()}catch(_){}return r};p1();p2()}}
  window._ekMultiTok=true
 /* v12.16: 이 호기 같은 에러 누적 이력 — 이 기기 리포트 목록(ek_replist) + 서버 현장 기록(NOTES, [현장] 승강기번호) */
 {const nC=c=>String(c||"").toUpperCase().replace(/\s+/g,"");const sp=s=>String(s||"").split(/[,\s/·]+/).map(nC).filter(Boolean);const nN=s=>String(s||"").replace(/\s+/g,"");
@@ -5067,8 +5096,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.21",d:"2026.12.21",groups:[
+ const UPD={v:"v12.22",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["제조사·기종 버튼으로 펼쳐 두기","매뉴얼·도면 화면에서 드롭다운을 열 필요 없이 ① 제조사 ② 기종 ③ 자료 종류가 순서대로 한 줄씩, 버튼으로 가로로 펼쳐져 있습니다. 누르면 바로 다음 단계로 넘어갑니다."],
    ["설명 바로 고치기","도면 설명 창의 [✏️ 설명 수정요청]을 누르면 그 자리에서 설명 글이 고칠 수 있는 칸으로 바뀝니다. 고치고 [적용]을 누르면 바로 반영돼요(크게 보기에서 버튼을 눌러도 창이 안 뜨던 문제 고침)."],
    ["자료실 검색은 고른 기종 안에서만","매뉴얼·도면 화면의 검색칸은 제조사와 기종을 고른 뒤에 나타나고, 고른 제조사·기종(자료 종류를 골랐으면 그 종류까지) 안에서만 찾습니다."],
    ["사진편집에서 사진 확대·축소","✏ 사진편집 화면 사진 위에 [－] [＋] [⤢ 맞춤] 버튼이 생겼습니다. 마우스 휠이나 두 손가락 벌리기로도 크게·작게 볼 수 있어요. 크게 본 상태에서 [✋ 화면 이동]을 켜고 끌거나 두 손가락으로 밀면 보이는 곳이 옮겨지고, 확대한 채로 그대로 그리거나 모자이크할 수 있습니다. 저장하는 사진 크기는 바뀌지 않아요."],
