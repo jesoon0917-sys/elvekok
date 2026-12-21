@@ -19,7 +19,7 @@
 .dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
 .gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
 .glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v11.99</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.00</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1482,6 +1482,13 @@ body.pgvon{overflow:hidden}
 .glsym{background:#f8fafc;border-left:3px solid #94a3b8;padding:6px 8px;border-radius:6px;font-size:13.5px;color:#334155}
 .glleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569}.glleg span{display:inline-flex;align-items:center;gap:4px}
 .glleg i{display:inline-block;width:14px;height:10px;border-radius:2px;border-bottom:2px dashed}.glleg i.k-sw{background:rgba(37,99,235,.15);border-color:#2563eb}.glleg i.k-tb{background:rgba(16,185,129,.15);border-color:#059669}.glleg i.k-cn{background:rgba(168,85,247,.15);border-color:#9333ea}.glleg i.k-wire{background:rgba(245,158,11,.15);border-color:#d97706}
+
+.glhs.k-pw{border-bottom-color:rgba(220,38,38,.9);background:rgba(239,68,68,.12)}.glhs.k-pw.pwn{border-bottom-color:rgba(29,78,216,.9);background:rgba(59,130,246,.10)}.glhs.k-pw:hover,.glhs.k-pw.on{background:rgba(239,68,68,.3);outline:2px solid #dc2626}
+.glhs.k-ry{border-bottom-color:rgba(13,148,136,.9);background:rgba(20,184,166,.12)}.glhs.k-ry:hover,.glhs.k-ry.on{background:rgba(20,184,166,.3);outline:2px solid #0d9488}
+.glhs.k-fz{border-bottom-color:rgba(161,98,7,.9);background:rgba(234,179,8,.14)}.glhs.k-fz:hover,.glhs.k-fz.on{background:rgba(234,179,8,.35);outline:2px solid #a16207}
+.glhs.k-pt{border-bottom-color:rgba(71,85,105,.8);background:rgba(148,163,184,.12)}.glhs.k-pt:hover,.glhs.k-pt.on{background:rgba(148,163,184,.3);outline:2px solid #475569}
+.glkd.k-pw{background:#dc2626}.glkd.k-ry{background:#0d9488}.glkd.k-fz{background:#a16207}.glkd.k-pt{background:#475569}
+.glleg i.k-pw{background:rgba(239,68,68,.15);border-color:#dc2626}.glleg i.k-ry{background:rgba(20,184,166,.15);border-color:#0d9488}.glleg i.k-fz{background:rgba(234,179,8,.2);border-color:#a16207}.glleg i.k-pt{background:rgba(148,163,184,.2);border-color:#475569}
 #ektop.on{opacity:.92;pointer-events:auto;transform:none}#ektop:hover{opacity:1}#ektop b{font-size:18px;line-height:1}
 </style>
 
@@ -1864,7 +1871,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v11.99";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.00";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2502,13 +2509,23 @@ window._ekOpenDV=(...a)=>openDV(...a);
  /* 쪽이 바뀌면 열린 패널 새로 고침 */
  {const t=$("#dvt");if(t)new MutationObserver(()=>{const p=$("#dvglp");if(p&&!p.hidden&&!($("#dvglq").value||"").trim()){clearTimeout(render.m);render.m=setTimeout(()=>render(),400)}}).observe(t,{childList:true,characterData:true,subtree:true})}
  /* v11.95: 도면 위 글자(1KS·MLS·CSTP·103A…)를 바로 누르면 그 자리에서 간략 설명 + 사진 */
- const kindOf=t=>/^(WTB|TBM[A-D]|TB)-?\d*[A-Z]?$/.test(t)?"tb":/^CN[A-Z0-9_]*-\d+[A-Z]?$/.test(t)?"cn":"";
- const gKind=g=>g.id==="wire"?"wire":g.id==="tb"?"tb":g.id==="cn"?"cn":"sw";
- const KLB={sw:"스위치",tb:"단자대",cn:"커넥터",wire:"선번호"};
+ const kindOf=t=>/^(WTB|TBM[A-D]|TB)-?\d*[A-Z]?$/.test(t)?"tb":/^CN[A-Z0-9_]*-\d+[A-Z]?$/.test(t)?"cn":
+  /^(P|N)(5|12|15|24|48|100|110|200|220|380)[A-Z]?$/.test(t)||/^(DC|AC)\d{2,3}V?$/.test(t)||/^\d{2,3}V(AC|DC)?$/.test(t)?"pw":
+  /^(F|FU|FUSE)\d{1,2}[A-Z]?$/.test(t)||/^(CB|NFB|MCCB|MCB|ELB|ELCB|CP)\d{0,2}[A-Z]?$/.test(t)?"fz":
+  /^(MC|MB|BK|DZ|RY|CR|KM|SR)\d{0,2}[A-Z]?$/.test(t)||/^K\d{1,2}$/.test(t)||/^X\d{1,2}$/.test(t)?"ry":
+  /^1N\d{4}$/.test(t)?"pt":/^[2-9]\d{2}[A-Z]?$/.test(t)?"w2":"";
+ const SYN={pw:{id:"pw",mk:"all",n:"전원선",c:"전원",s:"",w:"",o:"",k:[]},fz:{id:"fz",mk:"all",n:"퓨즈·차단기",c:"보호",s:"",w:"",o:"",k:[]},ry:{id:"ry",mk:"all",n:"릴레이·접촉기",c:"릴레이",s:"",w:"",o:"",k:[]},pt:{id:"pt",mk:"all",n:"부품",c:"부품",s:"",w:"",o:"",k:[]}};
+ const volt=t=>{let m=t.match(/^(P|N)(\d+)/);if(m)return m[1]==="P"?`${m[2]}V 전원의 플러스(+) 선`:`${m[2]}V 전원의 공통(마이너스·N) 선`;m=t.match(/^(DC|AC)(\d+)/);if(m)return `${m[1]==="DC"?"직류":"교류"} ${m[2]}V 전원`;m=t.match(/^(\d+)V(AC|DC)?/);if(m)return `${m[2]==="AC"?"교류 ":m[2]==="DC"?"직류 ":""}${m[1]}V 전원`;return "전원선"};
+ const gKind=g=>g.id==="wire"?"wire":g.id==="tb"?"tb":g.id==="cn"?"cn":SYN[g.id]?g.id:"sw";
+ const KLB={sw:"스위치",tb:"단자대",cn:"커넥터",wire:"선번호",pw:"전원선",fz:"퓨즈·차단기",ry:"릴레이·접촉기",pt:"부품"};
  const SYM={sw:"도면 기호: 두 선 사이에 비스듬히 걸친 막대(접점). 평소 닫힌 스위치(b접점)는 막대가 선에 닿아 있고, 누르거나 작동하면 떨어집니다.",
   tb:"도면 기호: 작은 동그라미(○, ⊘) 옆에 단자 번호. 전선 끝을 나사로 물려 고정하는 단자대로, 커넥터처럼 뽑았다 꽂는 부품이 아닙니다. WTB = 승강로 배선 단자대(Wiring Terminal Block).",
   cn:"도면 기호: 꺾쇠·화살촉 모양(≫, ─<) 옆에 '커넥터 이름-핀 번호'. 보드나 케이블에 뽑았다 꽂는 플러그이고, 괄호 안은 꽂힌 보드 이름입니다.",
-  wire:""};
+  wire:"",
+  pw:"도면 표시: 선 끝이나 옆에 P110·N110·P24 같은 이름. 같은 이름이 붙은 곳은 모두 같은 전원입니다.",
+  fz:"도면 기호: 길쭉한 네모(퓨즈) 또는 손잡이 달린 스위치 모양(차단기). 과전류가 흐르면 끊어져 뒤쪽 회로를 보호합니다.",
+  ry:"도면 기호: 코일은 네모나 동그라미(A1·A2 단자), 접점은 a접점(평소 열림)·b접점(평소 닫힘) 막대로 따로 그려지고 같은 이름으로 짝을 맞춥니다.",
+  pt:"도면 기호: 삼각형에 막대가 붙은 모양(다이오드). 전류를 한쪽으로만 흘려 역전압·서지를 막습니다."};
  const noEx=x=>String(x||"").replace(/\s*예[:：][^.。]*[.。]?/g,"").replace(/\s*\(예[^)]*\)/g,"").trim();
  function nearDev(ws,w){const cx=w[1]+w[3]/2,cy=w[2]+w[4]/2;let lf=null,rt=null,up=null,dn=null,near=null;
   for(const v of ws){if(v===w)continue;let nm="";for(const t0 of toks(v[0])){const t=wn(t0);if(isWire(t))continue;const g=GL.find(x=>x.id!=="wire"&&(x.k.includes(t)||kindOf(t)===x.id));if(g){nm=t;break}}if(!nm)continue;
@@ -2516,25 +2533,30 @@ window._ekOpenDV=(...a)=>openDV(...a);
    if(!near||d<near.d)near={t:nm,d};
    if(Math.abs(dy)<40&&dx<0){if(!lf||d<lf.d)lf={t:nm,d}}else if(Math.abs(dy)<40&&dx>0){if(!rt||d<rt.d)rt={t:nm,d}}else if(Math.abs(dx)<40&&dy<0){if(!up||d<up.d)up={t:nm,d}}else if(Math.abs(dx)<40&&dy>0){if(!dn||d<dn.d)dn={t:nm,d}}}
   if(lf&&rt&&lf.t!==rt.t)return [lf.t,rt.t];if(up&&dn&&up.t!==dn.t)return [up.t,dn.t];const one=lf||rt||up||dn||(near&&near.d<120?near:null);return one?[one.t]:null}
- const hsEntry=(t,mk)=>{const k=kindOf(t);if(k)return GL.find(g=>g.id===k)||null;return GL.find(g=>g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t))||(isWire(t)?GL.find(g=>g.id==="wire"):null)};
+ const hsEntry=(t,mk)=>{const own=GL.find(g=>g.c!=="도면 읽는 법"&&fit(g,mk)&&g.k.includes(t));if(own)return own;const k=kindOf(t);if(k==="w2")return GL.find(g=>g.id==="wire")||null;if(k)return SYN[k]||GL.find(g=>g.id===k)||null;
+  if(isWire(t))return GL.find(g=>g.id==="wire")||null;return GL.find(g=>g.c!=="도면 읽는 법"&&g.k.includes(t))||null};
  async function hsRender(){const box=$("#dvin");if(!box||!dvCur)return;await loadGL();let L=$("#dvglhs");if(!L){box.insertAdjacentHTML("beforeend",`<div id="dvglhs" class="dvglhs"></div>`);L=$("#dvglhs")}
   const mk=docMk(),out=[];for(const w of words()){let g=null,tk="";for(const t0 of toks(w[0])){const t=wn(t0);g=hsEntry(t,mk);if(g){tk=t;break}}if(!g)continue;const [,x,y,ww,hh]=w;
-   out.push(`<button type="button" class="glhs k-${gKind(g)}${g.id==="wire"?" wire":""}" data-hs="${esc(g.id)}" data-hst="${esc(tk)}" style="left:${x/10-0.3}%;top:${y/10-0.35}%;width:${ww/10+0.6}%;height:${hh/10+0.7}%" title="${esc(tk)} (${KLB[gKind(g)]}) — 눌러서 설명 보기" aria-label="${esc(tk)} 설명"></button>`)}
+   out.push(`<button type="button" class="glhs k-${gKind(g)}${g.id==="wire"?" wire":""}${g.id==="pw"&&/^N/.test(tk)?" pwn":""}" data-hs="${esc(g.id)}" data-hst="${esc(tk)}" style="left:${x/10-0.3}%;top:${y/10-0.35}%;width:${ww/10+0.6}%;height:${hh/10+0.7}%" title="${esc(tk)} (${KLB[gKind(g)]}) — 눌러서 설명 보기" aria-label="${esc(tk)} 설명"></button>`)}
   L.innerHTML=out.join("");hsPop(null)}
- function hsPop(b){let p=$("#dvglpop");if(!b){if(p)p.hidden=true;return}const g=GL.find(x=>x.id===b.dataset.hs);if(!g)return;const t=b.dataset.hst;
+ function hsPop(b){let p=$("#dvglpop");if(!b){if(p)p.hidden=true;return}const g=GL.find(x=>x.id===b.dataset.hs)||SYN[b.dataset.hs];if(!g)return;const t=b.dataset.hst;
   if(!p){document.body.insertAdjacentHTML("beforeend",`<div id="dvglpop" class="dvglpop" role="dialog" aria-label="용어 설명" hidden></div>`);p=$("#dvglpop")}
-  let at="";if(g.id!=="wire"){try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);const bt=w&&between(ws,w);if(bt)at=`<div class="glat"><span class="glnode">${esc(bt[0])}</span> ─[<b>${esc(t)}</b>]─ <span class="glnode">${esc(bt[1])}</span><small>이 두 선번호 사이가 이 스위치(글자 위치로 찾은 참고값)</small></div>`}catch(e){}}
+  let at="";if(g.id!=="wire"){try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);const bt=w&&between(ws,w);if(bt)at=`<div class="glat"><span class="glnode">${esc(bt[0])}</span> ─[<b>${esc(t)}</b>]─ <span class="glnode">${esc(bt[1])}</span><small>이 두 지점 사이에 있음(글자 위치로 찾은 참고값)</small></div>`}catch(e){}}
   const kd=gKind(g);let wireTxt="";if(kd==="wire"){let nb=null;try{const ws=words(),w=ws.find(v=>toks(v[0]).map(wn).includes(t)&&Math.abs(v[1]/10-parseFloat(b.style.left))<1.5&&Math.abs(v[2]/10-parseFloat(b.style.top))<1.5);if(w)nb=nearDev(ws,w)}catch(e){}
    wireTxt=`<p><b>${esc(t)}</b>번 선 — ${nb&&nb.length>1?`<b>${esc(nb[0])}</b>와(과) <b>${esc(nb[1])}</b> 사이를 잇는 전선입니다.`:nb?`<b>${esc(nb[0])}</b>에 이어진 전선입니다.`:"이 자리 앞뒤 부품 사이를 잇는 한 구간의 전선입니다."} 도면에서 ${esc(t)} 표시가 있는 곳은 모두 이 선과 같은 점이라, 어디서 재도 전압이 같아야 합니다.</p>`}
-  const oLb=kd==="sw"?"스위치 작동 시":"역할";
+  const oLb=kd==="sw"?"스위치 작동 시":kd==="ry"?"릴레이 작동 시":"역할";
   let sTxt=noEx(g.s),wTxt=noEx(g.w);
+  if(kd==="pw"){sTxt=`${t} — ${volt(t)}입니다.`;wTxt="제어반 전원부(트랜스·정류기·전원 단자)에서 나와 각 회로로 갑니다.";}
+  if(kd==="fz"){const cb=/^(CB|NFB|MCCB|MCB|ELB|ELCB|CP)/.test(t);sTxt=cb?`${t} — 차단기입니다. 과전류(ELB는 누전)일 때 내려가서 전원을 끊고, 원인을 없앤 뒤 다시 올립니다.`:`${t} — 퓨즈입니다. 과전류가 흐르면 녹아 끊어지며, 같은 용량으로만 교체합니다.`;wTxt=cb?"제어반 전원 입력부·차단기 칸.":"제어반 퓨즈 홀더(같은 번호 표시).";}
+  if(kd==="ry"){const MCN={MC:"주 접촉기(모터 전원)",MB:"브레이크 접촉기",BK:"브레이크 릴레이·접촉기",DZ:"도어존(층 위치) 릴레이",KM:"접촉기",SR:"안전 릴레이"};const pre=(t.match(/^[A-Z]+/)||[""])[0];sTxt=`${t} — ${MCN[pre]||"릴레이"}입니다. 코일에 전기가 들어오면 같은 이름의 접점들이 한꺼번에 붙거나 떨어집니다.`;wTxt="제어반 안 릴레이·접촉기 자리(본체에 같은 이름 표시).";}
+  if(kd==="pt"){sTxt=`${t} — 다이오드(정류·역전압 방지용 부품)입니다. 릴레이·브레이크 코일 양쪽에 붙어 끊을 때 생기는 서지를 흡수하는 경우가 많습니다.`;wTxt="코일 단자 옆이나 기판 위.";}
   if(kd==="cn"){const m=t.match(/^(CN[A-Z0-9_]*?)-(\d+[A-Z]?)$/);if(m){const nm=m[1].replace(/^CN_?/,"")||m[1];sTxt=`${m[1]} 커넥터의 ${m[2]}번 핀입니다.`}}
   if(kd==="tb"){const m=t.match(/^(WTB|TBM[A-D]|TB)-?(\d+[A-Z]?)?$/);const TBW={WTB:"승강로 배선 단자대(티센)",TBMA:"제어반 주단자대(현대)",TBMB:"승강로·피트 단자대(현대)",TBMC:"MRL 원격 제어반 단자대(현대)",TBMD:"카 브레이크·도어 단자대(현대)",TB:"단자대"};
    if(m){sTxt=`${TBW[m[1]]||"단자대"}${m[2]?`의 ${m[2]}번 단자`:""}입니다. 전선을 나사로 물려 잇는 곳이라 이 번호 단자에서 구간을 나눠 잴 수 있습니다.`;wTxt=TBW[m[1]]||wTxt}}
-  p.innerHTML=`<div class="gphd"><b>${kd==="wire"?"선번호 "+esc(t):kd==="tb"||kd==="cn"?esc(t):esc(g.n)}</b> <span class="glkd k-${kd}">${KLB[kd]}</span><span class="glmk ${g.mk}">${MK[g.mk]||""}</span><button type="button" class="btn gpx" aria-label="닫기">✕</button></div>
-   <div class="gpbd">${kd==="wire"?wireTxt:`<p>${esc(sTxt)}</p>`}${SYM[kd]?`<p class="glsym">${esc(SYM[kd])}</p>`:""}${kd==="wire"?"":at}${kd!=="wire"&&wTxt?`<p><b>위치</b> ${esc(wTxt)}</p>`:""}${kd!=="wire"&&noEx(g.o)?`<p><b>${oLb}</b> ${esc(noEx(g.o))}</p>`:""}${kd==="wire"?"":ph(g,t)}
-   <div class="glbtn">${kd==="wire"?"":`<button type="button" class="btn pri" data-glopen="${esc(g.id)}">📖 자세히</button>`}<button type="button" class="btn" data-glfind="${esc(t)}">같은 ${kd==="wire"?"번호":"글자"} 모두 표시</button></div>
-   <div class="glleg"><span><i class="k-sw"></i>스위치</span><span><i class="k-tb"></i>단자대</span><span><i class="k-cn"></i>커넥터</span><span><i class="k-wire"></i>선번호</span></div></div>`;
+  p.innerHTML=`<div class="gphd"><b>${kd==="wire"?"선번호 "+esc(t):kd==="tb"||kd==="cn"||SYN[kd]?esc(t):esc(g.n)}</b> <span class="glkd k-${kd}">${KLB[kd]}</span><span class="glmk ${g.mk}">${MK[g.mk]||""}</span><button type="button" class="btn gpx" aria-label="닫기">✕</button></div>
+   <div class="gpbd">${kd==="wire"?wireTxt:`<p>${esc(sTxt)}</p>`}${SYM[kd]?`<p class="glsym">${esc(SYM[kd])}</p>`:""}${kd==="wire"?"":at}${kd!=="wire"&&wTxt?`<p><b>위치</b> ${esc(wTxt)}</p>`:""}${kd!=="wire"&&kd!=="pw"&&noEx(g.o)?`<p><b>${oLb}</b> ${esc(noEx(g.o))}</p>`:""}${kd==="wire"||SYN[kd]?"":ph(g,t)}
+   <div class="glbtn">${kd==="wire"||SYN[kd]?"":`<button type="button" class="btn pri" data-glopen="${esc(g.id)}">📖 자세히</button>`}<button type="button" class="btn" data-glfind="${esc(t)}">같은 ${kd==="wire"?"번호":"글자"} 모두 표시</button></div>
+   <div class="glleg"><span><i class="k-sw"></i>스위치</span><span><i class="k-tb"></i>단자대</span><span><i class="k-cn"></i>커넥터</span><span><i class="k-wire"></i>선번호</span><span><i class="k-pw"></i>전원선</span><span><i class="k-ry"></i>릴레이</span><span><i class="k-fz"></i>퓨즈·차단기</span><span><i class="k-pt"></i>부품</span></div></div>`;
   p.hidden=false;const r=b.getBoundingClientRect(),pw=Math.min(360,innerWidth-16);p.style.width=pw+"px";const ph2=p.offsetHeight;
   let l=r.right+8;if(l+pw>innerWidth-8)l=r.left-pw-8;if(l<8)l=Math.max(8,Math.min(innerWidth-pw-8,r.left));let tp=r.top;if(tp+ph2>innerHeight-8)tp=innerHeight-ph2-8;if(tp<8)tp=8;
   if(innerWidth<600){l=8;tp=Math.max(8,innerHeight-ph2-8)}p.style.left=l+"px";p.style.top=tp+"px";p.style.maxHeight=Math.max(220,innerHeight-tp-8)+"px"}
@@ -4762,8 +4784,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v11.99",d:"2026.12.21",groups:[
+ const UPD={v:"v12.00",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["모든 도면 글자 설명","안전라인뿐 아니라 모든 제조사·기종 도면의 전원선(P110·N110·P24·DC110 등, 전압별 풀이), 릴레이·접촉기(MC·BK·DZ 등), 퓨즈·차단기(F1·CB·ELB 등), 다이오드, 200번대 이상 선번호까지 눌러서 설명을 봅니다. 빨강 = 플러스 전원, 파랑 = 공통(N) 전원, 청록 = 릴레이, 황토 = 퓨즈·차단기."],
    ["매뉴얼 내용 바로 보기","매뉴얼을 열면 항목별 목차 대신 쪽 내용이 바로 펼쳐집니다(내려가면 다음 항목이 차례로 열림). 다른 매뉴얼은 화면 왼쪽 파란 ☰ 다른 매뉴얼 탭을 누르면 목록이 옆에서 나와서 바로 고를 수 있습니다."],
    ["TOP 버튼","화면을 많이 내리면 오른쪽 아래에 ▲TOP 버튼이 나옵니다. 누르면 맨 위로 바로 올라갑니다."],
    ["도면 글자 종류별 색","도면 위 점선 표시를 종류별 색으로 나눴습니다. 파랑 = 스위치, 초록 = 단자대(WTB·TBMB 등), 보라 = 커넥터(CN_S1-1 등), 주황 = 선번호. 설명 창에는 도면 기호 모양, 위치, 스위치 작동 시 일어나는 일을 보여 주고, 선번호는 어느 부품 사이 선인지 알려 줍니다."],
