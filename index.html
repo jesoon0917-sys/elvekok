@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.12</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.13</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1899,7 +1899,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.12";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.13";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2352,7 +2352,7 @@ function rDl(f){const a=document.createElement("a");a.href=URL.createObjectURL(f
 async function rLearn(){const rows=REP.rows.filter(r=>r.t||r.a).map(r=>`${r.t}${r.r?" ["+r.r+"]":""}${r.a?" → "+r.a:""}`);
   const doc={mk:mk||"",mdl:rTags()[0]||"",code:REP.codes.join(", "),sym:[REP.floor?REP.floor+"층":"",REP.report||REP.state.join(", ")].filter(Boolean).join(" · "),cause:[REP.cause,REP.fuse,REP.meas].filter(Boolean).join(" / "),fix:[rows.join("\n"),REP.parts?"부품: "+REP.parts:""].filter(Boolean).join("\n"),tip:REP.result,ai:"",photos:[],gname:($("#n_name")||{}).value||"",by:nMe,at:Date.now(),wx:rWxStr(),wxd:REP.wx||null};
   $("#rstat").textContent="처리 기록 저장 중…";try{
-    if(NMODE==="gas"){const photos=[];for(const f of rFiles)photos.push(await toJpeg(f));await gasPost(Object.assign({},doc,{type:"note",name:REP.tech,photos,report:REP}));gasLoadNotes()}
+    if(NMODE==="gas"){const photos=[];for(const f of rFiles)photos.push(await toJpeg(f));const st=[REP.site,REP.unit].filter(Boolean).join(" ").trim(),mk3=st||/^\d{7}$/.test(REP.elvNo||"")?`[현장] ${st||"-"}${REP.elvNo?" / 승강기번호 "+REP.elvNo:""}`:"";await gasPost(Object.assign({},doc,{type:"note",name:REP.tech,photos,report:REP,site:st,elvNo:REP.elvNo||"",tip:[doc.tip,mk3].filter(Boolean).join("\n")}));gasLoadNotes()}
     else if(NMODE==="db"){for(const f of rFiles){if(!NAS)break;const a=await NAS.upload(f);doc.photos.push(a.id)}await NDB.collection("notes").doc().set(doc)}
     else{$("#rstat").textContent="저장소가 연결되지 않아 이 기기에만 남았습니다. 리포트는 위 버튼으로 보내 주세요.";return}
     $("#rstat").textContent="✔ 저장했습니다. 다음에 같은 고장을 검색하면 이 처리 내용이 맨 위에 나옵니다."}catch(e){$("#rstat").textContent="저장하지 못했습니다: "+(e.message||e)}}
@@ -4787,7 +4787,40 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   const scan=r=>{if(!r.querySelectorAll)return;if(r.matches&&r.matches(".spg,details.lrow"))fix(r);r.querySelectorAll(".spg,details.lrow").forEach(fix)};
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(document.body,{childList:true,subtree:true});scan(document.body);
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".dvfig");if(!b||b.closest("#lpg"))return;e.preventDefault();e.stopPropagation();openDV(b.dataset.lbdv,null,true)},true)}
- window._ekMultiTok=true}
+ window._ekMultiTok=true
+/* v12.13: 이 호기 같은 에러 누적 이력 — 이 기기 리포트 목록(ek_replist) + 서버 현장 기록(NOTES, [현장] 승강기번호) */
+{const nC=c=>String(c||"").toUpperCase().replace(/\s+/g,"");const sp=s=>String(s||"").split(/[,\s/·]+/).map(nC).filter(Boolean);const nN=s=>String(s||"").replace(/\s+/g,"");
+ const ymd=t=>{const d=new Date(+t);return isNaN(d)?"":`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`},hm=t=>{const d=new Date(+t);return isNaN(d)?"":d.toTimeString().slice(0,5)};
+ function key(){const no=String(REP.elvNo||"").trim();if(/^\d{7}$/.test(no))return{no};const st=nN(REP.site),un=nN(REP.unit);return st&&un?{st,un}:null}
+ function same(k,no,site,unit){if(k.no)return String(no||"").trim()===k.no;return nN(site)===k.st&&nN(unit)===k.un}
+ function hist(){const k=key();if(!k)return[];const out=[];const me=REP.id||"";
+  let L=[];try{L=(window.rlAll?rlAll():[])}catch(_){}
+  L.forEach(x=>{if(x.del||x.id===me)return;const no=x.no||(x.rep&&x.rep.elvNo);if(!same(k,no,x.site,x.unit))return;const cs=sp(x.codes);if(!cs.length)return;out.push({src:"기기",t:x.t,d:x.d,hm:x.hm||hm(x.t),by:[x.corp,x.by].filter(Boolean).join(" "),codes:cs,cause:x.cause||"",res:x.result||"",st:x.st})});
+  (typeof NOTES!=="undefined"?NOTES:[]).forEach(n=>{const site=String(n.site||"");if(k.no?String(n.elvNo||"").trim()!==k.no:!(n.site&&nN(site).includes(k.st)&&nN(site).includes(k.un)))return;const cs=sp(n.code);if(!cs.length)return;const at=+n.at;
+   if(out.some(o=>o.src==="기기"&&Math.abs((+o.t||0)-at)<6e5&&nN(o.by).endsWith(nN(n.name||""))))return;out.push({src:"서버",t:at,d:ymd(at),hm:hm(at),by:String(n.name||""),codes:cs,cause:String(n.cause||""),res:String(n.tip||""),st:"done"})});
+  return out.sort((a,b)=>(b.d+b.hm).localeCompare(a.d+a.hm)||(b.t||0)-(a.t||0))}
+ function byCode(H){const m=new Map();H.forEach(h=>h.codes.forEach(c=>{if(!m.has(c))m.set(c,[]);m.get(c).push(h)}));return m}
+ const row=h=>`<li><b>${esc(h.d)}${h.hm?" "+esc(h.hm):""}</b> · 점검 ${esc(h.by||"이름 없음")}${h.st==="done"?"":" <span class=\"ekehp\">처리중</span>"}${h.cause||h.res?`<div class="small">${h.cause?"원인: "+esc(h.cause):""}${h.cause&&h.res?" · ":""}${h.res?"결과: "+esc(h.res):""}</div>`:""}</li>`;
+ const where=()=>{const k=key();return k.no?"승강기번호 "+k.no:[REP.site,REP.unit].filter(Boolean).join(" ")};
+ function html1(){const k=key();if(!k)return`<div class="ekeh"><div class="ekeht">🔁 이 호기 같은 에러 이력</div><div class="small">1. 도착 상황에서 현장 검색으로 호기(승강기번호)를 고르면, 이 호기에서 같은 에러가 몇 번·언제·누가 점검했는지 나옵니다.</div></div>`;
+  const H=hist(),M=byCode(H);const cur=REP.codes.map(nC);let h="";
+  cur.forEach(c=>{const a=M.get(c)||[];h+=a.length?`<details class="ekehc hot" open><summary><b>${esc(c)}</b> 이 호기 누적 <b class="ekehn">${a.length+1}회</b> <span class="small">(이번 포함 · 지난 ${a.length}회, 최근 ${esc(a[0].d)} ${esc(a[0].by||"")})</span></summary><ol>${a.map(row).join("")}</ol></details>`:`<div class="ekehc"><b>${esc(c)}</b> <span class="small">이 호기에서 처음 기록되는 에러예요 (누적 1회)</span></div>`});
+  const oth=[...M.keys()].filter(c=>!cur.includes(c)).sort((x,y)=>M.get(y).length-M.get(x).length);
+  if(oth.length)h+=`<div class="small" style="margin-top:8px">이 호기 지난 에러 (눌러서 이번 에러로 넣기):</div><div class="rchips">${oth.map(c=>`<button type="button" data-raddcode="${esc(c)}">${esc(c)} <small>${M.get(c).length}회 · 최근 ${esc(M.get(c)[0].d.slice(5))}</small></button>`).join("")}</div>`;
+  if(!h)h=`<div class="small">${H.length?"":"이 호기에 저장된 지난 고장 기록이 아직 없어요. "}에러를 추가하면 같은 에러 누적 횟수가 나옵니다.</div>`;
+  return`<div class="ekeh"><div class="ekeht">🔁 이 호기 같은 에러 이력 <span class="small">(${esc(where())} · 지난 기록 ${H.length}건)</span></div>${h}<div class="small ekehf">✔ 처리 완료로 저장한 리포트가 쌓입니다(이 기기 리포트 목록 + 서버에 저장된 처리 기록).</div></div>`}
+ function html0(){const k=key();if(!k)return"";const H=hist();if(!H.length)return"";const M=byCode(H);const top=[...M.keys()].sort((x,y)=>M.get(y).length-M.get(x).length);
+  return`<div class="ekeh"><div class="ekeht">🔁 이 호기 지난 고장 ${H.length}건 <span class="small">(최근 ${esc(H[0].d)} · ${esc(H[0].by||"")})</span></div><div class="rchips">${top.map(c=>`<span class="ekehk${M.get(c).length>1?" hot":""}">${esc(c)} <b>${M.get(c).length}회</b></span>`).join("")}</div></div>`}
+ function paint(){try{const v=$("#v-rep");if(!v||v.hidden)return;document.querySelectorAll(".ekehw").forEach(x=>x.remove());
+  if(REP.step===1){const a=document.querySelector("#v-rep .rcode #rcode_in");const ch=a&&a.closest(".rcode").nextElementSibling;if(ch)ch.insertAdjacentHTML("afterend",`<div class="ekehw">${html1()}</div>`)}
+  else if(REP.step===0){const u=$("#r_units"),h=html0();if(u&&h)u.insertAdjacentHTML("afterend",`<div class="full ekehw">${h}</div>`)}}catch(e){console.warn("ekeh",e)}}
+ {const _r=repRender;repRender=function(){const r=_r.apply(this,arguments);paint();return r}}
+ {const _g=gasLoadNotes;gasLoadNotes=async function(){const r=await _g.apply(this,arguments);paint();return r}}
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rpick],[data-rsel],.runit,#r_units button"))setTimeout(paint,600)});
+ window._ekErrHist={hist,paint};
+ const cs=document.createElement("style");cs.textContent=`.ekeh{border:2px solid #f59e0b;background:#fffbeb;border-radius:12px;padding:10px 12px;margin:4px 0 12px}.ekeht{font-weight:800;color:#92400e;margin-bottom:6px}.ekehc{border-top:1px dashed #fcd34d;padding:6px 0}.ekehc summary{cursor:pointer}.ekehc.hot summary b.ekehn{color:#b91c1c;font-size:1.1em}.ekehc ol{margin:6px 0 2px 1.2em;padding:0}.ekehc li{margin:4px 0}.ekehp{background:#fde68a;border-radius:6px;padding:0 5px;font-size:.85em}.ekehk{border:1px solid #fcd34d;background:#fff;border-radius:10px;padding:5px 10px;font-size:14px}.ekehk.hot{border-color:#dc2626;color:#b91c1c}.ekehf{margin-top:6px;color:#78716c}@media (prefers-color-scheme:dark){.ekeh{background:#2a2110;border-color:#b45309}.ekeht{color:#fcd34d}.ekehk{background:transparent}}`;document.head.appendChild(cs);
+ setTimeout(paint,0)}
+}
 
 /* v11.84: 쪽 펼치면 이전에 펼친 쪽 자동 접기 + 쪽 크게 보기(이전·다음 쪽 넘기기) */
 {
@@ -4938,8 +4971,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.12",d:"2026.12.21",groups:[
+ const UPD={v:"v12.13",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["이 호기 같은 에러 누적 이력","고장처리 리포트 2. 에러 확인에서 에러를 넣으면, 지금 호기에서 같은 에러가 몇 번째인지(이번 포함 누적 횟수)와 지난번 언제 났는지, 누가 점검했는지, 원인·결과가 나옵니다. 1. 도착 상황에서 호기를 고르면 이 호기 지난 고장 요약도 보여요. ✔ 처리 완료로 저장한 리포트가 쌓여서 세어집니다."],
    ["조회 결과 보기 쉽게","승강기번호 조회 결과에서 모델·속도·중량·인승·층수·기계실·설치장소 칸을 파란 테두리로 강조했습니다. 제원·검사·관리 묶음은 접고 펼 수 있고, 평소에는 제원만 펼쳐 둡니다(펼친 상태는 기억)."],
    ["도면 설명 수정요청","도면 글자를 눌러 나온 설명이 틀렸으면 [✏️ 설명 수정요청]을 눌러 틀린 칸을 바른 내용으로 고쳐 주세요. 이 기기에는 바로 바뀌고, 대표님 확인 뒤 모든 사람에게 바뀝니다."],
    ["앞 검색 결과가 남던 문제","새 이름으로 검색하면 앞 현장 이름·호기·주소가 지워지고, 서버가 앞 검색어(예: 군포초)로 기억해 둔 결과를 돌려주면 새로 조회합니다."],
