@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.09</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.10</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1898,7 +1898,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.09";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.10";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2162,13 +2162,16 @@ function rAltQ(q){const W=String(q).split(/\s+/).filter(Boolean),SD=/^(서울|�
   const ex=[];const k2=key.replace(/^[가-힣]{1,5}역/,"");if(k2!==key&&k2.length>=2)ex.push(k2);
   const m=key.match(BR);if(m){const tail=key.slice(m.index);if(tail!==key&&tail.length>=2)ex.push(tail);if(m[0].length>=2)ex.push(m[0])}
   return [...new Set([key,dg?key+dg+"차":"",...ex].filter(Boolean).map(k=>[...head,...dong,k].join(" ")))].filter(x=>x!==q).slice(0,4)}
-async function rFindOne(q,force,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||80000);try{const r=await fetch(GAS_URL+"?find="+encodeURIComponent(q)+(force==="fresh"?"&fresh=1":""),{signal:ac.signal});const j=await r.json();j._q=q;return j}finally{clearTimeout(tm)}}
+async function rFindOne(q,force,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||80000);try{const r=await fetch(GAS_URL+"?find="+encodeURIComponent(q)+(force==="fresh"?"&fresh=1":""),{signal:ac.signal});let j=await r.json();j._q=q;
+  /* v12.10: 서버가 다른 검색어(예: 군포초)로 기억해 둔 결과를 돌려주면 새로 조회 */
+  if(force!=="fresh"&&window.ekNameOk&&j&&j.ok){const nm=(j.name||[]).filter(Boolean),it=j.items||[];const bad=(nm.length&&!nm.some(n=>ekNameOk(n,q)||ekNameOk(q.split(/\s+/).pop(),n)))||(it.length&&!it.some(x=>ekNameOk(x.buldNm||"",q)));if(bad){try{const r2=await fetch(GAS_URL+"?find="+encodeURIComponent(q)+"&fresh=1",{signal:ac.signal});const j2=await r2.json();j2._q=q;j2._fresh=1;return j2}catch(e){}}}
+  return j}finally{clearTimeout(tm)}}
 async function rFindRace(q,force){const qs=[q,...(rFindAddr.alts||[])];rFindAddr.alts=[];rFindAddr.race=qs;
   return new Promise(res=>{let left=qs.length,first=null,done=false;const names=[];
     qs.forEach((x,i)=>rFindOne(x,force).then(j=>{names.push(...(j.name||[]));if(i===0)first=j;if(!done&&j.ok&&(j.items||[]).length&&j.near!==false&&(!window.ekNameOk||(j.items||[]).some(it=>ekNameOk(it.buldNm||"",rFindAddr.orig||q)))){done=true;j.name=[...new Set(names)];res(j)}}).catch(e=>{if(i===0)first=first||{ok:false,error:e&&e.name==="AbortError"?"timeout":"net"}}).finally(()=>{if(--left===0&&!done){done=true;const f=first||{ok:true,items:[]};f.name=[...new Set(names)];res(f)}}))})}
 async function rFindAddr(q,force){q=String(q||"").trim();if(force!=="alt"){rFindAddr.orig=q;rFindAddr.alts=rAltQ(q);rFindAddr.tried=[]}else force=true;if(/[가-힣]/.test(q))rFindAddr.q=q;const box=$("#r_elv");if(!box)return;if(q.replace(/\s/g,"").length<3){if(force)box.innerHTML='<span class="small">동 이름과 아파트·건물 이름을 같이 써 주세요. 예: 조원동 한일아파트</span>';return}
   if(rFindAddr.last===q&&!force)return;rFindAddr.last=q;box.innerHTML=`<span class="small">"${esc(q)}" 승강기 찾는 중… (처음 찾는 단지만 20~40초 걸려요. 한 번 찾은 단지는 기억해 두었다가 다음부터 바로 나옵니다)</span>`;
-  try{const LK="ef_find_"+q;let j=null;if(force!=="fresh"){try{const c=JSON.parse(localStorage.getItem(LK)||"null");if(c&&Date.now()-c.t<30*864e5){j=c.j;j.local=1}}catch(e){}}if(!j){const t0=Date.now(),n=1+(rFindAddr.alts||[]).length;clearInterval(rFindAddr.tick);rFindAddr.tick=setInterval(()=>{const el=$("#r_elv");if(!el||rFindAddr.last!==q){clearInterval(rFindAddr.tick);return}const sec=Math.round((Date.now()-t0)/1000);el.innerHTML=`<span class="small">"${esc(q)}" 승강기 찾는 중… ${sec}초${n>1?` (이름 ${n}가지로 동시에 찾는 중)`:""} — 처음 찾는 단지는 20~60초 걸려요. 한 번 찾으면 다음부터 바로 나와요.</span> <button type="button" class="btn" data-rfcancel>그만 찾기</button>`},1000);
+  try{const LK="ef_find_"+q;let j=null;if(force!=="fresh"){try{const c=JSON.parse(localStorage.getItem(LK)||"null");if(c&&Date.now()-c.t<30*864e5&&(!window.ekNameOk||(c.j.items||[]).some(it=>ekNameOk(it.buldNm||"",q)))){j=c.j;j.local=1}}catch(e){}}if(!j){const t0=Date.now(),n=1+(rFindAddr.alts||[]).length;clearInterval(rFindAddr.tick);rFindAddr.tick=setInterval(()=>{const el=$("#r_elv");if(!el||rFindAddr.last!==q){clearInterval(rFindAddr.tick);return}const sec=Math.round((Date.now()-t0)/1000);el.innerHTML=`<span class="small">"${esc(q)}" 승강기 찾는 중… ${sec}초${n>1?` (이름 ${n}가지로 동시에 찾는 중)`:""} — 처음 찾는 단지는 20~60초 걸려요. 한 번 찾으면 다음부터 바로 나와요.</span> <button type="button" class="btn" data-rfcancel>그만 찾기</button>`},1000);
       try{j=await rFindRace(q,force)}finally{clearInterval(rFindAddr.tick)}
       if(j.ok&&(j.items||[]).length&&j.near!==false){try{localStorage.setItem(LK,JSON.stringify({t:Date.now(),j}));if(j._q&&j._q!==q)localStorage.setItem("ef_find_"+j._q,JSON.stringify({t:Date.now(),j}))}catch(e){}}}if(rFindAddr.last!==q)return;
     if(j.error==="timeout"){box.innerHTML='<span class="small">80초 동안 공단 서버가 답하지 않았어요. 잠시 뒤 [검색]을 다시 누르거나 승강기번호 7자리로 찾아 주세요.</span>';return}
@@ -4036,6 +4039,7 @@ window.rgPrefix=q=>q;window.rgMatch=()=>true;
  const pref=q=>{q=String(q||"").trim();if(!/[가-힣]/.test(q))return q;return reg()+" "+strip(q)};
  window.ekRgOn=true;window.ekRgOk=ok;window.ekRg=reg;window.rgPrefix=pref;window.rgMatch=ok;
  rFindApt=async function(q){q=String(q||"").trim();const box=$("#r_elv");if(!box)return;if(q.replace(/\s/g,"").length<2){box.innerHTML='<span class="small">동 이름이나 아파트 이름을 써 주세요. 예: 조원동</span>';return}
+  if(rFindApt.q!==q){Object.assign(REP,{elvNo:"",site:"",unit:"",addr:"",floors:null,floor:""});if(REP.mdlAuto)Object.assign(REP,{mdl:"",mdlEtc:"",mdlAuto:0});Object.assign(rElev,{html:"",last:"",auto:"",miss:"",it:null});rFindAddr.cur=null;rFindAddr.groups=null;rSave();["site","unit","addr"].forEach(k=>{const el=document.querySelector(`[data-rf=${k}]`);if(el)el.value=""});{const u=$("#r_units");if(u)u.innerHTML=""}}
   const R=reg(),base=strip(q);rFindApt.q=q;box.innerHTML=`<span class="small">${esc(R)}에서 "${esc(base)}" 단지 찾는 중…</span>`;
   try{let it=[],more=false,dead=false;for(const qq of [R+" "+base,base]){const r=await fetch(GAS_URL+"?apt="+encodeURIComponent(qq));const j=await r.json();if(rFindApt.q!==q)return;if(j.app||!j.ok){dead=true;break}const f=(j.items||[]).filter(x=>ok(x.addr));if(f.length){it=f;more=j.more;break}}
    if(!it.length){rFindAddr(q,true);return}
@@ -4893,8 +4897,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.09",d:"2026.12.21",groups:[
+ const UPD={v:"v12.10",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["앞 검색 결과가 남던 문제","새 이름으로 검색하면 앞 현장 이름·호기·주소가 지워지고, 서버가 앞 검색어(예: 군포초)로 기억해 둔 결과를 돌려주면 새로 조회합니다."],
    ["엉뚱한 건물 안 나오게","'벽산아파트'를 찾았는데 한일타운처럼 이름이 전혀 다른 건물이 나오던 문제를 고쳤습니다. 건물 이름에 찾는 이름이 들어 있는 것만 보여 주고, 단지·건물이 하나만 나오면 누르지 않아도 호기 목록이 바로 열립니다."],
    ["엉뚱한 호기 자료 안 나오게","승강기번호로 찾은 모델이 기종 목록에 없으면 기종을 '미상'으로 두고 직접 쓰는 칸을 엽니다. 이때 '이 호기 자료 없음'으로 안내하고, 앞 호기나 다른 회사 자료는 보여 주지 않습니다. 새 번호를 찾으면 현장 이름·호기도 새로 바뀝니다."],
    ["현장 검색 초기화 버튼","검색 버튼 옆 [초기화]를 누르면 앞 현장의 호기·주소·기종·자료가 지워집니다(증상 등 나머지 리포트 내용은 그대로)."],
