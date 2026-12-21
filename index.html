@@ -19,7 +19,7 @@
 .dvglpop{position:fixed;z-index:130;background:#fff;color:#0f172a;border:2px solid #2563eb;border-radius:12px;box-shadow:0 10px 36px rgba(0,0,0,.3);max-height:min(78vh,560px);overflow:auto;font-size:14.5px;line-height:1.55}.dvglpop[hidden]{display:none}
 .gphd{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#eff6ff;position:sticky;top:0}.gphd b{font-size:16px;flex:1}.gpbd{padding:4px 10px 10px}.gpbd p{margin:6px 0}
 .glup{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}.glup .small{color:#64748b;line-height:1.4}.glph.mine{border-color:#f59e0b}.glph.mine::after{content:"승인 대기 (이 기기에서만 보임)";display:block;font-size:12px;color:#b45309;padding:2px 6px}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.02</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.04</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -996,7 +996,7 @@ body.inview .vtitle .vtic .vtn{position:absolute!important;display:block!importa
 .rgbar{display:none!important}.dongc:empty{display:none}.dongc{margin:6px 0 8px}.dongt{font-size:14px;margin-bottom:6px}.dongb{display:flex;flex-wrap:wrap;gap:6px}.dongb button{border:2px solid #0068FF;background:#fff;color:#0b3a8f;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;cursor:pointer}.dongb button small{color:#64748b;font-weight:600}.dongb .dongall{border-color:#94a3b8;color:#475569}
 .itw .cartck{display:none!important}.itw>.item{grid-template-columns:auto auto minmax(0,1fr)!important}.itw>.item>b,.itw>.item>small{grid-column:3!important}.itw>.item>.code{grid-column:1;grid-row:1}
 .ckx{grid-column:2;grid-row:1;align-self:start;width:26px;height:26px;border:2px solid #94a3b8;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer;margin-top:2px}.ckx[aria-checked=true]{background:#0068FF;border-color:#0068FF}.ckx[aria-checked=true]::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}.ckpop{animation:ckpop .25s ease}@keyframes ckpop{50%{transform:scale(1.25)}}
-@media(max-width:640px){#f1{flex-wrap:wrap!important}#f1 #q{flex:1 1 100%!important;min-width:0;width:100%}#f1>button{flex:1 1 auto}}
+/* v12.03 에러코드 검색창: PC 좁은 칸에서도 한 줄 통째로 */#f1{flex-wrap:wrap!important}#f1 #q{flex:1 1 100%!important;min-width:0;width:100%;min-height:44px;font-size:17px!important;padding:6px 8px!important}#f1>button{flex:1 1 auto;min-height:40px}
 .itw>.item>.code{width:auto!important;min-width:44px;padding-inline:7px!important;white-space:nowrap;overflow:visible!important}.itw>.item{column-gap:8px!important}
 html.phon,html.phon body,html:has(.phed),html:has(.phed) body{overscroll-behavior:none!important}.phed,.phed canvas{overscroll-behavior:contain;touch-action:none}.phed2{touch-action:pan-y}.phed2 canvas{touch-action:none!important}
 html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{overscroll-behavior-y:none!important}
@@ -1496,6 +1496,10 @@ details.ptfold{margin:6px 0}details.ptfold>summary{cursor:pointer;font-size:14px
 .glkd.k-pw{background:#dc2626}.glkd.k-ry{background:#0d9488}.glkd.k-fz{background:#a16207}.glkd.k-pt{background:#475569}
 .glleg i.k-pw{background:rgba(239,68,68,.15);border-color:#dc2626}.glleg i.k-ry{background:rgba(20,184,166,.15);border-color:#0d9488}.glleg i.k-fz{background:rgba(234,179,8,.2);border-color:#a16207}.glleg i.k-pt{background:rgba(148,163,184,.2);border-color:#475569}
 #ektop.on{opacity:.92;pointer-events:auto;transform:none}#ektop:hover{opacity:1}#ektop b{font-size:18px;line-height:1}
+
+/* v12.02 메뉴창 버튼 크기를 첫 화면과 같게 */
+#mkpad.mkpad{width:min(280px,calc((100vw - 50px) / 1.25))!important;max-width:280px!important;gap:18px 8px!important;box-sizing:content-box!important;padding:8px!important;zoom:1.25;max-height:calc(86vh / 1.25)!important}
+@media(max-width:370px){#mkpad.mkpad{width:min(280px,calc((100vw - 50px) / 1.15))!important;zoom:1.15;max-height:calc(86vh / 1.15)!important}}
 </style>
 
 <section class="band"><div class="wrap">
@@ -1877,7 +1881,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.02";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.04";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4800,9 +4804,11 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.02",d:"2026.12.21",groups:[
+ const UPD={v:"v12.04",d:"2026.12.21",groups:[
   ["new","새로 추가",[
    ["진행률 실제 숫자로","첫 화면 AI 자료 정리 진행률이 12월 14일 숫자에 멈춰 있던 것을 고쳤습니다. 지금 앱에 들어 있는 자료 기준으로 다시 계산했고, 앞으로 자료가 추가·정리되면 자동으로 바뀝니다."],
+   ["에러코드 검색창 되살림","에러코드 화면 왼쪽 검색창이 PC에서 버튼에 밀려 안 보이던 것을 고쳤습니다. 이제 맨 위에 넓은 검색창이 나오고, 코드나 증상을 치는 즉시 목록이 걸러집니다."],
+   ["메뉴창 버튼 크게","오른쪽 위 메뉴(+) 버튼을 눌렀을 때 나오는 메뉴 버튼들이 첫 화면 버튼과 같은 크기로 커졌습니다."],
    ["도면 쪽은 그림부터","자료실에서 회로도·도면 쪽을 펼치면 글 요약 대신 도면 그림이 먼저 크게 나옵니다. 그림을 누르면 도면 보기(확대·글자 찾기)로 열리고, 글 요약은 아래 '글 요약 보기'를 눌러야 펼쳐집니다."],
    ["뒤집힌 도면 바로 세움","거꾸로 서거나 옆으로 누워 있던 도면 77쪽(tk-evo1 회로도 10쪽, DI-2 도면 28쪽, HYVF 전기도면 15쪽 등)을 바로 세우고 글자 위치도 다시 읽었습니다. 도면 찾기·글자 누르면 설명이 그 쪽에서도 맞게 됩니다."],
    ["모든 도면 글자 설명","안전라인뿐 아니라 모든 제조사·기종 도면의 전원선(P110·N110·P24·DC110 등, 전압별 풀이), 릴레이·접촉기(MC·BK·DZ 등), 퓨즈·차단기(F1·CB·ELB 등), 다이오드, 200번대 이상 선번호까지 눌러서 설명을 봅니다. 빨강 = 플러스 전원, 파랑 = 공통(N) 전원, 청록 = 릴레이, 황토 = 퓨즈·차단기."],
