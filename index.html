@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.05</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.06</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1014,6 +1014,7 @@ body.inview .vtitle .vtic .vtn{position:absolute!important;display:block!importa
 .ckx{grid-column:2;grid-row:1;align-self:start;width:26px;height:26px;border:2px solid #94a3b8;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer;margin-top:2px}.ckx[aria-checked=true]{background:#0068FF;border-color:#0068FF}.ckx[aria-checked=true]::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}.ckpop{animation:ckpop .25s ease}@keyframes ckpop{50%{transform:scale(1.25)}}
 /* v12.03 에러코드 검색창: PC 좁은 칸에서도 한 줄 통째로 */#f1{flex-wrap:wrap!important}#f1 #q{flex:1 1 100%!important;min-width:0;width:100%;min-height:44px;font-size:17px!important;padding:6px 8px!important}#f1>button{flex:1 1 auto;min-height:40px}
 .itw>.item>.code{width:auto!important;min-width:44px;padding-inline:7px!important;white-space:nowrap;overflow:visible!important}.itw>.item{column-gap:8px!important}
+/* v12.06 긴 코드(A380/B380/…)도 목록 카드가 안 깨지게: 코드 칸 최대 폭, / 뒤에서 줄바꿈 */.itw>.item>.code{white-space:normal!important;max-width:8.5em;overflow-wrap:anywhere}
 html.phon,html.phon body,html:has(.phed),html:has(.phed) body{overscroll-behavior:none!important}.phed,.phed canvas{overscroll-behavior:contain;touch-action:none}.phed2{touch-action:pan-y}.phed2 canvas{touch-action:none!important}
 html.phon body{min-height:calc(100vh + 4px)!important}html.phon,html.phon body{overscroll-behavior-y:none!important}
 .phmain{grid-template-columns:1fr!important}
@@ -1763,7 +1764,7 @@ function refresh(){renderMfr();renderList();renderDocs();if($("#mres .mitem"))ru
 function renderList(){const q=$("#q").value.trim();
   const r=scope().map(c=>[c,score(c,q)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   $("#count").textContent=q?`${r.length}건 · 가까운 순`:`카드 ${r.length}장${r.length>120?" · 앞 120장만 표시, 코드로 검색하면 모두 찾습니다":""}`;
-  $("#list").innerHTML=r.length?r.slice(0,120).map(c=>`<button class="item" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><span class="code">${esc(c.code)}</span><b>${esc(c.t)}</b><small>${esc(c.model)} · ${esc(c.checks[0]||"")}</small></button>`).join(""):(EXTRA[mk]||[]).some(e=>e[0]===fam)?`<div class="empty">${esc(fam)} 에러 카드는 아직 준비 중입니다. <button class="btn" type="button" id="gofam">${esc(fam)} 원문 매뉴얼 보기</button></div>`:`<div class="empty">맞는 카드가 없습니다. 대분류를 '전체'로 바꾸거나 '도면·매뉴얼 찾기'에서 원문을 찾아보세요.</div>`;
+  $("#list").innerHTML=r.length?r.slice(0,120).map(c=>`<button class="item" data-id="${c.id}" aria-current="${cur&&cur.id===c.id}"><span class="code">${esc(c.code).replace(/\//g,"/<wbr>")}</span><b>${esc(c.t)}</b><small>${esc(c.model)} · ${esc(c.checks[0]||"")}</small></button>`).join(""):(EXTRA[mk]||[]).some(e=>e[0]===fam)?`<div class="empty">${esc(fam)} 에러 카드는 아직 준비 중입니다. <button class="btn" type="button" id="gofam">${esc(fam)} 원문 매뉴얼 보기</button></div>`:`<div class="empty">맞는 카드가 없습니다. 대분류를 '전체'로 바꾸거나 '도면·매뉴얼 찾기'에서 원문을 찾아보세요.</div>`;
   if(r.length&&(!cur||!r.includes(cur)))openCard(r[0],false);else if(!r.length){cur=null;renderDet()}}
 function openCard(c,scroll){cur=c;renderDet();document.querySelectorAll("#list .item").forEach(b=>b.setAttribute("aria-current",b.dataset.id===c.id));if(scroll&&innerWidth<900)$("#det").scrollIntoView({behavior:"smooth",block:"start"})}
 function renderDet(){const d=$("#det");if(!cur){d.innerHTML=`<div class="empty">왼쪽에서 검색하세요.</div>`;return}
@@ -1897,7 +1898,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.05";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.06";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -4852,8 +4853,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.05",d:"2026.12.21",groups:[
+ const UPD={v:"v12.06",d:"2026.12.21",groups:[
   ["new","새로 추가",[
+   ["긴 에러코드 목록 정리","현대 GT처럼 코드가 'A380/B380/T380…'으로 긴 에러도 목록 카드가 세로로 찌그러지지 않게, 코드는 여러 줄로 접고 제목은 옆에 그대로 보이게 했습니다."],
    ["전압 도면 부위 설명창 크게","전압 도면에서 칸을 누르면 오른쪽 설명창이 화면의 60%로 넓어지고, 원본 도면이 창 대부분을 차지합니다. 도면은 마우스로 누른 채 끌어서 옮기고, 휠로 확대·축소합니다(＋/－ 버튼도 있음)."],
    ["부품 목록 묶음 보기","옆으로 길던 부품 배선 그림을 주 단계별(차단기·변압기·인버터 등) 묶음 목록으로 바꿔 작게 보여 줍니다. 설명창을 연 채로 왼쪽 목록에서 다른 부품을 누르면 도면이 바로 바뀝니다. 예전 가로 그림은 위쪽 ▦ 그림 버튼으로 볼 수 있습니다."],
    ["진행률 실제 숫자로","첫 화면 AI 자료 정리 진행률이 12월 14일 숫자에 멈춰 있던 것을 고쳤습니다. 지금 앱에 들어 있는 자료 기준으로 다시 계산했고, 앞으로 자료가 추가·정리되면 자동으로 바뀝니다."],
