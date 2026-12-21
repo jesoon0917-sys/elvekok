@@ -2163,8 +2163,14 @@ function rAltQ(q){const W=String(q).split(/\s+/).filter(Boolean),SD=/^(서울|�
   const m=key.match(BR);if(m){const tail=key.slice(m.index);if(tail!==key&&tail.length>=2)ex.push(tail);if(m[0].length>=2)ex.push(m[0])}
   return [...new Set([key,dg?key+dg+"차":"",...ex].filter(Boolean).map(k=>[...head,...dong,k].join(" ")))].filter(x=>x!==q).slice(0,4)}
 async function rFindOne(q,force,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||80000);try{const r=await fetch(GAS_URL+"?find="+encodeURIComponent(q)+(force==="fresh"?"&fresh=1":""),{signal:ac.signal});let j=await r.json();j._q=q;
-  /* v12.10: 서버가 다른 검색어(예: 군포초)로 기억해 둔 결과를 돌려주면 새로 조회 */
-  if(force!=="fresh"&&window.ekNameOk&&j&&j.ok){const nm=(j.name||[]).filter(Boolean),it=j.items||[];const bad=(nm.length&&!nm.some(n=>ekNameOk(n,q)||ekNameOk(q.split(/\s+/).pop(),n)))||(it.length&&!it.some(x=>ekNameOk(x.buldNm||"",q)));if(bad){try{const r2=await fetch(GAS_URL+"?find="+encodeURIComponent(q)+"&fresh=1",{signal:ac.signal});const j2=await r2.json();j2._q=q;j2._fresh=1;return j2}catch(e){}}}
+  /* v12.10: 서버가 지역이 붙은 검색어를 다른 검색어(예: 경기 군포시 군포초, 경기 조원동 한일)로 바꿔 찾는 문제(서버 v4.7) →
+     서버가 돌려준 q가 보낸 검색어와 다르면, 건물 이름만으로 다시 찾고 앱에서 지역(서울·경기 선택칸)으로 거름 */
+  const nz=v=>String(v||"").replace(/\s/g,"");
+  if(j&&j.ok&&j.q&&nz(j.q)!==nz(q)){const nm=String(q).split(/\s+/).filter(w=>!/^(서울|경기|부산|대구|인천|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)/.test(w)&&!/^[가-힣]{1,4}(시|군|구)$/.test(w)&&!/^[가-힣0-9]{1,6}(동|읍|면|리|가)$/.test(w)).join(" ");
+   if(nm.replace(/\s/g,"").length>=2){try{const r3=await fetch(GAS_URL+"?find="+encodeURIComponent(nm),{signal:ac.signal});const j3=await r3.json();
+     if(j3&&j3.ok){const sw=j.q;j=j3;j.items=(j3.items||[]).filter(x=>{const a=[x.address1,x.address2].filter(Boolean).join(" ");return !window.ekRgOk||!a||ekRgOk(a)});j.q=q;j.name=[nm];j.swapped=sw;j.near=true}}catch(e){}}
+   else{j.items=[];j.swapped=j.q}}
+  j._q=q;
   return j}finally{clearTimeout(tm)}}
 async function rFindRace(q,force){const qs=[q,...(rFindAddr.alts||[])];rFindAddr.alts=[];rFindAddr.race=qs;
   return new Promise(res=>{let left=qs.length,first=null,done=false;const names=[];
@@ -2183,7 +2189,7 @@ async function rFindAddr(q,force){q=String(q||"").trim();if(force!=="alt"){rFind
     const dbg=j.err?`<details><summary class="small">서버 응답 보기 (${j.err}/${j.req}건 오류 — 캡처해서 보내 주세요)</summary><pre class="small" style="white-space:pre-wrap">${esc(j.raw||"")}</pre></details>`:"";
     rFindAddr.tried.push(...(j.name||[]));
     if(!gs.length&&rFindAddr.alts&&rFindAddr.alts.length){const nq=rFindAddr.alts.shift();box.innerHTML=`<span class="small">"${esc(q)}"(으)로는 없어서 "${esc(nq)}"(으)로 다시 찾는 중…</span>`;rFindAddr.last="";return rFindAddr(nq,"alt")}
-    if(!gs.length){j.name=[...new Set(rFindAddr.tried)];q=rFindAddr.orig||q;box.innerHTML=`<span class="small">"${esc(q)}"(으)로 나온 승강기가 없습니다. 공단에 등록된 건물 이름이 다를 수 있어요 — 이름을 짧게(예: 벽산아파트 → 벽산) 쓰거나, 위 지역 칸이 맞는지 확인하거나, 승강기번호 7자리로 찾아 주세요.${j.err?" 일부 지역 조회가 실패했습니다.":""}</span><div class="small" style="color:#64748b">찾아본 이름: ${esc((j.name||[]).join(", ")||"-")} · 지역: ${esc(j.sido||"전국")} · 동: ${esc((j.loc||[]).join(" ")||"-")} · 서버 ${esc(j.v||"v4 이전")}</div>${dbg}`;return}
+    if(!gs.length){j.name=[...new Set(rFindAddr.tried)];q=rFindAddr.orig||q;box.innerHTML=`<span class="small">"${esc(q)}"(으)로 나온 승강기가 없습니다. 공단에 등록된 건물 이름이 다를 수 있어요 — 이름을 짧게(예: 벽산아파트 → 벽산) 쓰거나, 위 지역 칸이 맞는지 확인하거나, 승강기번호 7자리로 찾아 주세요.${j.err?" 일부 지역 조회가 실패했습니다.":""}</span><div class="small" style="color:#64748b">${j.swapped?`서버가 "${esc(j.swapped)}"(으)로 바꿔 찾아서 이름만으로 다시 찾았어요 · `:""}찾아본 이름: ${esc((j.name||[]).join(", ")||"-")} · 지역: ${esc(j.sido||"전국")} · 동: ${esc((j.loc||[]).join(" ")||"-")} · 서버 ${esc(j.v||"v4 이전")}</div>${dbg}`;return}
     box.innerHTML=`${dbg}<div class="rbl">${j.local||j.mem?`<div class="small" style="color:#16a34a">${j.local?"이 기기에 기억된":"서버에 기억된"} 결과 (바로 표시) · <button type="button" class="btn" data-rfresh style="padding:1px 8px;min-height:24px">새로 조회</button></div>`:""}<div class="rbh">건물 ${gs.length}곳${j.more?" (일부만 표시)":""} — 건물을 누르면 호기 목록이 나옵니다${j.near===false?` <span class="small" style="color:#b45309">(주소에 "${esc((j.loc||[]).join(" "))}"이(가) 있는 건물이 없어 같은 이름 건물을 모두 보여 드려요)</span>`:""}</div>${gs.slice(0,30).map((g,i)=>`<button type="button" data-rbld="${i}" aria-pressed="false"><b>${esc(g.n)}</b><small>${esc(g.a||"주소 정보 없음")} · 승강기 ${g.items.length}대</small></button>`).join("")}</div>`;
     if(gs.length===1)box.querySelector("[data-rbld]").click()}catch(e){box.innerHTML=e&&e.name==="AbortError"?'<span class="small">90초 동안 답이 없습니다. 서버(Apps Script)가 v3.1로 새 버전 배포됐는지 확인하고, "경기 수원시 한일아파트"처럼 시·도를 붙여 다시 찾아 보세요.</span>':'<span class="small">인터넷 연결을 확인하세요.</span>'}}
 function rInfoGrid(it){const ok=v=>v!=null&&String(v).trim()&&!/^-+$/.test(String(v).trim())&&String(v).trim()!=="확인불가";const d8=v=>{v=String(v);return /^\d{8}$/.test(v)?v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6):v};
