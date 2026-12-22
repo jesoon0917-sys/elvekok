@@ -3661,6 +3661,598 @@
 "릴레이/전자접촉기 코일 · SYMBOLS · 도면 4쪽 그래픽 기호표(원 안 RY 표기) · 기호표 4쪽"
 ]
 }
+},
+{
+"name": "오티스 DI-1 구도면 (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"1PrLVuUiCpRT7HKh-x9dC-Q6-gWNN0nLh"
+],
+"match": "__ids__",
+"abbr": {
+"C1ST": [
+"Start Command Contactor",
+"주전원 운전지령 전자접촉기(단자 1-2,3-4,5-6)"
+],
+"MCCB": [
+"Molded Case Circuit Breaker",
+"배선용 차단기"
+],
+"RCT": [
+"Current Transformer",
+"전류계용 변류기(AM METER)"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: DI-1 구도면"
+},
+{
+"name": "오티스 DI-2 (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"169uiIbRh32Msu5w0-7kECs5QgxeTHxhJ"
+],
+"match": "__ids__",
+"abbr": {
+"A00E": [
+"FLASH ROM VERSION 표시",
+"플래시 롬 버전 표시 모드(해제 FFFF)"
+],
+"A01E": [
+"VERSION의 날짜 표시",
+"버전 날짜 표시 모드(해제 FFFF)"
+],
+"A11E": [
+"기계실 저속 운전",
+"기계실 저속운전(UP=0, DOWN=8, 해제 FFFF)"
+],
+"A12E": [
+"층고 측정 운전",
+"층고 측정 운전(START=3, 해제 FFFF)"
+],
+"A13E": [
+"최하층",
+"최하"
+],
+"A14E": [
+"중간층",
+"중간"
+],
+"A15E": [
+"최상층 부름 입력",
+"최상층 카 부름 입력"
+],
+"A16E": [
+"최하층",
+"승강장(H) 최하"
+],
+"A17E": [
+"중간층",
+"중간"
+],
+"A18E": [
+"최상층 부름 입력(H)",
+"최상층 부름 입력(해제 FFFF)"
+],
+"A21E": [
+"DATA READ",
+"메모리 데이터 읽기(어드레스 INC=0, DEC=8, 재입력=BBB, 해제 FFFF)"
+],
+"A22E": [
+"DATA WRITE",
+"메모리 데이터 쓰기(PROTECTION 해제 3FFFE/AAE, 재입력 BBB, 해제 FFFF)"
+],
+"A31E": [
+"SPEC READ",
+"사양 데이터 읽기(INC=0, DEC=8, 재입력=BBB, 해제 FFFF)"
+],
+"A32E": [
+"SPEC WRITE",
+"사양 데이터 쓰기(PROTECTION 해제 3FFFE/AAE, 재입력 BBB, 해제 FFFF)"
+],
+"A41E": [
+"TCD DISPLAY",
+"고장코드(TCD) 표시(TCD INC=0, DEC=8, 해제 FFFF)"
+],
+"A42E": [
+"ERROR LOG TABLE",
+"에러 로그 테이블 조회(INC=0, DEC=8, FIRST=1, LAST=9, 해제 FFFF)"
+],
+"A43E": [
+"ERROR LOG CLEAR",
+"에러 로그 초기화(해제 FFFF)"
+],
+"A51E": [
+"속도CPU SPEC READ",
+"속도CPU 사양 읽기(INC=0, DEC=8, 재입력=BBB, 해제 FFFF)"
+],
+"A52E": [
+"속도CPU SPEC WRITE",
+"속도CPU 사양 쓰기(PROTECTION 해제 3FFFE/AAE, 해제 FFFF)"
+],
+"A53E": [
+"속도CPU DATA READ",
+"속도CPU 데이터 읽기(INC=0, DEC=8)"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: DI-2 도면"
+},
+{
+"name": "오티스 2Si210(시그마) (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"1e0b7FVmPNJnKaPr4G2YdgW73tgkkg8-S",
+"19w7Nu8513uB6NgvBDTGybp2nF0of6MeW"
+],
+"match": "__ids__",
+"abbr": {
+"AAN": [
+"Auto Announcement",
+"자동안내장치"
+],
+"AIR-CON": [
+"Air-Conditioner",
+"에어컨"
+],
+"BELL": [
+"BELL",
+"Bell(벨)"
+],
+"BGMS": [
+"Back Ground Music Speaker",
+"배경음악 스피커"
+],
+"BZ": [
+"Buzzer",
+"BUZZER(부저)"
+],
+"C1BR": [
+"Brake",
+"Magnet Brake 지령용 접촉기"
+],
+"C1BS": [
+"Brake Sub",
+"15B 보조용 접촉기"
+],
+"C1ST": [
+"Start Command",
+"운전 지령용 접촉기"
+],
+"C1VD": [
+"Voltage Discharge",
+"F.Condenser 전압방전용 접촉기"
+],
+"C4AC": [
+"Air-Conditioner",
+"에어컨 운전용 접촉기"
+],
+"C7NP": [
+"Normal Power",
+"정상전원 확인용 접촉기"
+],
+"CDLD": [
+"Car Door Locking Device",
+"카 잠금장치"
+],
+"CDS": [
+"Car Door Switch",
+"게이트 스위치(카 도어 스위치)"
+],
+"CHIME": [
+"CHIME",
+"도착예보(차임)"
+],
+"DCLS": [
+"Door Close Limit Switch",
+"닫힘확인 스위치"
+],
+"DFTR": [
+"Differential Transformer",
+"부하검출장치(차동변압기)"
+],
+"DL": [
+"Down Limit Switch",
+"하부 리미트 스위치"
+],
+"DLM": [
+"Door Lock Magnet",
+"도어 록 마그네트"
+],
+"DOLS": [
+"Door Open Limit Switch",
+"열림확인 스위치"
+],
+"DTH": [
+"Door Thermal",
+"도어 모터 과열감지"
+],
+"E.STOP": [
+"Emergency Stop",
+"비상정지 스위치"
+],
+"EES": [
+"Emergency Exit Switch",
+"비상구출구 스위치"
+],
+"EM.LIGHT": [
+"Emergency Lighting",
+"정전등"
+],
+"EMPU": [
+"Emergency Power Unit",
+"비상전원장치"
+],
+"EMSU": [
+"Emergency Stop Switch Upper Car",
+"비상정지 스위치(카상부)"
+],
+"EQS": [
+"Earthquake Signal(Switch)",
+"지진 스위치(SIGNAL)"
+],
+"FAN": [
+"FAN",
+"FAN(환풍기)"
+],
+"FLD": [
+"Final Limit Switch Down",
+"하부 파이널 리미트 스위치"
+],
+"FRS": [
+"Fire Return Signal(Switch)",
+"화재관제 스위치(SIGNAL)"
+],
+"GONG": [
+"GONG",
+"도착예보(공)"
+],
+"GRS": [
+"Governor Rope Switch",
+"조속기 스위치"
+],
+"GSS": [
+"Governor Slack Switch",
+"조속기 로프 이완 스위치"
+],
+"INTERPHONE": [
+"Interphone",
+"인터폰"
+],
+"LDC": [
+"Leveling Device Center",
+"착상용 센서(중앙)"
+],
+"LDD": [
+"Leveling Device Down",
+"착상용 센서(하)"
+],
+"LDP": [
+"Leveling Device Position",
+"착상용 센서(위치)"
+],
+"LDS": [
+"Landing Door Locking Switch",
+"승장 DOOR 스위치"
+],
+"LDU": [
+"Leveling Device Up",
+"착상용 센서(상)"
+],
+"LIGHT": [
+"LIGHT",
+"조명등"
+],
+"LW11": [
+"Load Weighing Device 110%",
+"부하검출장치 110%"
+],
+"LW2": [
+"Load Weighing Device 20%",
+"부하검출장치 20%"
+],
+"MB": [
+"Magnet Brake",
+"브레이크"
+],
+"MB.C": [
+"Magnet Brake Condenser",
+"브레이크용 콘덴서"
+],
+"MB.PR": [
+"Magnet Brake Parallel Resistor",
+"브레이크 저항(병렬)"
+],
+"MB.SR": [
+"Magnet Brake Serial Resistor",
+"브레이크 저항(직렬)"
+],
+"MB.SW": [
+"Magnet Brake Switch",
+"브레이크 스위치"
+],
+"MSB": [
+"Maintenance Switch Button",
+"운전 스위치(리모콘)"
+],
+"OB.LIGHT": [
+"Observation Light",
+"전망용 외부조명등"
+],
+"OBSC": [
+"Oil Buffer Switch Car Side",
+"유압완충기 스위치(카측)"
+],
+"PKS": [
+"Parking Switch",
+"PARKING 스위치(주차운전)"
+],
+"R1HI": [
+"Normal Switch(High)",
+"고속(정상) 운전 확인용 릴레이"
+],
+"R1ML": [
+"Micro-Leveling",
+"미세 착상(Micro Leveling) 지령용 릴레이"
+],
+"R2CD": [
+"Car Door Lock",
+"카 도어 닫힘 확인용 릴레이"
+],
+"R2CL": [
+"Close Command",
+"도어 닫힘 지령용 릴레이"
+],
+"R2DM": [
+"Door Lock Magnet",
+"도어 록 마그네트 지령용 릴레이"
+],
+"R2DZ": [
+"Out Of Open Zone",
+"도어 개방구간 이탈 확인용 릴레이"
+],
+"R2LD": [
+"Landing Door Lock",
+"승강장 도어 닫힘 확인용 릴레이"
+],
+"R2OC": [
+"Open & Close",
+"열림·닫힘 확인용 릴레이"
+],
+"R2UL": [
+"Unlocking Check",
+"CDLD Solenoid 확인용 릴레이"
+],
+"R4AC": [
+"Air-Conditioner",
+"에어컨 운전용 릴레이"
+],
+"R4AR": [
+"All Lift Returned",
+"전대 귀착완료 확인용 릴레이"
+],
+"R4EQ": [
+"Earthquake",
+"지진발생 확인용 릴레이"
+],
+"R4ES": [
+"Emergency Switch Input",
+"Recall S/W 입력 릴레이"
+],
+"R4FM": [
+"Fireman's Switch Input",
+"Fireman's 운전 확인용 릴레이"
+],
+"R4FS": [
+"Fire Signal(Switch) Input",
+"화재관제 입력 릴레이"
+],
+"R4RF": [
+"Return Finished",
+"귀착완료 릴레이"
+],
+"R4RO": [
+"Rescue Operation",
+"구출운전 지령용 릴레이"
+],
+"R4RS": [
+"Rescue Switch Input",
+"구출운전 S/W 입력용 릴레이"
+],
+"R5SC": [
+"Safety Check",
+"안전회로 확인용 릴레이"
+],
+"R7GP": [
+"Generator Power",
+"자가발전 확인용 릴레이"
+],
+"R7LF": [
+"Light Auto-Flickering",
+"조명 자동점멸용 릴레이"
+],
+"R7NP": [
+"Normal Power",
+"정상전원 확인용 릴레이"
+],
+"R9BR": [
+"Buzzer Reset",
+"부저 리셋용 릴레이"
+],
+"R9BZ": [
+"Buzzer",
+"안전이상 부저 출력용 릴레이"
+],
+"R9CT": [
+"Continuous",
+"계속운전 확인용 릴레이"
+],
+"R9EC": [
+"Emergency Call",
+"감시반 내 E.Call 확인용 릴레이"
+],
+"R9GS": [
+"Generator Auto Switch Input",
+"자가발 자동S/W 확인용 릴레이"
+],
+"R9MT": [
+"Machine Room Temperature",
+"기계실 온도이상 확인용 릴레이"
+],
+"R9RT": [
+"Return",
+"귀착운전 확인용 릴레이"
+],
+"R9SF": [
+"Safety Failure",
+"감시반 안전이상 출력용 릴레이"
+],
+"RE": [
+"Rotary Encoder",
+"엔코더"
+],
+"SCS": [
+"Safety Catch Switch",
+"비상정지장치(세이프티 캐치) 스위치"
+],
+"SEDS": [
+"Side Exit Door Switch",
+"측면 DOOR 스위치"
+],
+"UL": [
+"Up Limit Switch",
+"상부 리미트 스위치"
+],
+"VIP": [
+"Very Important Person Switch",
+"VIP 스위치"
+],
+"WS": [
+"Wall Socket",
+"전원소켓"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: 2Si210회로도(시그마 고해상) _240126_181744_파트1, 2Si210회로도(시그마 고해상) _240126_181744_파트2"
+},
+{
+"name": "현대 GTLX, GTSS (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"1zqB1sp7RlvM_5BH2cPX1oBSNnXpLeEhi"
+],
+"match": "__ids__",
+"abbr": {
+"ELCB1": [
+"CAR LIGHT, CAR FAN, HATCH LIGHT (ELCB)",
+"카 조명·환풍기·승강로 조명 누전차단기"
+],
+"ESIN": [
+"MONITORING SAFETY CHAIN",
+"안전회로 감시 릴레이"
+],
+"FAN": [
+"INVERTER FAN, CP FAN",
+"인버터 팬·제어반 팬"
+],
+"GS": [
+"MONITORING CAR DOOR",
+"카 도어 감시 릴레이"
+],
+"MC2": [
+"BETWEEN INVERTER AND MOTOR",
+"인버터-모터 간 주접촉기(LC1DxxEL, 코일 A1 +110V/A2 0V)"
+],
+"MC55": [
+"POWER DISCONNECT CONTACTOR FOR ELD MODE",
+"ELD 모드 주전원 차단 접촉기(MC22b, +48V)"
+],
+"OBR": [
+"OBSERVATION LAMP",
+"전망용 조명 릴레이"
+],
+"X": [
+"RE-LEVELING OPERATION",
+"재착상 운전 릴레이"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: 1. GTLX_GTSS ELEC DIAGRAM 2021-02-09_v3(1)"
+},
+{
+"name": "현대 WBVF(WBST1/WBLX1/WBSS1/WBSS2) (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"1YdUZx4VDr8u9obmrP7voo6nLopnGtwvb",
+"1_Va8qhPxydoFUpkPdmKGAbcj2FJvvHZ4"
+],
+"match": "__ids__",
+"abbr": {
+"BKA": [
+"MAGNETIC CONTRACTOR (BRAKE POWER)",
+"브레이크 전원 전자접촉기"
+],
+"MC2": [
+"MAGNETIC CONTRACTOR (MOTORING POWER)",
+"주전동기 전원 전자접촉기"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: WBVF 2014-08-22 표준회로도-개정검사기준 통합도면_파트1, WBVF 2014-08-22 표준회로도-개정검사기준 통합도면_파트2"
+},
+{
+"name": "중소 SICON-4000EKZi (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"12NlBh4y0XOfTKJQIqD0l0s7i4ZgtbIw9"
+],
+"match": "__ids__",
+"abbr": {
+"BBSW": [
+"Each Floor Operation Switch",
+"각층 정지 운전 스위치"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: 01.SICON-4000EKZi(r3.0) 전기도면"
+},
+{
+"name": "중소 SICON-3000KCI (제미나이 도면기호2, 검수 맞음만)",
+"ids": [
+"1pBIVLPEpHhYx7Jf0pNaOUslpIYimKl4d"
+],
+"match": "__ids__",
+"abbr": {
+"EM.LIGHT": [
+"Emergency Light",
+"비상등"
+],
+"FAN": [
+"Fan",
+"환풍기"
+],
+"GOV": [
+"Governor Rope Switch",
+"조속기 로프 스위치"
+],
+"HDS": [
+"Hall Door Locking Switch",
+"승강장 도어 잠금스위치"
+],
+"INTERPHONE": [
+"Interphone",
+"인터폰"
+],
+"LIGHT": [
+"Light",
+"조명등"
+],
+"MB.SW": [
+"Machine Brake Switch",
+"권상기 브레이크 스위치"
+],
+"PKS": [
+"Parking Switch",
+"주차스위치"
+],
+"RECALL": [
+"Firman's Switch",
+"소방스위치"
+],
+"TH": [
+"Machine Temperature",
+"기계실 온도"
+]
+},
+"src": "제미나이 도면기호2 · 도면기호2검수에서 맞음/쪽수만 틀림 줄만 · 대상: SICON-3000KCI 도면(부영 아파트)"
 }
 ]
 }

@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.42</b> <span style="white-space:nowrap">2026.12.21 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.43</b> <span style="white-space:nowrap">2026.12.22 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1963,7 +1963,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.42";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.43";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2551,7 +2551,7 @@ window._ekOpenDV=(...a)=>openDV(...a);
 {let GL=null,glL=null;const MK={tk:"티센(TK)",hd:"현대",ot:"오티스",all:"공통"};
  let FXOK={};const loadGL=()=>GL?Promise.resolve(GL):(glL||(glL=Promise.all([fetch("data/gloss.json").then(r=>r.json()).catch(()=>[]),fetch("data/glossfix.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("data/docinfo.json").then(r=>r.ok?r.json():{}).catch(()=>({})),fetch("data/ldict.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,f,di,ld])=>{FXOK=f&&typeof f==="object"?f:{};DINFO=(di&&di.sets)||[];LDICT=ld&&typeof ld==="object"?ld:{};return GL=j})));
  /* v12.23: 문서 앞·뒤 정보 쪽(약어표·목차표)을 옮긴 data/docinfo.json — 같은 도면번호 계열 문서에 적용 */
- let DINFO=[];const DSC={};const docSet=()=>{if(!dvCur)return null;const d=dvCur.d;if(d in DSC)return DSC[d];let hit=null;for(const S of DINFO){for(const k in DVIDX){if(k.startsWith(d+"|")&&[].concat(S.match).some(x=>String(DVIDX[k].t||"").includes(x))){hit=S;break}}if(hit)break}return DSC[d]=hit};
+ let DINFO=[];const DSC={};const docSet=()=>{if(!dvCur)return null;const d=dvCur.d;if(d in DSC)return DSC[d];const hits=[];for(const S of DINFO){if(S.ids?S.ids.includes(d):Object.keys(DVIDX).some(k=>k.startsWith(d+"|")&&[].concat(S.match).some(x=>String(DVIDX[k].t||"").includes(x))))hits.push(S)}/* v12.43: 문서 id로 붙인 세트(ids)도 함께, 여러 세트면 앞 세트 우선으로 합침 */let hit=hits[0]||null;if(hits.length>1){hit=Object.assign({},hits[0],{abbr:Object.assign({},...hits.map(x=>x.abbr||{}).reverse())})}return DSC[d]=hit};
  let LDICT={};const ldOf=t0=>{const D=dvCur&&LDICT[dvCur.d];if(!D)return null;let t=String(t0).toUpperCase().replace(/^[\[(#]+/,"").replace(/[)\].,:]+$/,"");const m=t.match(/^\+?[A-Z$80-9]{1,3}-([A-Z0-9][A-Z0-9.]+)$/);if(m)t=m[1];let r=D[t],key=t;if(!r){const b=t.replace(/\.\d+$/,"").replace(/(\d)[A-Z]$/,"$1").replace(/-\d+$/,"");if(b!==t&&D[b]){r=D[b];key=b}}if(!r&&t.length>=4&&D[t.slice(0,-1)]){key=t.slice(0,-1);r=D[key]}return r?[r[0],r[1]+(r[2]?` (표의 다른 칸: ${r[2]})`:""),key,"이 문서 부품 목록"]:null};
  const abbrOf=t0=>abbrOf0(t0)||ldOf(t0);
  const abbrOf0=t0=>{const S=docSet();if(!S||!S.abbr)return null;let t=String(t0).toUpperCase().replace(/^[\[(]+/,"").replace(/[)\]]+$/,""),loc="";const m=t.match(/^\+?([A-Z$80-9]{1,3})?-([A-Z0-9][A-Z0-9.]+)$/);if(m){t=m[2];const lc=m[1]?m[1].replace(/[$8]/g,"S"):"";if(lc&&S.loc&&S.loc[lc])loc=` 위치 +${lc} = ${S.loc[lc]}.`}let r=S.abbr[t],key=t;if(!r&&S.trim){const b=t.replace(/\.\d+$/,"").replace(/(\d)[A-Z]$/,"$1");if(b!==t&&S.abbr[b]){r=S.abbr[b];key=b}}if(!r&&t.length>=4&&/[A-Z]$/.test(t)&&S.abbr[t.slice(0,-1)]){key=t.slice(0,-1);r=S.abbr[key]}if(!r&&S.ry){const q=t.match(/^([CRT])([124579])([A-Z]{2,3})$/);if(q)r=[t,`${S.ry[q[1]]} · ${S.ry[q[2]]} (뒤 글자 ${q[3]}는 기능 약어, 이 도면 명칭 규칙)`]}if(!r&&S.kind&&!/^[PGN](5|12|15|24|48|110)[A-Z]?$/.test(t)){const q=t.match(/^([A-Z])\d{2}(\.\d)?[A-Z]?$/);if(q&&S.kind[q[1]])r=[t,`${S.kind[q[1]]} 종류 (장치 기호 첫 글자 ${q[1]}, 이 도면 기호 규칙)`]}return r?[r[0],r[1]+loc,key]:null};
@@ -5430,8 +5430,11 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.42",d:"2026.12.21",groups:[
+ const UPD={v:"v12.43",d:"2026.12.22",groups:[
   ["new","새로 추가",[
+   ["자료실에 문서 39개 추가","목록에 안 보이던 파일 중 중복이 아닌 39개를 자료실에 올렸습니다. 오티스 ACD2 교재·SVT, ACD3 교재(1~3장·4~9장·검판용 파트1~5)·회로도(KAA21311AB 파트1~3, DAA21311AD)·약어모음·OMU·결선 주의, ACD4 교재, ACD5 MR EEPROM 백업·LC MRL 매뉴얼·Mobiline 결선, 현대 WB 최신 매뉴얼(에러 포함)·WBHS1·WBSS 회로도·WB 점퍼 안전라인, STVF2 설치·조정, STVF7 표준회로, GTSS·LX 매뉴얼, WC-VF 에러, TK MHC2 조정매뉴얼 전체본(398쪽), CV-60 에러코드, 미쓰비시 GPS3 에러 등입니다. 쪽 내용이 비어 있던 CV-60 조정자료·GTSS 17 출입구 설치는 읽힌 파일로 바꿨습니다."],
+   ["도면 약어 뜻 더 넣기","오티스 2Si210·DI-1·DI-2, 현대 GTLX·GTSS·WBVF, 중소 SICON-3000KCI·SICON-4000 도면에서 문서 기호표 뜻이 더 나옵니다(원문 대조에서 맞다고 확인된 것만)."],
+   ["비상통화장치 매뉴얼 쪽 제목·핵심 글자","네이버 카페에서 저장한 비상통화장치 매뉴얼(CEN·EP-300·DI-PBX2·우리컴미니·KS1104·LDK-50 등) 196쪽에 쪽 제목, 한 줄 요약, 핵심 글자(모드 번호·버튼·단자·핀 번호)를 붙였습니다. 글자가 깨져 검색이 안 되던 쪽도 이제 찾을 수 있습니다."],
    ["전압 도면 부위 설명도 두 칸으로","전압·통신 도면에서 부품을 누르면 나오는 '부위 설명'에도 회색 '공통 설명'(그 부품 종류 일반 설명: 퓨즈·차단기·변압기·접촉기·전류계·ARD·브레이크 회로 등, 그 제조사 용어만)과 노란 '이 위치 설명'(정격 1A·500V 뜻, 단자·측정·현장 위치·원인·점검)을 나눠 보여 줍니다."],
    ["진행률 최신으로","첫 화면 AI 자료 정리 진행률을 오늘 자료 기준으로 다시 계산했습니다. 비상통화장치 매뉴얼 15개(우리컴미니·CEN·KS1104·DI-PBX2·EP-300 등)의 쪽 표시가 잘못 저장돼 3쪽만 'AI 정리본'으로 잡히던 것을 바로잡아, 이 문서들은 '스캔본 글자 인식'으로 표시됩니다."],
    ["도면 설명은 그 제조사 것만","TK 도면에서 ES를 누르면 오티스 'ES 체인' 설명이 나오던 것처럼, 다른 제조사 용어 설명이 붙던 곳 52가지(ES·LDS·FS·TOP·GOV·SOS 등)를 막았습니다. 이제 그 문서 제조사 설명 → 그 문서 기호표·부품 목록 → 없으면 '제조사마다 뜻이 다른 약어'로만 표시합니다. 중소기업 도면에도 TK·현대·오티스 전용 설명이 붙지 않습니다."],
