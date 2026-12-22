@@ -35,7 +35,7 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.43</b> <span style="white-space:nowrap">2026.12.22 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.44</b> <span style="white-space:nowrap">2026.12.23 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1963,7 +1963,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.43";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.44";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -2514,8 +2514,8 @@ function esc2(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function tokRx(t){return new RegExp("(^|[^A-Z0-9])"+esc2(t)+"(?=$|[^0-9])")}
 function sigParse(raw){const q=" "+raw.toUpperCase().replace(/[~—–_]/g,"-")+" ",out=[];
   const add=(key,label,note,toks)=>{if(!out.some(o=>o.key===key))out.push({key,label,note,toks:toks.map(tokRx),raw:toks})};
-  for(const m of q.matchAll(/[^A-Z0-9](?:DC\s?|[PN])(\d{1,3})V?(?=[^0-9A-Z])/g)){const v=m[1];if(!DCV.includes(v))continue;add("DC"+v,`DC${v}V 라인`,`P${v} = DC${v}V (+), N${v} = DC${v}V (−)`,["P"+v,"N"+v,"DC"+v,"DC"+v+"V"])}
-  for(const m of q.matchAll(/[^A-Z0-9](?:AC\s?|[AB])(\d{2,3})V?(?=[^0-9A-Z])/g)){const v=m[1];if(!ACV.includes(v))continue;add("AC"+v,`AC${v}V 라인`,`A${v}·B${v} = AC${v}V 두 선`,["A"+v,"B"+v,"AC"+v,"AC"+v+"V"])}
+  for(const m of q.matchAll(/[^A-Z0-9](DC\s?|[PN])(\d{1,3})V?(?=[^0-9A-Z])/g)){const v=m[2],pn=m[1].trim();if(!DCV.includes(v))continue;/* v12.23: P110만 치면 P110만(N110은 표시 안 함), DC110이면 둘 다 */if(pn==="P"||pn==="N"){add(pn+v,`${pn}${v} (DC${v}V ${pn==="P"?"+":"−"})`,`P${v} = DC${v}V (+), N${v} = DC${v}V (−)`,[pn+v]);const o=out.find(o=>o.key===pn+v);if(o)o.toks=[new RegExp("(^|[^A-Z0-9])"+pn+v+"(?=$|[^0-9A-Z])")]/* P110F(퓨즈 뒤)는 따로 */}else add("DC"+v,`DC${v}V 라인`,`P${v} = DC${v}V (+), N${v} = DC${v}V (−)`,["P"+v,"N"+v,"DC"+v,"DC"+v+"V"])}
+  for(const m of q.matchAll(/[^A-Z0-9](AC\s?|[AB])(\d{2,3})V?(?=[^0-9A-Z])/g)){const v=m[2],ab=m[1].trim();if(!ACV.includes(v))continue;if(ab==="A"||ab==="B"){add(ab+v,`${ab}${v} (AC${v}V)`,`A${v}·B${v} = AC${v}V 두 선`,[ab+v]);const o=out.find(o=>o.key===ab+v);if(o)o.toks=[new RegExp("(^|[^A-Z0-9])"+ab+v+"(?=$|[^0-9A-Z])")]}else add("AC"+v,`AC${v}V 라인`,`A${v}·B${v} = AC${v}V 두 선`,["A"+v,"B"+v,"AC"+v,"AC"+v+"V"])}
   for(const m of q.matchAll(/[^A-Z0-9](380)V?(?=[^0-9A-Z])/g))add("AC380","AC380V 3상","380 = AC380V 동력(R·S·T)",["380","AC380","AC380V"]);
   for(const m of q.matchAll(/[^A-Z0-9]((?:CN|CT|TB|TC|TR|TA|CM|CX|CO|CC|JP|J|T)\d{1,3})(?:-(\d{1,3}))?(?=[^0-9A-Z])/g)){const c=m[1],pin=m[2];
     if(/^T\d+$/.test(c)&&!pin&&+c.slice(1)>40)continue;
@@ -3004,8 +3004,17 @@ async function lineMask(img,id){if(TRC[id])return TRC[id];if(!img.complete||!img
   const W=img.naturalWidth,H=img.naturalHeight;if(!W)return null;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0);
   const d=g.getImageData(0,0,W,H).data,N=W*H,B=new Uint8Array(N);for(let i=0,j=0;i<N;i++,j+=4)B[i]=d[j]<128?1:0;
   const RL=Math.max(24,W/110|0),L=new Uint8Array(N);
-  for(let y=0;y<H;y++){const o=y*W;let st=-1;for(let x=0;x<=W;x++){const b=x<W&&B[o+x];if(b){if(st<0)st=x}else if(st>=0){if(x-st>=RL)L.fill(1,o+st,o+x);st=-1}}}
-  for(let x=0;x<W;x++){let st=-1;for(let y=0;y<=H;y++){const b=y<H&&B[y*W+x];if(b){if(st<0)st=y}else if(st>=0){if(y-st>=RL)for(let k=st;k<y;k++)L[k*W+x]=1;st=-1}}}
+  /* v12.24: 쇄선(ITEM OUTLINE·OPTION LINE — 긴 토막+점, 옵션·T-CABLE·보드 테두리)은 전선이 아니라 빼고, 짧은 점선(FIELD WIRING — 같은 길이 짧은 토막이 촘촘히)은 현장 전선이라 이어서 넣기.
+     쇄선 = 같은 줄에서 짧은 틈(G) 사이로 RL~3RL 토막이 3개 이상. 현장 점선 = 5~RL 길이 비슷한 토막 5개 이상, 각 토막이 가는 선(수직 두께 7px 이하, 글자 획 아님) */
+  const G=Math.max(5,W/250|0),thin=(perp,a,b)=>{for(let x=a;x<b;x++){let n=1;for(let d=-1;perp(x,d)&&n<=7;d--)n++;for(let d=1;perp(x,d)&&n<=7;d++)n++;if(n>7)return false}return true},
+   lineRuns=(len,at,put,perp)=>{const S=[],E=[];let st=-1;for(let x=0;x<=len;x++){const b=x<len&&at(x);if(b){if(st<0)st=x}else if(st>=0){S.push(st);E.push(x);st=-1}}
+   for(let i=0;i<S.length;){let j=i;while(j+1<S.length&&S[j+1]-E[j]<=G)j++;let sh=0;for(let k=i;k<=j;k++){const l=E[k]-S[k];if(l>=RL&&l<3*RL)sh++}const dz=sh>=3;
+    for(let k=i;k<=j;k++){const l=E[k]-S[k];if(l>=RL&&!(dz&&l<3*RL))put(S[k],E[k])}
+    for(let k=i;k<=j;){let m=k;const lk=E[k]-S[k],ok=q=>{const l=E[q]-S[q];return l>=5&&l<RL&&Math.abs(l-lk)<=3&&thin(perp,S[q],E[q])};
+     if(ok(k))while(m+1<=j&&ok(m+1))m++;if(m-k>=4)put(k>i?E[k-1]:S[k],m<j?S[m+1]:E[m]);k=m+1}
+    i=j+1}};
+  for(let y=0;y<H;y++){const o=y*W;lineRuns(W,x=>B[o+x],(a,b)=>L.fill(1,o+a,o+b),(x,d)=>{const yy=y+d;return yy>=0&&yy<H&&B[yy*W+x]})}
+  for(let x=0;x<W;x++)lineRuns(H,y=>B[y*W+x],(a,b)=>{for(let k=a;k<b;k++)L[k*W+x]=1},(y,d)=>{const xx=x+d;return xx>=0&&xx<W&&B[y*W+xx]});
   const keys=Object.keys(TRC);if(keys.length>3)delete TRC[keys[0]];return TRC[id]={L,W,H}}
 function bfs(M,vis,start,cap){const {L,W,H}=M;const comp=[start];vis[start]=1;let a=W,bx=0,c=H,dd=0;
   for(let q=0;q<comp.length&&comp.length<cap;q++){const i=comp[q],x=i%W,y=(i/W)|0;if(x<a)a=x;if(x>bx)bx=x;if(y<c)c=y;if(y>dd)dd=y;
@@ -5430,8 +5439,10 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 버전마다 한 번, 베타 배지 누르면 다시 보기 */
 {
- const UPD={v:"v12.43",d:"2026.12.22",groups:[
+ const UPD={v:"v12.44",d:"2026.12.23",groups:[
   ["new","새로 추가",[
+   ["도면 검색: 찾은 글자만 테두리","도면에서 P110을 찾으면 P110에만 테두리가 생깁니다(전에는 N110·P110F까지 함께 표시). 둘 다 보려면 'DC110'으로 찾으세요. A220·B220도 같아요."],
+   ["라인 그리기: 점선 종류 구분","부품 테두리·옵션 범위를 뜻하는 쇄선(긴 선과 점이 번갈아 나오는 선) 박스는 이제 따라 그리지 않습니다. 대신 현장에서 까는 전선(FIELD WIRING, T-CABLE)의 짧은 점선은 전선으로 이어서 따라갑니다."],
    ["자료실에 문서 39개 추가","목록에 안 보이던 파일 중 중복이 아닌 39개를 자료실에 올렸습니다. 오티스 ACD2 교재·SVT, ACD3 교재(1~3장·4~9장·검판용 파트1~5)·회로도(KAA21311AB 파트1~3, DAA21311AD)·약어모음·OMU·결선 주의, ACD4 교재, ACD5 MR EEPROM 백업·LC MRL 매뉴얼·Mobiline 결선, 현대 WB 최신 매뉴얼(에러 포함)·WBHS1·WBSS 회로도·WB 점퍼 안전라인, STVF2 설치·조정, STVF7 표준회로, GTSS·LX 매뉴얼, WC-VF 에러, TK MHC2 조정매뉴얼 전체본(398쪽), CV-60 에러코드, 미쓰비시 GPS3 에러 등입니다. 쪽 내용이 비어 있던 CV-60 조정자료·GTSS 17 출입구 설치는 읽힌 파일로 바꿨습니다."],
    ["도면 약어 뜻 더 넣기","오티스 2Si210·DI-1·DI-2, 현대 GTLX·GTSS·WBVF, 중소 SICON-3000KCI·SICON-4000 도면에서 문서 기호표 뜻이 더 나옵니다(원문 대조에서 맞다고 확인된 것만)."],
    ["비상통화장치 매뉴얼 쪽 제목·핵심 글자","네이버 카페에서 저장한 비상통화장치 매뉴얼(CEN·EP-300·DI-PBX2·우리컴미니·KS1104·LDK-50 등) 196쪽에 쪽 제목, 한 줄 요약, 핵심 글자(모드 번호·버튼·단자·핀 번호)를 붙였습니다. 글자가 깨져 검색이 안 되던 쪽도 이제 찾을 수 있습니다."],
