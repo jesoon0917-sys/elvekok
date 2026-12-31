@@ -35,7 +35,18 @@
 @media(min-width:701px){.lndet{width:clamp(560px,60vw,1200px)}.lndet .lnpvw{height:calc(100dvh - 190px);min-height:420px}
 }
 @media(max-width:700px){.lndhint{display:none}.lnlist{grid-template-columns:1fr}}
-</style></head><body><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.47</b> <span style="white-space:nowrap">2026.12.31 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
+</style></head><body><style>#ekgate{display:none}html.ekgated #ekgate{display:grid;position:fixed;inset:0;z-index:2147483647;place-items:center;overflow:auto;background:#f4f6f8;color:#1d2330;padding:16px;font:16px/1.5 system-ui,sans-serif}html.ekgated body{overflow:hidden}html.ekgated body>*:not(#ekgate),html.ekgated body>*:not(#ekgate) *{visibility:hidden!important}#ekgate form{background:#fff;border:3px solid #0068FF;border-radius:18px;padding:22px 20px;width:100%;max-width:360px;box-sizing:border-box;text-align:center}#ekgate img{width:min(220px,70%);height:auto}#ekgate h1{font-size:20px;margin:10px 0 4px}#ekgate p{margin:0 0 12px;font-size:15px;color:#475569}#ekgate input{width:100%;box-sizing:border-box;text-align:center;font-size:18px;padding:12px;border:2px solid #94a3b8;border-radius:12px;background:#fff;color:#1d2330}#ekgate button{border-radius:12px;font-weight:800;cursor:pointer}#ek_pwok{width:100%;margin-top:10px;border:0;background:#0068FF;color:#fff;font-size:18px;padding:13px}#ek_pwok:disabled{opacity:.6}#ek_pwst{min-height:1.5em;margin:8px 0 0!important;color:#b91c1c!important;font-weight:700}</style>
+<div id="ekgate" role="dialog" aria-modal="true" aria-labelledby="ek_pwh"><form><img src="elvekok_logo_t.png?v=1122" alt="엘베콕"><h1 id="ek_pwh">질문: 제작자가 거주하는 시 두 글자</h1><p>한 번 맞게 넣으면 이 기기에서는 24시간 동안 다시 묻지 않습니다.</p><input id="ek_pw" type="text" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="두 글자" aria-labelledby="ek_pwh" aria-describedby="ek_pwst"><button type="submit" id="ek_pwok">들어가기</button><p id="ek_pwst" role="alert"></p></form></div>
+<script>/* v12.48: 앱 비밀번호 — 기기마다 24시간. 비밀번호는 PBKDF2 해시만 둠(원문 금지). 화면에서만 막는 방식이라 공개 저장소의 자료 자체는 못 막음 */
+(()=>{const S="b780766844a67a115129d510fdc2726a",H="560848bb2cc6dc3fa9be2d2a9229d99137b30fbbfcf1b5b0f5a217b258e0e6de",N=600000,DAY=864e5,KEY="ek_gate",D=document,R=D.documentElement,$=i=>D.getElementById(i);let mem=null,tm=0;
+ const left=()=>{let g=mem;try{g=JSON.parse(localStorage.getItem(KEY)||"null")||mem}catch(_){}if(!g||g.h!==H.slice(0,12))return 0;const a=Date.now()-g.t;return a>=0&&a<DAY?DAY-a:0};
+ const check=()=>{const l=left();clearTimeout(tm);if(l){R.classList.remove("ekgated");tm=setTimeout(check,l+500)}else if(!R.classList.contains("ekgated")){R.classList.add("ekgated");$("ek_pw").value="";$("ek_pwst").textContent=""}};
+ const hash=async v=>{const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(v),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode(S),iterations:N},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+ D.querySelector("#ekgate form").addEventListener("submit",async e=>{e.preventDefault();const i=$("ek_pw"),st=$("ek_pwst"),b=$("ek_pwok"),v=i.value.normalize("NFC").replace(/\s+/g,"").replace(/^(..)시$/,"$1");if(!v){st.textContent="답을 넣어 주세요.";i.focus();return}
+  b.disabled=true;st.textContent="";let ok=false,er=false;try{ok=await hash(v)===H}catch(_){er=true}b.disabled=false;
+  if(!ok){st.textContent=er?"이 브라우저에서는 확인할 수 없습니다. 크롬이나 사파리로 열어 주세요.":"답이 맞지 않습니다.";i.select();return}
+  mem={t:Date.now(),h:H.slice(0,12)};try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(_){}i.value="";i.blur();check()});
+ D.addEventListener("visibilitychange",()=>{if(!D.hidden)check()});addEventListener("pageshow",check);check()})();</script><div id="betabar" style="background:#fef3c7;color:#7c2d12;font:600 15px/1.45 system-ui,sans-serif;padding:9px 84px 9px 16px;text-align:center;border-bottom:1px solid #fcd34d"><b style="display:inline-block;background:#b45309;color:#fff;border-radius:999px;padding:3px 13px;font-size:18px;font-weight:800;letter-spacing:.01em;margin:0 6px 2px 0;vertical-align:middle">엘베콕 베타 v12.48</b> <span style="white-space:nowrap">2026.12.31 업데이트</span> · <span style="white-space:nowrap">동료 테스트용 · 외부 공유 금지</span></div><title>엘베콕</title>
 <meta name="claude:search" content="승강기 정비사용 고장 찾기 도구입니다. 통합 검색, 제조사·기종별 자료실(매뉴얼·도면·에러집을 쪽 단위로 열람), 에러코드 카드, 여러 에러 체크 탭이 있습니다. 도면 보기에서는 P110·A110·CN8-1 같은 표기를 도면 위에 표시하고 같은 전압 라인을 색 선으로 그려 줍니다. 현장 고장 매뉴얼 검색기, 회로도 뷰어와 비슷합니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1946,7 +1957,7 @@ async function runAsk(extra){const raw=$("#aq").value.trim();if(!raw){$("#ares")
 
 
 /* ===== 현장 기록 (사진 업로드 + 다음 검색에 활용) ===== */
-const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.47";
+const GAS_URL="https://script.google.com/macros/s/AKfycbwOCjb5Od-WxfiIVtvf_GCg-_XRmMUXLcHt-liH28acgLY5eWeFfFsiaOMM1JmQz343/exec",APP_KEY="elvekok-beta-2026",APP_VER="v12.48";
 let NDB=null,NAS=null,NUS=null,NOTES=[],nUnsub=null,nNames={},nMe="",NMODE="";
 async function toJpeg(file,max){const bm=await createImageBitmap(file);const k=Math.min(1,(max||1280)/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);return{mime:"image/jpeg",b64:u.slice(u.indexOf(",")+1)}}
 async function gasPost(obj){const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:APP_KEY,ver:APP_VER},obj))});const j=await r.json();if(!j.ok)throw new Error(j.error||"실패");return j}
@@ -5408,8 +5419,9 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 
 /* v11.80: 업데이트 소식 팝업 — 위쪽 📢 변경사항 버튼으로 보기(v12.47부터 자동으로 안 뜸) */
 {
- const UPD={v:"v12.47",d:"2026.12.31",groups:[
+ const UPD={v:"v12.48",d:"2026.12.31",groups:[
   ["new","새로 추가",[
+   ["앱 비밀번호(질문)","앱을 열 때 나오는 질문에 한 번 맞게 답하면 그 기기에서는 24시간 동안 다시 묻지 않습니다. 24시간이 지나거나 답이 바뀌면 다시 묻습니다. 쓰던 내용과 저장된 기록은 그대로 남습니다."],
    ["TK 도면 약어 1,173개 추가","TK 도면 35개(MRL·CL·50 계열·EV01·GL1·dy 계열)에서 도면 글자를 누르면 그 도면 기호표의 뜻이 나옵니다. 제미나이가 정리하고 두 번 대조해 '맞음'이 나온 줄만 넣었습니다."],
    ["중소 매뉴얼 정리 11줄 바로잡아 추가","틀린 내용이 있어 빼 두었던 쉰들러 300P 653, 대성 로더 상태코드·EDA1 PIT 복귀·야스까와 pgo·Er-24·Er-19~23·oH~ov, 동일 제동저항표, NETIS 020·028, 오티스 DO3000 SVT 메뉴를 원문대로 고쳐 넣었습니다('수정됨' 표시)."],
    ["정리표에 '중소 매뉴얼 정리' 2,477줄","자료실 위 정리표에 '중소 매뉴얼 정리'를 새로 넣었습니다. 쉰들러 300P·S3300, 대성 IDS·DS-VFC·EDA1, 누리앤지 NETIS, 구일, 동일, 유압 EV100, 오티스 DO3000 등 중소기업 매뉴얼의 에러코드·파라미터·메뉴 경로·조치를 구분(에러코드·설정·콘솔 경로·고장 조치 등)별로 골라 볼 수 있습니다. 원문 대조에서 맞다고 확인된 줄만 넣었습니다."],
